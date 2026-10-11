@@ -1,4 +1,7 @@
 {
-  "pauseOpen": false,
-  "previewOpen": true
+  "pauseOpen": true,
+  "previewOpen": true,
+  "hiddenTexts": [
+    "tmv42puo3"
+  ]
 }

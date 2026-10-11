@@ -1,0 +1,207 @@
+{
+  "paus preset 1": {
+    "namn": "Paus preset 1",
+    "settings": {
+      "texts": [
+        {
+          "id": "t1",
+          "live": true,
+          "text": "Boden kommunfullmäktige",
+          "size": 85,
+          "y": 64,
+          "box": false,
+          "boxOpacity": 59,
+          "shadow": true,
+          "shadowStrength": 65
+        },
+        {
+          "id": "tmv3yq8qd",
+          "live": true,
+          "text": "Återkommer 12:00",
+          "size": 61,
+          "y": 77,
+          "box": false,
+          "boxOpacity": 60,
+          "shadow": true,
+          "shadowStrength": 65
+        }
+      ],
+      "logo": "ikoner/bodens-kommun-vapen.png",
+      "logoSize": 325,
+      "logoY": 36,
+      "background": "videor/Boden Kommun test.mp4",
+      "zoom": 100,
+      "bgY": 0,
+      "videoSpeed": 100,
+      "brightness": 50,
+      "audio": "",
+      "volume": 50,
+      "blur": true,
+      "blurAmount": 9
+    }
+  },
+  "tekniska problem utreds": {
+    "namn": "Tekniska problem utreds",
+    "settings": {
+      "texts": [
+        {
+          "id": "t1",
+          "live": true,
+          "text": "Boden kommunfullmäktige",
+          "size": 85,
+          "y": 64,
+          "box": false,
+          "boxOpacity": 59,
+          "shadow": true,
+          "shadowStrength": 65
+        },
+        {
+          "id": "tmv3yq8qd",
+          "live": true,
+          "text": "Tekniska problem utreds...",
+          "size": 61,
+          "y": 77,
+          "box": false,
+          "boxOpacity": 60,
+          "shadow": true,
+          "shadowStrength": 65
+        }
+      ],
+      "logo": "ikoner/bodens-kommun-vapen.png",
+      "logoSize": 325,
+      "logoY": 36,
+      "background": "videor/Boden Kommun test.mp4",
+      "zoom": 100,
+      "bgY": 0,
+      "videoSpeed": 100,
+      "brightness": 50,
+      "audio": "",
+      "volume": 50,
+      "blur": true,
+      "blurAmount": 9
+    }
+  },
+  "paus preset 1 (förenklad logga)": {
+    "namn": "Paus preset 1 (förenklad logga)",
+    "settings": {
+      "texts": [
+        {
+          "id": "t1",
+          "live": true,
+          "text": "Boden kommunfullmäktige",
+          "size": 85,
+          "y": 64,
+          "box": false,
+          "boxOpacity": 59,
+          "shadow": true,
+          "shadowStrength": 65
+        },
+        {
+          "id": "tmv3yq8qd",
+          "live": true,
+          "text": "Återkommer 12:00",
+          "size": 61,
+          "y": 77,
+          "box": false,
+          "boxOpacity": 60,
+          "shadow": true,
+          "shadowStrength": 65
+        }
+      ],
+      "logo": "ikoner/BK_förenklad logo boden cropped vit ifyllning.png",
+      "logoSize": 325,
+      "logoY": 36,
+      "background": "videor/Boden Kommun test.mp4",
+      "zoom": 100,
+      "bgY": 0,
+      "videoSpeed": 100,
+      "brightness": 50,
+      "audio": "",
+      "volume": 50,
+      "blur": true,
+      "blurAmount": 9
+    }
+  },
+  "intro skärm 1": {
+    "namn": "Intro skärm 1",
+    "settings": {
+      "texts": [
+        {
+          "id": "t1",
+          "live": true,
+          "text": "Boden kommunfullmäktige",
+          "size": 85,
+          "y": 64,
+          "box": false,
+          "boxOpacity": 59,
+          "shadow": true,
+          "shadowStrength": 65
+        },
+        {
+          "id": "tmv3yq8qd",
+          "live": true,
+          "text": "Börjar 12:00",
+          "size": 61,
+          "y": 77,
+          "box": false,
+          "boxOpacity": 60,
+          "shadow": true,
+          "shadowStrength": 65
+        }
+      ],
+      "logo": "ikoner/bodens-kommun-vapen.png",
+      "logoSize": 325,
+      "logoY": 36,
+      "background": "videor/Boden Kommun test.mp4",
+      "zoom": 100,
+      "bgY": 0,
+      "videoSpeed": 100,
+      "brightness": 50,
+      "audio": "",
+      "volume": 50,
+      "blur": true,
+      "blurAmount": 9
+    }
+  },
+  "intro skärm 1 (förenklad logga)": {
+    "namn": "Intro skärm 1 (förenklad logga)",
+    "settings": {
+      "texts": [
+        {
+          "id": "t1",
+          "live": true,
+          "text": "Boden kommunfullmäktige",
+          "size": 85,
+          "y": 64,
+          "box": false,
+          "boxOpacity": 59,
+          "shadow": true,
+          "shadowStrength": 65
+        },
+        {
+          "id": "tmv3yq8qd",
+          "live": true,
+          "text": "Börjar 12:00",
+          "size": 61,
+          "y": 77,
+          "box": false,
+          "boxOpacity": 60,
+          "shadow": true,
+          "shadowStrength": 65
+        }
+      ],
+      "logo": "ikoner/BK_förenklad logo boden cropped vit ifyllning.png",
+      "logoSize": 325,
+      "logoY": 36,
+      "background": "videor/Boden Kommun test.mp4",
+      "zoom": 100,
+      "bgY": 0,
+      "videoSpeed": 100,
+      "brightness": 50,
+      "audio": "",
+      "volume": 50,
+      "blur": true,
+      "blurAmount": 9
+    }
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "typ": "talarlista",
+  "version": 1,
+  "namn": "Kommunfullmäktige 2026-2030 ersättare",
+  "sparad": "2026-10-11T16:55:46",
+  "talare": [
+    {
+      "namn": "Mikael Abrahamsson",
+      "parti": "s"
+    },
+    {
+      "namn": "Anna-Karin Nylund",
+      "parti": "s"
+    },
+    {
+      "namn": "Lars Johansson",
+      "parti": "s"
+    },
+    {
+      "namn": "Sara Benabdellah",
+      "parti": "s"
+    },
+    {
+      "namn": "Hans Erik Grönberg",
+      "parti": "s"
+    },
+    {
+      "namn": "Stina Rutström",
+      "parti": "s"
+    },
+    {
+      "namn": "Lennart Gustav Synnergren",
+      "parti": "s"
+    },
+    {
+      "namn": "Eivy Birgitta Elisabet Blomdahl",
+      "parti": "s"
+    },
+    {
+      "namn": "Jan Selberg",
+      "parti": "s"
+    },
+    {
+      "namn": "Jonathan Mårtensson",
+      "parti": "m"
+    },
+    {
+      "namn": "Robert von Schantz",
+      "parti": "m"
+    },
+    {
+      "namn": "Mats Rehn",
+      "parti": "m"
+    },
+    {
+      "namn": "Tord Jansson",
+      "parti": "m"
+    },
+    {
+      "namn": "Ann-Catrin Berg",
+      "parti": "m"
+    },
+    {
+      "namn": "Barbro Elisabeth Brännvall",
+      "parti": "sd"
+    },
+    {
+      "namn": "Leif Sven-Erich Lundberg",
+      "parti": "sd"
+    },
+    {
+      "namn": "Maria Cederlund",
+      "parti": "sd"
+    },
+    {
+      "namn": "Roger Andersson",
+      "parti": "c"
+    },
+    {
+      "namn": "Tor Åke Schylander",
+      "parti": "c"
+    },
+    {
+      "namn": "Michael Engström",
+      "parti": "ba"
+    },
+    {
+      "namn": "Helena Samuelsson",
+      "parti": "ba"
+    },
+    {
+      "namn": "Annika Essén",
+      "parti": "v"
+    },
+    {
+      "namn": "Marie Gustafsson",
+      "parti": "v"
+    },
+    {
+      "namn": "Ronny Lindbom",
+      "parti": "kd"
+    },
+    {
+      "namn": "Peter Wikberg",
+      "parti": "kd"
+    },
+    {
+      "namn": "Erika Sjöö",
+      "parti": "sp"
+    },
+    {
+      "namn": "Sead Maglic",
+      "parti": "sp"
+    },
+    {
+      "namn": "Johan Johansson",
+      "parti": "mp"
+    },
+    {
+      "namn": "Lena Bondestad",
+      "parti": "mp"
+    }
+  ]
+}

@@ -2,9 +2,12 @@
   "typ": "textrutor",
   "version": 1,
   "namn": "Exempel textrutor",
-  "sparad": "2026-10-10T18:24:02.502Z",
+  "sparad": "2026-10-11T20:51:37.453Z",
   "textrutor": [
-    "Välkommen till Boden kommunfullmäktige!",
+    {
+      "text": "Välkommen till Boden kommunfullmäktige!",
+      "datum": true
+    },
     "Kf. Val av justerare",
     "Kf. Svar på Motion från Anders Pettersson (BA) om att minska budgeten för politisk verksamhet från o med år 2027"
   ]

@@ -9,7 +9,7 @@
   :root {
     --bottom: 56px;            /* avstånd från nederkanten */
     --height: 128px;           /* textrutans höjd */
-    --speaker-height: 96px;    /* talarrutans minsta höjd (växer uppåt vid långa namn) */
+    --speaker-height: 84px;    /* talarrutans minsta höjd (växer uppåt vid långa namn) */
     --text-width: 1040px;      /* textrutans bredd när en talare visas */
     --text-width-wide: 1640px; /* textrutans bredd utan talare (om det är påslaget i appen) */
     --gap: 16px;               /* mellanrum mellan talare och textruta */
@@ -26,6 +26,14 @@
     --pause-background: radial-gradient(ellipse at center, #22324a 0%, #0c1320 75%);
     /* Pausskärmens text */
     --pause-font: "Segoe UI", Arial, Helvetica, sans-serif;
+
+    /* Animationernas hastighet, i millisekunder (1000ms = 1 sekund).
+       Skriv alltid ms efter siffran. Gäller både utseendet och koden. */
+    --fade: 400ms;             /* talar- och textruta tonas in/ut */
+    --width-switch: 300ms;     /* textrutan slocknar/tänds vid byte smal/bred */
+    --pause-fade: 600ms;       /* pausskärmen tonas in/ut */
+    --background-adjust: 300ms; /* oskärpa och zoom när man drar i reglagen */
+    --brightness-adjust: 200ms; /* ljusstyrka när man drar i reglaget */
   }
 
   * { box-sizing: border-box; }
@@ -52,8 +60,8 @@
     opacity: 0;
     transform: translateY(8px);
     transition:
-      opacity 400ms ease,
-      transform 400ms ease;
+      opacity var(--fade) ease,
+      transform var(--fade) ease;
   }
 
   .box.visible {
@@ -71,13 +79,18 @@
     width: var(--text-width);
     transform: translate(-50%, 8px);
     transition:
-      opacity 400ms ease,
-      transform 400ms ease,
-      width 400ms ease;
+      opacity var(--fade) ease,
+      transform var(--fade) ease;
   }
 
   #textbox.visible {
     transform: translate(-50%, 0);
+  }
+
+  /* Byte mellan smal och bred: rutan slocknar och tänds snabbt på plats. */
+  #textbox.quick {
+    transform: translate(-50%, 0);
+    transition: opacity var(--width-switch) ease-in-out;
   }
 
   /* Bredare när ingen talare visas */
@@ -138,7 +151,7 @@
     max-width: calc(50% - var(--text-width) / 2 - var(--gap) - var(--edge));
     min-height: var(--speaker-height);
     align-items: center;
-    padding: 12px 22px 12px 18px;
+    padding: 8px 22px 8px 18px;
     border-left: 8px solid var(--dark);
   }
 
@@ -151,7 +164,7 @@
 
   #icon {
     display: block;
-    height: 50px;
+    height: 46px;
     width: auto;
     max-width: 72px;
     object-fit: contain;
@@ -177,6 +190,42 @@
     overflow-wrap: break-word;
   }
 
+  /* ---------- Läge "Talare ovanför textrutan" (väljs i appen) ----------
+     Textrutan är alltid bred. Talarrutan ligger direkt ovanpå den, kant i
+     kant med textrutans vänsterkant, och växer åt höger vid långa namn.
+     --textbox-h sätts av koden: textrutans höjd, eller 0 när ingen text visas. */
+  body.stacked #speaker {
+    right: auto;
+    left: calc(50% - var(--text-width-wide) / 2);
+    bottom: calc(var(--bottom) + var(--textbox-h, var(--height)));
+    max-width: var(--text-width-wide);
+    padding-left: 22px;
+    border-left: none;
+
+    /* Rutan "rullas ut" från vänster till höger när den tänds och dras
+       ihop åt vänster när den släcks. Marginalen uppåt/nedåt låter skuggan synas. */
+    opacity: 1;
+    transform: none;
+    clip-path: inset(-20px 100% -30px 0);
+    transition:
+      clip-path var(--fade) ease-in-out,
+      bottom var(--fade) ease;
+  }
+
+  body.stacked #speaker.visible {
+    clip-path: inset(-20px -30px -30px 0);
+  }
+
+  body.stacked #speaker-text {
+    min-width: 0;
+  }
+
+  body.stacked #name {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
   /* ---------- Pausskärm, täcker hela bilden ---------- */
 
   #pause {
@@ -185,9 +234,6 @@
     --blur-scale: 1.06;
     --logo-size: 260px;
     --logo-y: 40%;
-    --text-size: 64px;
-    --text-y: 72%;
-    --text-box: 0.6;
 
     position: fixed;
     inset: 0;
@@ -197,7 +243,7 @@
     pointer-events: none;
 
     opacity: 0;
-    transition: opacity 600ms ease;
+    transition: opacity var(--pause-fade) ease;
   }
 
   #pause.visible {
@@ -210,21 +256,32 @@
     overflow: hidden;
   }
 
-  /* Bilden eller videon täcker hela ytan utan att ändra form. */
+  /* Bilden eller videon täcker hela ytan utan att ändra form.
+     --bg-y flyttar den upp/ner, --zoom förstorar eller förminskar. */
   #pause-bg > * {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transform: scale(var(--zoom));
-    transition: filter 300ms ease, transform 300ms ease;
+    transform: translateY(var(--bg-y, 0%)) scale(var(--zoom));
+    transition: filter var(--background-adjust) ease, transform var(--background-adjust) ease;
+  }
+
+  /* Ljusstyrka: ett svart eller vitt lager över bakgrunden (inte över
+     logga och text). Färg och styrka sätts från appen. */
+  #pause-shade {
+    position: absolute;
+    inset: 0;
+    background: #000;
+    opacity: 0;
+    transition: opacity var(--brightness-adjust) ease, background-color var(--brightness-adjust) ease;
   }
 
   /* Oskärpa. Bilden förstoras lite så att de suddiga kanterna inte syns. */
   #pause.blur #pause-bg > * {
     filter: blur(var(--blur));
-    transform: scale(calc(var(--zoom) * var(--blur-scale)));
+    transform: translateY(var(--bg-y, 0%)) scale(calc(var(--zoom) * var(--blur-scale)));
   }
 
   #pause-logo {
@@ -238,7 +295,14 @@
     filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.45));
   }
 
-  #pause-text {
+  /* Texterna på pausskärmen. Varje text har egen storlek, höjd,
+     ruta och skugga (sätts som variabler på texten). */
+  .pause-text {
+    --text-size: 64px;
+    --text-y: 72%;
+    --text-box: 0.6;
+    --shadow: 0.65;
+
     position: absolute;
     left: 50%;
     top: var(--text-y);
@@ -253,19 +317,31 @@
     text-align: center;
     white-space: pre-line;
     overflow-wrap: anywhere;
-    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+  }
+
+  /* Skugga, med valbar styrka */
+  .pause-text.shadow {
+    text-shadow:
+      0 2px 14px rgba(0, 0, 0, var(--shadow)),
+      0 1px 3px rgba(0, 0, 0, var(--shadow));
   }
 
   /* Svart ruta bakom texten, med valbar genomskinlighet */
-  #pause-text.boxed {
+  .pause-text.boxed {
     padding: 0.3em 0.8em;
     background: rgba(0, 0, 0, var(--text-box));
     border-radius: 6px;
-    text-shadow: none;
   }
 
-  #pause-text:empty {
+  .pause-text:empty {
     display: none;
+  }
+
+  /* Släckt text i förhandsvisningen: syns, men tydligt att den inte är i sändning. */
+  .pause-text.offair {
+    opacity: 0.45;
+    outline: 3px dashed rgba(255, 255, 255, 0.8);
+    outline-offset: 8px;
   }
 
   /* Förhandsvisningen i appen visar bara pausskärmen. */
@@ -301,7 +377,7 @@
 
   <div id="textbox" class="box" aria-live="polite">
     <div id="logo">
-      <img src="ikoner/bodens-kommun-logotyp-beskuren.png" alt="Bodens kommun">
+      <img id="logo-img" src="ikoner/bodens-kommun-logotyp-beskuren.png" alt="Bodens kommun">
     </div>
     <div id="text"><p id="text-content"></p></div>
     <div id="date" hidden></div>
@@ -309,8 +385,11 @@
 
   <div id="pause">
     <div id="pause-bg"></div>
+    <div id="pause-shade"></div>
+    <!-- Ljud som loopar medan pausskärmen visas. Spelas bara i OBS. -->
+    <audio id="pause-audio" loop preload="auto"></audio>
     <img id="pause-logo" alt="" hidden>
-    <div id="pause-text"></div>
+    <div id="pause-texts"></div>
   </div>
 
 <script src="partier.js"></script>
@@ -319,7 +398,17 @@
   // Appen skriver vad som ska visas till den här filen.
   const STATE_FILE = "data/aktuell_visning.json";
   const POLL_MS = 250;
-  const FADE_MS = 400;
+
+  // Tiderna står högst upp i filen (--fade m.fl.), så att utseendet och
+  // koden alltid är i takt. Klarar både "400ms" och "0.4s".
+  function cssTime(name, fallback) {
+    const value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    const number = parseFloat(value);
+    if (!Number.isFinite(number)) return fallback;
+    return /ms$/i.test(value) ? number : /s$/i.test(value) ? number * 1000 : number;
+  }
+
+  const FADE_MS = cssTime("--fade", 400);
   const MAX_NAME = 80;
   const MAX_TEXT = 400;
   const VIDEO = /\.(mp4|webm|mov|m4v|ogv)$/i;
@@ -337,7 +426,9 @@
   const pause = document.getElementById("pause");
   const pauseBg = document.getElementById("pause-bg");
   const pauseLogo = document.getElementById("pause-logo");
-  const pauseText = document.getElementById("pause-text");
+  const pauseTexts = document.getElementById("pause-texts");
+  const pauseShade = document.getElementById("pause-shade");
+  const pauseAudio = document.getElementById("pause-audio");
 
   document.body.classList.toggle("preview", PREVIEW);
 
@@ -467,10 +558,6 @@
 
   // Mät om ifall källans storlek ändras i OBS.
   window.addEventListener("resize", fitTextbox);
-  // ... och när textrutan har blivit bredare eller smalare.
-  textBox.addEventListener("transitionend", event => {
-    if (event.target === textBox && event.propertyName === "width") fitTextbox();
-  });
 
   const showSpeaker = createSlot(speakerBox, async data => {
     if (!data) {
@@ -491,6 +578,26 @@
 
   /* ---------- Datum längst till höger ---------- */
 
+  /* ---------- Loggan i textrutans svarta fält (väljs i appen) ---------- */
+
+  const logoBox = document.getElementById("logo");
+  const logoImg = document.getElementById("logo-img");
+  let textboxLogo = null;
+
+  // "" = inget svart fält. Saknas inställningen används standardloggan.
+  function setTextboxLogo(path) {
+    if (typeof path !== "string" || path === textboxLogo) return;
+    textboxLogo = path;
+    logoBox.hidden = !path;
+    if (path) logoImg.src = fileUrl(path);
+    // Texten får mer eller mindre plats.
+    fitTextbox();
+  }
+
+  // Går bilden inte att läsa visas inget trasigt bildtecken.
+  logoImg.addEventListener("error", () => { logoBox.hidden = true; fitTextbox(); });
+  logoImg.addEventListener("load", () => { logoBox.hidden = textboxLogo === ""; fitTextbox(); });
+
   const dateEl = document.getElementById("date");
   let currentDate = null;
 
@@ -503,10 +610,40 @@
     fitTextbox();
   }
 
+  /* ---------- Läge "Talare ovanför textrutan" ---------- */
+
+  // Talarrutan ska stå precis ovanpå textrutan. Visas ingen text sjunker
+  // den ner till textrutans plats.
+  function stackHeight(text) {
+    const height = text ? textBox.offsetHeight : 0;
+    document.documentElement.style.setProperty("--textbox-h", `${height}px`);
+  }
+
   /* ---------- Bredare textruta utan talare ---------- */
 
+  const QUICK_MS = cssTime("--width-switch", 260);
   let wideTarget = null;
   let wideTimer = 0;
+  let quickTimer = 0;
+
+  // Byter bredd. Syns rutan slocknar den snabbt, byter storlek och tänds
+  // igen, i stället för att glida mellan storlekarna.
+  function switchWidth(wide) {
+    window.clearTimeout(quickTimer);
+    if (!textBox.classList.contains("visible")) {
+      textBox.classList.toggle("wide", wide);
+      fitTextbox();
+      return;
+    }
+    textBox.classList.add("quick");
+    textBox.classList.remove("visible");
+    quickTimer = window.setTimeout(() => {
+      textBox.classList.toggle("wide", wide);
+      fitTextbox();
+      textBox.classList.add("visible");
+      quickTimer = window.setTimeout(() => textBox.classList.remove("quick"), QUICK_MS);
+    }, QUICK_MS);
+  }
 
   function setWide(wide) {
     if (wide === wideTarget) return;
@@ -516,11 +653,7 @@
 
     // Smalna av direkt när en talare kommer, men bredda först
     // när talarrutan hunnit tona ut.
-    wideTimer = window.setTimeout(() => {
-      textBox.classList.toggle("wide", wide);
-      // Anpassa textstorleken när bredden har ändrats klart.
-      window.setTimeout(fitTextbox, FADE_MS + 20);
-    }, wide && !first ? FADE_MS : 0);
+    wideTimer = window.setTimeout(() => switchWidth(wide), wide && !first ? FADE_MS : 0);
   }
 
   /* ---------- Pausskärm ---------- */
@@ -529,37 +662,225 @@
   let backgroundPath = null;
   let logoPath = null;
 
-  function setBackground(path) {
-    if (path === backgroundPath) return;
-    backgroundPath = path;
-    pauseBg.replaceChildren();
-    if (!path) return;
+  /* ----- Bakgrundsbild/-video -----
 
-    let media;
-    if (VIDEO.test(path)) {
-      media = document.createElement("video");
-      media.muted = true;
-      media.loop = true;
-      media.autoplay = true;
-      media.playsInline = true;
-    } else {
-      media = document.createElement("img");
-      media.alt = "";
+     Varför videon laddas in i minnet i OBS:
+     OBS lämnar ut lokala filer utan längd och utan möjlighet att spola.
+     Då kan videon inte loopa (den måste spola tillbaka till början) och
+     den stannar eller får fel – särskilt om filens index ligger sist,
+     vilket är vanligt för inspelningar. En kopia i minnet (blob) går
+     alltid att spola. I appens förhandsvisning kan servern spola, så
+     där läses filen direkt. */
+
+  let backgroundToken = 0;   // nyaste bakgrundsbytet; äldre laddningar ignoreras
+  let backgroundBlobUrl = ""; // minneskopian, frigörs vid byte
+  const RETRY_MS = 3000;
+
+  function currentVideo() {
+    return pauseBg.querySelector("video");
+  }
+
+  function videoShouldPlay() {
+    return PREVIEW || pause.classList.contains("visible");
+  }
+
+  // Byter bakgrund. Den gamla ligger kvar tills den nya är klar.
+  function showBackground(element, blobUrl) {
+    if (backgroundBlobUrl) URL.revokeObjectURL(backgroundBlobUrl);
+    backgroundBlobUrl = blobUrl || "";
+    pauseBg.replaceChildren(...(element ? [element] : []));
+  }
+
+  async function videoSource(path) {
+    if (PREVIEW) return { src: fileUrl(path), blob: "" };
+    const response = await fetch(fileUrl(path), { cache: "no-store" });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const blob = await response.blob();
+    if (!blob.size) throw new Error("tom fil");
+    const url = URL.createObjectURL(blob);
+    return { src: url, blob: url };
+  }
+
+  async function loadVideo(path, token) {
+    let source;
+    try {
+      source = await videoSource(path);
+    } catch (error) {
+      // Filen gick inte att läsa just nu – försök igen strax.
+      window.setTimeout(() => {
+        if (token === backgroundToken) loadVideo(path, token);
+      }, RETRY_MS);
+      return;
     }
-    media.addEventListener("error", () => media.remove());
-    media.src = fileUrl(path);
-    pauseBg.append(media);
+    if (token !== backgroundToken) {
+      if (source.blob) URL.revokeObjectURL(source.blob);
+      return;
+    }
+
+    const video = document.createElement("video");
+    video.muted = true;
+    video.loop = true;
+    video.autoplay = true;
+    video.playsInline = true;
+    video.preload = "auto";
+
+    let failures = 0;
+    video.addEventListener("loadedmetadata", () => {
+      failures = 0;
+      updateVideo();
+    });
+    // Om loopen ändå inte tar: börja om från början.
+    video.addEventListener("ended", () => {
+      video.currentTime = 0;
+      updateVideo();
+    });
+    // Vid fel tas videon aldrig bort – den laddas om. Efter flera fel i
+    // rad hämtas filen på nytt.
+    video.addEventListener("error", () => {
+      failures += 1;
+      window.setTimeout(() => {
+        if (token !== backgroundToken || currentVideo() !== video) return;
+        if (failures >= 3) {
+          loadVideo(path, token);
+        } else {
+          video.load();
+          updateVideo();
+        }
+      }, 1000 * failures);
+    });
+
+    video.src = source.src;
+    showBackground(video, source.blob);
     updateVideo();
   }
 
+  function setBackground(path) {
+    if (path === backgroundPath) return;
+    backgroundPath = path;
+    const token = ++backgroundToken;
+
+    if (!path) {
+      showBackground(null);
+      return;
+    }
+    if (VIDEO.test(path)) {
+      loadVideo(path, token);
+      return;
+    }
+
+    const img = new Image();
+    img.alt = "";
+    img.addEventListener("load", () => {
+      if (token === backgroundToken) showBackground(img);
+    });
+    // Bilden gick inte att läsa – försök igen strax.
+    img.addEventListener("error", () => {
+      window.setTimeout(() => {
+        if (token === backgroundToken) img.src = `${fileUrl(path)}?t=${Date.now()}`;
+      }, RETRY_MS);
+    });
+    img.src = fileUrl(path);
+  }
+
   // Videon spelas bara när pausskärmen syns, så att OBS inte jobbar i onödan.
+  let videoSpeed = 1;
+
   function updateVideo() {
-    const video = pauseBg.querySelector("video");
+    const video = currentVideo();
     if (!video) return;
-    if (PREVIEW || pause.classList.contains("visible")) {
+    // Hastigheten 0.1x–2x. Sätts även efter att videon laddats, eftersom
+    // webbläsaren annars kan återställa den till 1x.
+    video.defaultPlaybackRate = videoSpeed;
+    video.playbackRate = videoSpeed;
+    if (videoShouldPlay()) {
       video.play().catch(() => {});
     } else {
       video.pause();
+    }
+  }
+
+  // Vakt: om videon ska spelas men har stannat eller hängt sig i mer än
+  // några sekunder startas den om.
+  let watchTime = -1;
+  let watchStuck = 0;
+  window.setInterval(() => {
+    const video = currentVideo();
+    if (!video || !videoShouldPlay()) {
+      watchStuck = 0;
+      return;
+    }
+    if (video.paused) video.play().catch(() => {});
+    const moving = video.currentTime !== watchTime || video.seeking;
+    watchTime = video.currentTime;
+    watchStuck = moving ? 0 : watchStuck + 1;
+    if (watchStuck >= 3) {
+      watchStuck = 0;
+      video.load();
+      updateVideo();
+    }
+  }, 2000);
+
+  /* ----- Ljud under pausskärmen ----- */
+
+  // Ljudet spelas bara i OBS (aldrig i appens förhandsvisning). Det tonas
+  // in och ut i samma takt som pausskärmen (--pause-fade högst upp).
+  // I OBS: bocka i "Kontrollera ljud via OBS" på webbläsarkällan, så hamnar
+  // ljudet i mixern och följer med i sändningen.
+  const PAUSE_FADE_MS = cssTime("--pause-fade", 600);
+  let audioPath = null;
+  let audioVolume = 0.5;
+  let audioOn = false;
+  let audioFadeTimer = 0;
+
+  function fadeAudio(to, done) {
+    window.clearInterval(audioFadeTimer);
+    const from = pauseAudio.volume;
+    const steps = Math.max(1, Math.round(PAUSE_FADE_MS / 40));
+    let step = 0;
+    audioFadeTimer = window.setInterval(() => {
+      step += 1;
+      pauseAudio.volume = Math.min(1, Math.max(0, from + (to - from) * (step / steps)));
+      if (step >= steps) {
+        window.clearInterval(audioFadeTimer);
+        if (done) done();
+      }
+    }, 40);
+  }
+
+  function startAudio() {
+    pauseAudio.currentTime = 0;
+    pauseAudio.volume = 0;
+    pauseAudio.play().catch(() => {});
+    fadeAudio(audioVolume);
+  }
+
+  function setAudio(path) {
+    if (path === audioPath) return;
+    audioPath = path;
+    window.clearInterval(audioFadeTimer);
+    pauseAudio.pause();
+    if (!path) {
+      pauseAudio.removeAttribute("src");
+      pauseAudio.load();
+      return;
+    }
+    pauseAudio.src = fileUrl(path);
+    // Byts filen medan pausskärmen syns börjar den nya direkt.
+    if (audioOn && !PREVIEW) startAudio();
+  }
+
+  function updateAudio(on) {
+    const wasOn = audioOn;
+    audioOn = on;
+    if (PREVIEW || !audioPath) return;
+    if (on && !wasOn) {
+      startAudio();
+    } else if (!on && wasOn) {
+      fadeAudio(0, () => pauseAudio.pause());
+    } else if (on) {
+      // Volymen ändrad medan ljudet spelar.
+      window.clearInterval(audioFadeTimer);
+      pauseAudio.volume = audioVolume;
     }
   }
 
@@ -579,6 +900,37 @@
     pauseLogo.hidden = true;
   });
 
+  // Texterna på pausskärmen. Äldre versioner av appen hade bara en text.
+  function pauseTextList(p) {
+    if (Array.isArray(p.texts)) return p.texts;
+    if (typeof p.text !== "string") return [];
+    return [{
+      text: p.text, size: p.textSize, y: p.textY,
+      box: p.textBox, boxOpacity: p.textBoxOpacity, shadow: !p.textBox
+    }];
+  }
+
+  function renderPauseTexts(texts) {
+    pauseTexts.replaceChildren(...texts
+      .filter(t => t && typeof t === "object")
+      // Släckta texter syns bara i appens förhandsvisning, inte i OBS.
+      .filter(t => PREVIEW || t.live !== false)
+      .map(t => {
+        const el = document.createElement("div");
+        el.className = "pause-text";
+        el.classList.toggle("offair", t.live === false);
+        // textContent, så HTML tolkas aldrig.
+        el.textContent = typeof t.text === "string" ? t.text.trim() : "";
+        el.style.setProperty("--text-size", `${number(t.size, 12, 240, 64)}px`);
+        el.style.setProperty("--text-y", `${number(t.y, 0, 100, 72)}%`);
+        el.style.setProperty("--text-box", number(t.boxOpacity, 0, 100, 60) / 100);
+        el.style.setProperty("--shadow", number(t.shadowStrength, 0, 100, 65) / 100);
+        el.classList.toggle("boxed", Boolean(t.box));
+        el.classList.toggle("shadow", t.shadow !== false);
+        return el;
+      }));
+  }
+
   function applyPause(settings) {
     const p = settings && typeof settings === "object" ? settings : {};
     const key = JSON.stringify(p);
@@ -586,24 +938,32 @@
     pauseKey = key;
 
     const blur = number(p.blurAmount, 0, 60, 14);
-    pause.style.setProperty("--zoom", number(p.zoom, 100, 400, 100) / 100);
+    pause.style.setProperty("--zoom", number(p.zoom, 20, 400, 100) / 100);
+    // Positivt värde flyttar bakgrunden uppåt.
+    pause.style.setProperty("--bg-y", `${-number(p.bgY, -50, 50, 0)}%`);
     pause.style.setProperty("--blur", `${blur}px`);
     // Ju mer oskärpa, desto mer förstoras bilden så att kanterna inte blir suddiga.
     pause.style.setProperty("--blur-scale", 1 + (blur * 4) / 1080);
     pause.style.setProperty("--logo-size", `${number(p.logoSize, 20, 1000, 260)}px`);
     pause.style.setProperty("--logo-y", `${number(p.logoY, 0, 100, 40)}%`);
-    pause.style.setProperty("--text-size", `${number(p.textSize, 12, 240, 64)}px`);
-    pause.style.setProperty("--text-y", `${number(p.textY, 0, 100, 72)}%`);
-    pause.style.setProperty("--text-box", number(p.textBoxOpacity, 0, 100, 60) / 100);
     pause.classList.toggle("blur", Boolean(p.blur) && blur > 0);
 
-    pauseText.textContent = typeof p.text === "string" ? p.text.trim() : "";
-    pauseText.classList.toggle("boxed", Boolean(p.textBox));
+    // 50 = normal. Under 50 mörkare mot svart, över 50 ljusare mot vitt.
+    const brightness = number(p.brightness, 0, 100, 50);
+    pauseShade.style.backgroundColor = brightness > 50 ? "#fff" : "#000";
+    pauseShade.style.opacity = Math.abs(brightness - 50) / 50;
+
+    renderPauseTexts(pauseTextList(p));
     setLogo(typeof p.logo === "string" ? p.logo : "");
+    videoSpeed = number(p.videoSpeed, 10, 200, 100) / 100;
     setBackground(typeof p.background === "string" ? p.background : "");
 
     if (!PREVIEW) pause.classList.toggle("visible", Boolean(p.visible));
     updateVideo();
+
+    audioVolume = number(p.volume, 0, 100, 50) / 100;
+    setAudio(typeof p.audio === "string" ? p.audio : "");
+    updateAudio(Boolean(p.visible));
   }
 
   /* ---------- Läs av filen från appen ---------- */
@@ -623,9 +983,14 @@
         showText(text, { text });
 
         const options = state.installningar || {};
-        setWide(options.autoBredd !== false && !name);
-        // Datumet visas bara på textruta 0.
-        setDate(text && (state.textruta || {}).first ? clean(options.datum, 40) : "");
+        // "Talare ovanför": textrutan alltid bred. Annars bred bara utan talare.
+        const stacked = options.layout === "ovanfor";
+        document.body.classList.toggle("stacked", stacked);
+        setWide(stacked || (options.autoBredd !== false && !name));
+        stackHeight(text);
+        // Datumet visas om textrutan som visas har "Visa datum" påslaget i appen.
+        setDate(text && (state.textruta || {}).datum ? clean(options.datum, 40) : "");
+        setTextboxLogo(options.textrutaLogga);
 
         applyPause(state.paus);
       }

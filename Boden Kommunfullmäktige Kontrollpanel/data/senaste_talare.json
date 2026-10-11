@@ -1,52 +1,204 @@
 {
   "typ": "talare",
   "version": 1,
-  "namn": "Partiledare och Bodenpartier",
-  "sparad": "2026-10-10T14:15:30.672Z",
+  "namn": "Kommunfullmäktige 2026-2030 ledamöter",
+  "sparad": "2026-10-11T14:57:47.851Z",
   "talare": [
     {
-      "namn": "Jimmie Åkesson",
-      "parti": "sd"
-    },
-    {
-      "namn": "Magdalena Andersson",
+      "namn": "Béatrice Öman",
       "parti": "s"
     },
     {
-      "namn": "Amanda Lind",
-      "parti": "mp"
+      "namn": "Johan Lund",
+      "parti": "s"
     },
     {
-      "namn": "Simona Mohamsson",
-      "parti": "l"
+      "namn": "Mona Holmström",
+      "parti": "s"
     },
     {
-      "namn": "Ebba Busch",
-      "parti": "kd"
+      "namn": "Christian Nielsen",
+      "parti": "s"
     },
     {
-      "namn": "Elisabeth Thand Ringqvist",
-      "parti": "c"
+      "namn": "Kathrin Isaksson",
+      "parti": "s"
     },
     {
-      "namn": "Ulf Kristersson",
+      "namn": "Glenn Blom",
+      "parti": "s"
+    },
+    {
+      "namn": "Lena Goldkuhl",
+      "parti": "s"
+    },
+    {
+      "namn": "Jan-Olov Bäcklund",
+      "parti": "s"
+    },
+    {
+      "namn": "Sara Leghissa",
+      "parti": "s"
+    },
+    {
+      "namn": "Leif Pettersson",
+      "parti": "s"
+    },
+    {
+      "namn": "Katarina Johansson",
+      "parti": "s"
+    },
+    {
+      "namn": "Håkan Jansson",
+      "parti": "s"
+    },
+    {
+      "namn": "Margit Hannu Dyrander",
+      "parti": "s"
+    },
+    {
+      "namn": "Mashalla Mawlod Mohamed",
+      "parti": "s"
+    },
+    {
+      "namn": "Elina Eriksson",
+      "parti": "s"
+    },
+    {
+      "namn": "Patric Gustafsson",
+      "parti": "s"
+    },
+    {
+      "namn": "Lena Nilsson",
+      "parti": "s"
+    },
+    {
+      "namn": "Tobias Sundberg",
       "parti": "m"
     },
     {
-      "namn": "Nooshi Dadgostar",
-      "parti": "v"
+      "namn": "Maria von Schantz",
+      "parti": "m"
     },
     {
-      "namn": "Person personsson",
-      "parti": "sp"
+      "namn": "Jan Olof Nylander",
+      "parti": "m"
     },
     {
-      "namn": "Bodenpersonen sonson",
+      "namn": "Anna Sellin",
+      "parti": "m"
+    },
+    {
+      "namn": "Daniel Halvarsson",
+      "parti": "m"
+    },
+    {
+      "namn": "Frida Morino",
+      "parti": "m"
+    },
+    {
+      "namn": "Andreas Näslund",
+      "parti": "m"
+    },
+    {
+      "namn": "Johan Sellin",
+      "parti": "m"
+    },
+    {
+      "namn": "Åke Eltoft",
+      "parti": "m"
+    },
+    {
+      "namn": "Helena Nordvall",
+      "parti": "m"
+    },
+    {
+      "namn": "Bernt Drugge",
+      "parti": "sd"
+    },
+    {
+      "namn": "Susanne Ström",
+      "parti": "sd"
+    },
+    {
+      "namn": "Sigvard Hedman",
+      "parti": "sd"
+    },
+    {
+      "namn": "Nina Markström",
+      "parti": "sd"
+    },
+    {
+      "namn": "Inger Eriksson",
+      "parti": "sd"
+    },
+    {
+      "namn": "Oliver Englund",
+      "parti": "sd"
+    },
+    {
+      "namn": "Jenny Engström",
+      "parti": "c"
+    },
+    {
+      "namn": "Matilda Lundström",
+      "parti": "c"
+    },
+    {
+      "namn": "Erik Stefan Lindbäck",
+      "parti": "c"
+    },
+    {
+      "namn": "Astrid Sundström Lindström",
+      "parti": "c"
+    },
+    {
+      "namn": "Anders Pettersson",
       "parti": "ba"
     },
     {
-      "namn": "Långtförnamn mellannamn superlångtefternamn",
+      "namn": "Suzanne Thörnäs",
+      "parti": "ba"
+    },
+    {
+      "namn": "Bengt Gunnar Halin",
+      "parti": "ba"
+    },
+    {
+      "namn": "Camilla Sundqvist",
+      "parti": "ba"
+    },
+    {
+      "namn": "Conny Sundkvist",
       "parti": "v"
+    },
+    {
+      "namn": "Inger Vestman Arvesen",
+      "parti": "v"
+    },
+    {
+      "namn": "Bo Englund",
+      "parti": "v"
+    },
+    {
+      "namn": "Emma Snellman",
+      "parti": "kd"
+    },
+    {
+      "namn": "Anders Dahlquist",
+      "parti": "kd"
+    },
+    {
+      "namn": "Ove Simonsson",
+      "parti": "sp"
+    },
+    {
+      "namn": "Kenneth Backgård",
+      "parti": "sp"
+    },
+    {
+      "namn": "Sara Beckman Lindberg",
+      "parti": "mp"
     }
   ]
 }

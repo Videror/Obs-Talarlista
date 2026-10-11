@@ -8,22 +8,49 @@
   },
   "installningar": {
     "autoBredd": true,
-    "datum": "2026-10-10"
+    "datum": "2026-10-10",
+    "visaDatum": false,
+    "layout": "ovanfor",
+    "textrutaLogga": "ikoner/BK_förenklad logo boden vit fyllning med text.png"
   },
   "paus": {
     "visible": false,
-    "text": "Sändningen återupptas 18:20",
-    "textSize": 124,
-    "textY": 71,
-    "textBox": true,
-    "textBoxOpacity": 67,
-    "logo": "ikoner/bodens-kommun-logotyp-bättrekvalitet.png",
-    "logoSize": 387,
-    "logoY": 32,
-    "background": "bilder/bakgrundsbild1.jpg",
+    "texts": [
+      {
+        "id": "t1",
+        "live": true,
+        "text": "Boden kommunfullmäktige",
+        "size": 85,
+        "y": 64,
+        "box": false,
+        "boxOpacity": 59,
+        "shadow": true,
+        "shadowStrength": 65
+      },
+      {
+        "id": "tmv3yq8qd",
+        "live": true,
+        "text": "Börjar 12:00",
+        "size": 61,
+        "y": 77,
+        "box": false,
+        "boxOpacity": 60,
+        "shadow": true,
+        "shadowStrength": 65
+      }
+    ],
+    "logo": "ikoner/BK_förenklad logo boden cropped vit ifyllning.png",
+    "logoSize": 325,
+    "logoY": 36,
+    "background": "videor/Boden Kommun test.mp4",
     "zoom": 100,
+    "bgY": 0,
+    "videoSpeed": 80,
+    "brightness": 50,
+    "audio": "",
+    "volume": 50,
     "blur": true,
-    "blurAmount": 2
+    "blurAmount": 9
   },
-  "updatedAt": 1791656905.2764504
+  "updatedAt": 1791760194.443071
 }

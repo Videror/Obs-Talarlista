@@ -46,6 +46,7 @@ REQUIRED_FILES = ["ikoner/bodens-kommun-vapen.png"]
 DATA_DIR = os.path.join(ROOT, "data")
 DISPLAY_FILE = os.path.join(DATA_DIR, "aktuell_visning.json")
 UI_FILE = os.path.join(DATA_DIR, "installningar.json")
+PRESETS_FILE = os.path.join(DATA_DIR, "paus_presets.json")
 # Bilder och videor till pausskärmen kopieras hit så att de följer med
 # programmappen, t.ex. till en USB-sticka.
 MEDIA_DIR = os.path.join(ROOT, "paus")
@@ -53,35 +54,63 @@ MAX_NAME = 80
 MAX_TEXT = 400
 MAX_PAUSE_TEXT = 300
 
+MAX_PAUSE_TEXTS = 10
+
+# En text på pausskärmen. Pausskärmen kan ha flera.
+TEXT_DEFAULTS = {
+    "id": "",
+    "live": True,  # False = syns bara i förhandsvisningen, inte i OBS
+    "text": "",
+    "size": 64,
+    "y": 72,
+    "box": False,
+    "boxOpacity": 60,
+    "shadow": True,
+    "shadowStrength": 65,
+}
+TEXT_LIMITS = {
+    "size": (12, 240),
+    "y": (0, 100),
+    "boxOpacity": (0, 100),
+    "shadowStrength": (0, 100),
+}
+TEXT_SWITCHES = ("live", "box", "shadow")
+
 PAUSE_DEFAULTS = {
     "visible": False,
-    "text": "Paus – sändningen fortsätter strax",
-    "textSize": 64,
-    "textY": 72,
-    "textBox": False,
-    "textBoxOpacity": 60,
+    "texts": [dict(TEXT_DEFAULTS, id="t1", text="Paus – sändningen fortsätter strax")],
     "logo": "ikoner/bodens-kommun-vapen.png",
     "logoSize": 260,
     "logoY": 40,
     "background": "",
     "zoom": 100,
+    "bgY": 0,          # flytta bakgrunden upp (+) eller ner (-), i procent
+    "videoSpeed": 100, # bakgrundsvideons hastighet i procent (100 = 1x)
+    "brightness": 50,  # 50 = normal, 0 = helt svart, 100 = helt vit
+    "audio": "",       # ljudfil som loopar medan pausskärmen visas
+    "volume": 50,
     "blur": False,
     "blurAmount": 14,
 }
 # Tillåtna värden för reglagen: (minsta, största).
 PAUSE_LIMITS = {
-    "textSize": (12, 240),
-    "textY": (0, 100),
-    "textBoxOpacity": (0, 100),
     "logoSize": (20, 1000),
     "logoY": (0, 100),
-    "zoom": (100, 400),
+    "zoom": (20, 400),
+    "bgY": (-50, 50),
+    "videoSpeed": (10, 200),  # 0.1x – 2x
+    "brightness": (0, 100),
+    "volume": (0, 100),
     "blurAmount": (0, 60),
 }
-PAUSE_SWITCHES = ("visible", "blur", "textBox")
+PAUSE_SWITCHES = ("visible", "blur")
+# Äldre versioner hade bara en text med de här inställningarna.
+OLD_TEXT_KEYS = {"text": "text", "textSize": "size", "textY": "y",
+                 "textBox": "box", "textBoxOpacity": "boxOpacity"}
 FILE_TYPES = {
     "logo": ("Bilder (*.png;*.jpg;*.jpeg;*.gif;*.webp;*.svg)",),
     "background": ("Bilder och video (*.png;*.jpg;*.jpeg;*.gif;*.webp;*.mp4;*.webm;*.mov;*.m4v)",),
+    "audio": ("Ljud (*.mp3;*.wav;*.ogg;*.m4a;*.aac;*.flac;*.opus)",),
 }
 
 # De två sorters listor som appen hanterar.
@@ -166,22 +195,68 @@ def relative_media_path(value):
     return value
 
 
-def clean_pause(current, changes):
-    """Slår ihop nya pausinställningar med de gamla och kontrollerar värdena."""
-    result = dict(current)
-    for key, value in (changes or {}).items():
-        if key not in PAUSE_DEFAULTS:
-            continue
-        if key in PAUSE_LIMITS:
-            low, high = PAUSE_LIMITS[key]
-            try:
-                value = min(high, max(low, int(round(float(value)))))
-            except (TypeError, ValueError):
+def clamp(value, limits):
+    """Ett heltal inom (minsta, största), eller None om värdet är ogiltigt."""
+    low, high = limits
+    try:
+        return min(high, max(low, int(round(float(value)))))
+    except (TypeError, ValueError):
+        return None
+
+
+def clean_text_item(item, number):
+    """Kontrollerar en text på pausskärmen."""
+    result = dict(TEXT_DEFAULTS, id=f"t{number}")
+    if not isinstance(item, dict):
+        return result
+    for key, value in item.items():
+        if key in TEXT_LIMITS:
+            value = clamp(value, TEXT_LIMITS[key])
+            if value is None:
                 continue
-        elif key in PAUSE_SWITCHES:
+        elif key in TEXT_SWITCHES:
             value = bool(value)
         elif key == "text":
             value = str(value)[:MAX_PAUSE_TEXT]
+        elif key == "id":
+            value = re.sub(r"[^\w-]", "", str(value))[:20] or result["id"]
+        else:
+            continue
+        result[key] = value
+    return result
+
+
+def upgrade_pause(settings):
+    """Gör om en gammal pausskärm med en enda text till listan "texts"."""
+    if not isinstance(settings, dict) or "texts" in settings:
+        return settings
+    old = {new: settings[key] for key, new in OLD_TEXT_KEYS.items() if key in settings}
+    if not old:
+        return settings
+    upgraded = {k: v for k, v in settings.items() if k not in OLD_TEXT_KEYS}
+    # Den gamla texten hade skugga, utom när den svarta rutan var på.
+    upgraded["texts"] = [dict(old, id="t1", shadow=not old.get("box", False))]
+    return upgraded
+
+
+def clean_pause(current, changes):
+    """Slår ihop nya pausinställningar med de gamla och kontrollerar värdena."""
+    result = dict(current)
+    for key, value in (upgrade_pause(changes) or {}).items():
+        if key not in PAUSE_DEFAULTS:
+            continue
+        if key in PAUSE_LIMITS:
+            value = clamp(value, PAUSE_LIMITS[key])
+            if value is None:
+                continue
+        elif key in PAUSE_SWITCHES:
+            value = bool(value)
+        elif key == "texts":
+            if not isinstance(value, list):
+                continue
+            items = [item for item in value if isinstance(item, dict)]
+            value = [clean_text_item(item, i + 1)
+                     for i, item in enumerate(items[:MAX_PAUSE_TEXTS])]
         else:
             value = relative_media_path(value)
             if value is None:
@@ -220,7 +295,12 @@ class Api:
         self._display = {
             "talare": {"name": "", "party": ""},
             "textruta": {"text": ""},
-            "installningar": {"autoBredd": True, "datum": ""},
+            # layout: "sida" = talaren till vänster om textrutan,
+            #         "ovanfor" = talaren ovanför en alltid bred textruta.
+            "installningar": {"autoBredd": True, "datum": "", "visaDatum": True,
+                              "layout": "sida",
+                              # loggan i textrutans svarta fält ("" = inget fält)
+                              "textrutaLogga": "ikoner/bodens-kommun-logotyp-beskuren.png"},
             "paus": dict(PAUSE_DEFAULTS),
         }
         try:
@@ -247,10 +327,10 @@ class Api:
                                    "party": str(party or "")[:30]}
         return self._write_display()
 
-    def set_textbox(self, text, first=False):
-        # "first" betyder att det är textruta 0, den enda som visar datumet.
+    def set_textbox(self, text, show_date=False):
+        # show_date: textrutans eget val "Visa datum" i appen.
         self._display["textruta"] = {"text": str(text or "")[:MAX_TEXT],
-                                     "first": bool(first)}
+                                     "datum": bool(show_date)}
         return self._write_display()
 
     def set_options(self, options):
@@ -258,8 +338,16 @@ class Api:
             if "autoBredd" in options:
                 self._display["installningar"]["autoBredd"] = bool(options["autoBredd"])
             if "datum" in options:
-                # Datumet längst till höger på textruta 0, skrivs för hand.
+                # Datumet längst till höger i textrutorna, skrivs för hand.
                 self._display["installningar"]["datum"] = str(options["datum"] or "")[:40]
+            if "visaDatum" in options:
+                self._display["installningar"]["visaDatum"] = bool(options["visaDatum"])
+            if options.get("layout") in ("sida", "ovanfor"):
+                self._display["installningar"]["layout"] = options["layout"]
+            if "textrutaLogga" in options:
+                logo = relative_media_path(options["textrutaLogga"])
+                if logo is not None:
+                    self._display["installningar"]["textrutaLogga"] = logo
         return self._write_display()
 
     def set_pause(self, settings):
@@ -293,6 +381,48 @@ class Api:
         except OSError as error:
             return {"fel": f"Kunde inte kopiera filen: {error}"}
 
+    # ---------- Presets för pausskärmen ----------
+
+    def _read_presets(self):
+        try:
+            data = read_json(PRESETS_FILE)
+            return data if isinstance(data, dict) else {}
+        except (OSError, ValueError):
+            return {}
+
+    def list_pause_presets(self):
+        """Alla sparade presets, i bokstavsordning."""
+        presets = self._read_presets()
+        result = []
+        for key, p in presets.items():
+            if not isinstance(p, dict):
+                continue
+            # Presets från äldre versioner görs om till dagens format.
+            settings = clean_pause(PAUSE_DEFAULTS, p.get("settings"))
+            settings.pop("visible", None)
+            result.append({"namn": p.get("namn", key), "settings": settings})
+        return sorted(result, key=lambda p: p["namn"].lower())
+
+    def save_pause_preset(self, name, settings):
+        """Sparar pausskärmens utseende (inte om den är på) under ett namn."""
+        name = re.sub(r"\s+", " ", str(name or "")).strip()[:60]
+        if not name:
+            return {"fel": "Skriv ett namn på presetet först."}
+        cleaned = clean_pause(PAUSE_DEFAULTS, settings)
+        cleaned.pop("visible", None)
+        presets = self._read_presets()
+        key = name.lower()
+        existed = key in presets
+        presets[key] = {"namn": name, "settings": cleaned}
+        write_json(PRESETS_FILE, presets)
+        return {"namn": name, "ersatt": existed}
+
+    def delete_pause_preset(self, name):
+        presets = self._read_presets()
+        presets.pop(str(name or "").strip().lower(), None)
+        write_json(PRESETS_FILE, presets)
+        return True
+
     def media_exists(self, path):
         """True om en vald logga/bakgrund fortfarande finns i programmappen."""
         rel = relative_media_path(path)
@@ -311,8 +441,15 @@ class Api:
             return {}
 
     def save_ui(self, data):
+        """Sparar av/på-val och listor med korta id:n (t.ex. dolda textkort)."""
         if isinstance(data, dict):
-            write_json(UI_FILE, {k: v for k, v in data.items() if isinstance(v, bool)})
+            clean = {}
+            for key, value in data.items():
+                if isinstance(value, bool):
+                    clean[key] = value
+                elif isinstance(value, list):
+                    clean[key] = [str(v)[:20] for v in value[:50] if isinstance(v, str)]
+            write_json(UI_FILE, clean)
         return True
 
     # ---------- Senaste listan (sparas automatiskt) ----------

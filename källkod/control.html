@@ -256,6 +256,56 @@
     color: white;
   }
 
+  /* Dra för att ändra ordning */
+  .item.draggable .select {
+    cursor: grab;
+  }
+
+  .item.dragging {
+    opacity: 0.4;
+  }
+
+  .item.drop-before::before,
+  .item.drop-after::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 3px;
+    border-radius: 2px;
+    background: #50e3a4;
+    pointer-events: none;
+  }
+
+  .item.drop-before::before { top: -8px; }
+  .item.drop-after::after { bottom: -8px; }
+
+  /* Presets för pausskärmen */
+  .preset-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .preset-row select,
+  .preset-row input {
+    flex: 1 1 160px;
+    min-width: 0;
+    padding: 9px 12px;
+    font-size: 14px;
+  }
+
+  .pause-controls .presets {
+    margin-bottom: 6px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #3b4352;
+  }
+
+  #preset-delete.armed {
+    color: #ff9aa9;
+  }
+
   /* Raden som redigeras just nu */
   .item.editing .select {
     border-color: #f5c46b;
@@ -472,13 +522,52 @@
 
   .date-label {
     display: block;
-    margin: 14px 0 6px;
+    margin: 0 0 6px;
     color: #aeb6c5;
     font-size: 13px;
   }
 
   .date-input {
     width: 100%;
+    margin-bottom: 14px;
+  }
+
+  .tx-logo-label {
+    margin-top: 16px;
+  }
+
+  /* 📅-knappen på varje textruta: visa datumet när just den textrutan visas */
+  .flag {
+    position: absolute;
+    top: 6px;
+    right: 34px;
+    min-width: 26px;
+    height: 26px;
+    padding: 0;
+    border-radius: 6px;
+    background: transparent;
+    border-color: transparent;
+    font-size: 13px;
+    filter: grayscale(1);
+    opacity: 0.45;
+  }
+
+  .flag:hover {
+    background: #3d4658;
+    border-color: #50e3a4;
+    opacity: 0.8;
+  }
+
+  .flag[aria-pressed="true"] {
+    background: #1b5d48;
+    border-color: #50e3a4;
+    filter: none;
+    opacity: 1;
+  }
+
+  /* Textrutorna har plats för 📅 bredvid ✕ */
+  .items.single .select {
+    padding-right: 66px;
   }
 
   /* ---------- Pausskärm, alltid högst upp ---------- */
@@ -560,8 +649,156 @@
     margin-top: 0;
   }
 
-  #pause-text {
+  /* Ett kort per text på pausskärmen */
+  .text-card {
+    position: relative;
+    margin-bottom: 12px;
+    padding: 12px 14px 14px;
+    background: #222835;
+    border: 1px solid #3b4352;
+    border-radius: 10px;
+  }
+
+  .text-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+
+  .text-card-title {
+    color: #d8dde6;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .text-card .link {
+    margin-top: 0;
+  }
+
+  .text-remove.armed {
+    color: #ff9aa9;
+  }
+
+  /* Dra i rubriken för att ändra ordning på texterna */
+  .drag-handle {
+    cursor: grab;
+    user-select: none;
+  }
+
+  .text-card.dragging {
+    opacity: 0.4;
+  }
+
+  .text-card.drop-before::before,
+  .text-card.drop-after::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 3px;
+    border-radius: 2px;
+    background: #50e3a4;
+    pointer-events: none;
+  }
+
+  .text-card.drop-before::before { top: -8px; }
+  .text-card.drop-after::after { bottom: -8px; }
+
+  /* Tänd/släck en text i OBS */
+  .text-card-head {
+    gap: 10px;
+  }
+
+  .text-card-head .text-card-title {
+    flex: 1;
+  }
+
+  .live-toggle {
+    min-height: 30px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+
+  .text-card .live-toggle[aria-pressed="true"] {
+    background: #5a4520;
+    border-color: #e0b04a;
+    color: #ffe2a3;
+  }
+
+  .text-card.offair {
+    border-style: dashed;
+  }
+
+  /* Minimerat kort (inställningarna dolda): så lågt som möjligt,
+     med textfältet på en rad. */
+  .text-card.collapsed {
+    margin-bottom: 6px;
+    padding: 6px 10px;
+  }
+
+  .text-card.collapsed .text-card-head {
+    margin-bottom: 4px;
+  }
+
+  .text-card.collapsed .live-toggle {
+    min-height: 24px;
+    padding: 0 8px;
+    font-size: 11px;
+  }
+
+  .text-card.collapsed textarea {
+    height: 32px;
+    min-height: 0;
+    padding: 5px 10px;
+    font-size: 14px;
+    line-height: 1.4;
+    resize: none;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  /* Triangeln till vänster om "Text 1": expandera/minimera inställningarna */
+  .text-collapse {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border-radius: 6px;
+    background: #2b3240;
+    border-color: #41495a;
+    color: #d8dde6;
+    font-size: 11px;
+    line-height: 1;
+  }
+
+  .text-card.collapsed .text-collapse {
+    width: 22px;
+    height: 22px;
+    font-size: 10px;
+  }
+
+  .text-card-actions {
+    display: flex;
+    gap: 16px;
+  }
+
+  .slider-hint {
+    margin: 4px 0 0;
+    color: #929bab;
+    font-size: 12px;
+  }
+
+  .text-card textarea {
     width: 100%;
+  }
+
+  .switch-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
   }
 
   .slider {
@@ -717,33 +954,73 @@
 
     <div id="pause-body" class="pause-body">
       <div class="pause-controls">
-        <h3>Text</h3>
-        <textarea id="pause-text" rows="2" maxlength="300"
-                  placeholder="Text på pausskärmen…" aria-label="Text på pausskärmen"></textarea>
-        <div class="slider">
-          <label for="pause-text-size">Textstorlek</label>
-          <input type="range" id="pause-text-size" data-key="textSize" min="12" max="240">
-          <output for="pause-text-size"></output>
+        <div class="presets">
+          <h3>Presets</h3>
+          <div class="preset-row">
+            <select id="preset-select" aria-label="Sparade presets"></select>
+            <button type="button" id="preset-apply" class="small">Använd</button>
+          </div>
+          <div class="preset-row">
+            <input id="preset-name" type="text" maxlength="60" autocomplete="off"
+                   placeholder="Namn på nytt preset…" aria-label="Namn på preset">
+            <button type="button" id="preset-save" class="small">💾 Spara som preset</button>
+          </div>
+          <button type="button" id="preset-delete" class="link">Ta bort valt preset</button>
+          <p id="preset-message" class="msg" aria-live="polite"></p>
         </div>
-        <div class="slider">
-          <label for="pause-text-y">Textens höjd</label>
-          <input type="range" id="pause-text-y" data-key="textY" data-invert min="0" max="100">
-          <output for="pause-text-y"></output>
-        </div>
-        <button type="button" id="pause-text-box" class="toggle small switch"
-                aria-pressed="false">Svart ruta bakom texten: av</button>
-        <div class="slider">
-          <label for="pause-text-box-opacity">Rutans opacitet</label>
-          <input type="range" id="pause-text-box-opacity" data-key="textBoxOpacity"
-                 data-needs="textBox" min="0" max="100">
-          <output for="pause-text-box-opacity"></output>
-        </div>
+
+        <h3>Texter</h3>
+        <div id="pause-text-list"></div>
+        <button type="button" id="pause-text-add" class="small">+ Lägg till text</button>
+
+        <!-- Mall för en text på pausskärmen, kopieras av JavaScript. -->
+        <template id="pause-text-template">
+          <div class="text-card">
+            <div class="text-card-head">
+              <button type="button" class="text-collapse" aria-expanded="true"></button>
+              <span class="text-card-title drag-handle" title="Dra för att ändra ordning"></span>
+              <button type="button" class="toggle small live-toggle" data-switch="live"
+                      aria-pressed="false" title="Tänd eller släck texten i OBS"></button>
+              <span class="text-card-actions">
+                <button type="button" class="link text-duplicate">Duplicera</button>
+                <button type="button" class="link text-remove">Ta bort</button>
+              </span>
+            </div>
+            <textarea data-field="text" rows="2" maxlength="300"
+                      placeholder="Text på pausskärmen…"></textarea>
+            <div class="text-card-settings">
+            <div class="slider">
+              <label>Textstorlek</label>
+              <input type="range" data-field="size" min="12" max="240">
+              <output></output>
+            </div>
+            <div class="slider">
+              <label>Textens höjd</label>
+              <input type="range" data-field="y" data-invert min="0" max="100">
+              <output></output>
+            </div>
+            <div class="switch-row">
+              <button type="button" class="toggle small" data-switch="box" aria-pressed="false"></button>
+              <button type="button" class="toggle small" data-switch="shadow" aria-pressed="false"></button>
+            </div>
+            <div class="slider">
+              <label>Rutans opacitet</label>
+              <input type="range" data-field="boxOpacity" data-needs="box" min="0" max="100">
+              <output></output>
+            </div>
+            <div class="slider">
+              <label>Skuggans styrka</label>
+              <input type="range" data-field="shadowStrength" data-needs="shadow" min="0" max="100">
+              <output></output>
+            </div>
+            </div>
+          </div>
+        </template>
 
         <h3>Logga</h3>
         <div class="file-row">
           <span id="pause-logo-name" class="file-name"></span>
           <button type="button" id="pause-logo-browse" class="small">Bläddra…</button>
-          <button type="button" id="pause-logo-default" class="small">Standard</button>
           <button type="button" id="pause-logo-none" class="small">Ingen</button>
         </div>
         <p id="pause-logo-missing" class="msg error" hidden>
@@ -773,9 +1050,25 @@
         </p>
         <div class="slider">
           <label for="pause-zoom">Zoom</label>
-          <input type="range" id="pause-zoom" data-key="zoom" min="100" max="400">
+          <input type="range" id="pause-zoom" data-key="zoom" min="20" max="400">
           <output for="pause-zoom"></output>
         </div>
+        <div class="slider">
+          <label for="pause-bg-y">Bakgrundens höjd</label>
+          <input type="range" id="pause-bg-y" data-key="bgY" min="-50" max="50">
+          <output for="pause-bg-y"></output>
+        </div>
+        <div class="slider">
+          <label for="pause-video-speed">Videons hastighet</label>
+          <input type="range" id="pause-video-speed" data-key="videoSpeed" min="10" max="200" step="5">
+          <output for="pause-video-speed"></output>
+        </div>
+        <div class="slider">
+          <label for="pause-brightness">Ljusstyrka</label>
+          <input type="range" id="pause-brightness" data-key="brightness" min="0" max="100">
+          <output for="pause-brightness"></output>
+        </div>
+        <p class="slider-hint">50 % är normalt, 0 % helt svart och 100 % helt vit.</p>
         <button type="button" id="pause-blur" class="toggle small switch"
                 aria-pressed="false">Oskärpa: av</button>
         <div class="slider">
@@ -784,6 +1077,26 @@
                  data-needs="blur" min="0" max="60">
           <output for="pause-blur-amount"></output>
         </div>
+
+        <h3>Ljud (loopar medan pausskärmen visas)</h3>
+        <div class="file-row">
+          <span id="pause-audio-name" class="file-name"></span>
+          <button type="button" id="pause-audio-browse" class="small">Bläddra…</button>
+          <button type="button" id="pause-audio-none" class="small">Ta bort</button>
+        </div>
+        <p id="pause-audio-missing" class="msg error" hidden>
+          Filen finns inte längre där den valdes (flyttad eller borttagen?).
+          Välj den igen med Bläddra.
+        </p>
+        <div class="slider">
+          <label for="pause-volume">Volym</label>
+          <input type="range" id="pause-volume" data-key="volume" min="0" max="100">
+          <output for="pause-volume"></output>
+        </div>
+        <p class="slider-hint">
+          Ljudet hörs bara i OBS, inte i förhandsvisningen. Bocka i
+          <b>Kontrollera ljud via OBS</b> på webbläsarkällan så kommer ljudet med i sändningen.
+        </p>
 
         <p id="pause-message" class="msg" aria-live="polite"></p>
       </div>
@@ -865,6 +1178,10 @@
         Visas nu: <span class="current" id="tx-current">Ingen</span>
       </div>
 
+      <label for="tx-date" class="date-label">Datum (visas längst till höger i textrutor med 📅 påslaget)</label>
+      <input id="tx-date" class="date-input" type="text" maxlength="40" autocomplete="off"
+             placeholder="t.ex. 10 oktober 2026">
+
       <input id="tx-search" class="search" type="search" autocomplete="off"
              placeholder="Sök text eller nummer…" aria-label="Sök textruta">
 
@@ -889,9 +1206,23 @@
         Gör textrutan bredare automatiskt när ingen talare visas
       </label>
 
-      <label for="tx-date" class="date-label">Datum längst till höger på textruta 0 (lämna tomt för inget datum)</label>
-      <input id="tx-date" class="date-input" type="text" maxlength="40" autocomplete="off"
-             placeholder="t.ex. 10 oktober 2026">
+      <label class="option">
+        <input type="checkbox" id="layout-stacked">
+        Talare ovanför textrutan (textrutan är då alltid bred och talarrutan
+        växer åt höger vid långa namn)
+      </label>
+
+      <label class="date-label tx-logo-label" for="tx-logo-browse">Logga i textrutans svarta fält</label>
+      <div class="file-row">
+        <span id="tx-logo-name" class="file-name"></span>
+        <button type="button" id="tx-logo-browse" class="small">Bläddra…</button>
+        <button type="button" id="tx-logo-none" class="small">Ingen</button>
+      </div>
+      <p id="tx-logo-missing" class="msg error" hidden>
+        Filen finns inte längre där den valdes (flyttad eller borttagen?).
+        Välj den igen med Bläddra.
+      </p>
+      <p id="tx-logo-message" class="msg" aria-live="polite"></p>
 
       <div class="lists">
         <h3>Sparade textrutelistor</h3>
@@ -930,8 +1261,10 @@
         <li>I OBS: klicka <b>+</b> under Källor → <b>Webbläsare</b>.</li>
         <li>Bocka i <b>Lokal fil</b>, klicka <b>Bläddra</b> och välj
             <b>overlay.html</b> i programmets mapp.</li>
-        <li>Sätt bredd <b>1920</b> och höjd <b>1080</b>. Klart! Både talare och
+        <li>Sätt bredd <b>1920</b> och höjd <b>1080</b>. Både talare och
             textrutor visas i samma källa.</li>
+        <li>Bocka i <b>Kontrollera ljud via OBS</b>, så kommer pausskärmens
+            ljud med i sändningen. Klart!</li>
       </ol>
     </details>
   </section>
@@ -939,7 +1272,8 @@
   <footer>
     Listorna sparas automatiskt. Enter i sökrutan väljer när det bara finns
     en träff – skriv t.ex. 3 i textrutornas sökruta och tryck Enter för att
-    visa textruta nummer 3. Numren syns bara här, inte i sändningen. Klicka på ✎ i hörnet av en knapp för att ändra den (Esc avbryter)
+    visa textruta nummer 3. Numren syns bara här, inte i sändningen.
+    Dra en textruta upp eller ner för att ändra ordningen. Klicka på ✎ i hörnet av en knapp för att ändra den (Esc avbryter)
     och på ✕ två gånger för att ta bort den.
     När appen stängs släcks allt i OBS. Partier och ikoner ställer du in i
     filen partier.js.
@@ -999,9 +1333,10 @@
        search    texten som sökningen letar i
        fill      ritar innehållet i en knapp (får även radens nummer)
        numbered  true om man kan söka på radens nummer (0, 1, 2 …)
+       sortable  true om raderna kan dras för att ändra ordningen
        readForm  läser formuläret och returnerar ett nytt objekt
        loadForm  fyller formuläret med ett objekt som ska redigeras
-       send      skickar ett objekt (eller null) och dess nummer till OBS via appen
+       send      skickar ett objekt (eller null) till OBS via appen
   */
   function createPanel(cfg) {
     const $ = id => document.getElementById(`${cfg.prefix}-${id}`);
@@ -1118,6 +1453,28 @@
       return remove;
     }
 
+    // En liten av/på-knapp på raden (t.ex. 📅 "Visa datum"). Visas raden i
+    // OBS just nu uppdateras den direkt.
+    function buildFlagButton(item, flag) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "flag";
+      button.textContent = flag.label;
+      button.title = flag.title;
+      button.setAttribute("aria-label", `${flag.title}: ${cfg.label(item)}`);
+      button.setAttribute("aria-pressed", String(Boolean(item[flag.key])));
+      button.addEventListener("click", () => {
+        item[flag.key] = !item[flag.key];
+        saveSession();
+        if (cfg.key(item) === shownKey) {
+          show(item);
+        } else {
+          renderList();
+        }
+      });
+      return button;
+    }
+
     function buildEditButton(item) {
       const edit = document.createElement("button");
       edit.type = "button";
@@ -1137,6 +1494,7 @@
       let count = `${items.length} i listan`;
       if (listName) count += ` “${listName}”`;
       if (q && visible.length !== items.length) count += ` – visar ${visible.length}`;
+      if (cfg.sortable && !q && items.length > 1) count += " · dra för att ändra ordning";
       ui.count.textContent = count;
 
       ui.items.replaceChildren();
@@ -1156,6 +1514,8 @@
         const wrap = document.createElement("div");
         wrap.className = "item";
         wrap.classList.toggle("editing", item === editing);
+        // Ordningen går bara att ändra när hela listan syns (ingen sökning).
+        if (cfg.sortable && !q) enableDrag(wrap, item);
 
         const select = document.createElement("button");
         select.type = "button";
@@ -1167,7 +1527,8 @@
         cfg.fill(select, item, items.indexOf(item));
         select.addEventListener("click", () => show(item));
 
-        wrap.append(select, buildEditButton(item), buildRemoveButton(item));
+        wrap.append(select, buildEditButton(item), buildRemoveButton(item),
+          ...(cfg.flags || []).map(flag => buildFlagButton(item, flag)));
         ui.items.append(wrap);
       });
     }
@@ -1184,9 +1545,7 @@
     function show(item) {
       setShown(item);
       if (!api) return;
-      // Skicka med radens nummer (-1 om inget visas).
-      const index = item ? items.findIndex(other => cfg.key(other) === cfg.key(item)) : -1;
-      cfg.send(item, index).catch(error => {
+      cfg.send(item).catch(error => {
         setMessage(ui.message, `Kunde inte uppdatera OBS: ${error}`, "error");
       });
     }
@@ -1256,7 +1615,9 @@
 
       const old = items[index];
       const wasShown = cfg.key(old) === shownKey;
-      items[index] = item;
+      // Behåll sådant formuläret inte rör, t.ex. "Visa datum".
+      items[index] = { ...old, ...item };
+      item = items[index];
       editing = null;
       resetEditForm();
       saveSession();
@@ -1269,6 +1630,69 @@
       }
       setMessage(ui.message, `Ändrade till “${cfg.label(item)}”.`, "ok");
       return true;
+    }
+
+    /* ----- Dra för att ändra ordning ----- */
+
+    let dragFrom = -1;
+
+    function clearDropMarks() {
+      ui.items.querySelectorAll(".drop-before, .drop-after").forEach(el => {
+        el.classList.remove("drop-before", "drop-after");
+      });
+    }
+
+    // Övre halvan av en rad = lägg före, nedre halvan = lägg efter.
+    function dropsAfter(wrap, event) {
+      const rect = wrap.getBoundingClientRect();
+      return event.clientY > rect.top + rect.height / 2;
+    }
+
+    function enableDrag(wrap, item) {
+      wrap.draggable = true;
+      wrap.classList.add("draggable");
+
+      wrap.addEventListener("dragstart", event => {
+        dragFrom = items.indexOf(item);
+        event.dataTransfer.effectAllowed = "move";
+        event.dataTransfer.setData("text/plain", String(dragFrom));
+        wrap.classList.add("dragging");
+      });
+
+      wrap.addEventListener("dragend", () => {
+        dragFrom = -1;
+        wrap.classList.remove("dragging");
+        clearDropMarks();
+      });
+
+      wrap.addEventListener("dragover", event => {
+        if (dragFrom < 0) return;
+        event.preventDefault();
+        event.dataTransfer.dropEffect = "move";
+        const after = dropsAfter(wrap, event);
+        if (!wrap.classList.contains(after ? "drop-after" : "drop-before")) {
+          clearDropMarks();
+          wrap.classList.add(after ? "drop-after" : "drop-before");
+        }
+      });
+
+      wrap.addEventListener("drop", event => {
+        if (dragFrom < 0) return;
+        event.preventDefault();
+        moveItem(dragFrom, items.indexOf(item) + (dropsAfter(wrap, event) ? 1 : 0));
+      });
+    }
+
+    function moveItem(from, to) {
+      dragFrom = -1;
+      // Raden tas bort först, så allt efter den flyttar upp ett steg.
+      if (from < to) to -= 1;
+      if (from !== to && from >= 0) {
+        const [moved] = items.splice(from, 1);
+        items.splice(to, 0, moved);
+        saveSession();
+      }
+      renderList();
     }
 
     function removeItem(item) {
@@ -1602,15 +2026,20 @@
     folder: "textrutor",
     defaultListName: "Textrutor",
 
+    // I filerna är en textruta bara text, eller { text, datum: true }
+    // om "Visa datum" är påslaget. Äldre listor fungerar därför som förut.
     clean(row) {
       const text = cleanText(typeof row === "string" ? row : row && row.text, MAX_TEXT);
-      return text ? { text } : null;
+      if (!text) return null;
+      return { text, showDate: Boolean(row && typeof row === "object" && row.datum) };
     },
-    toFile: item => item.text,
+    toFile: item => (item.showDate ? { text: item.text, datum: true } : item.text),
     key: item => item.text,
     label: item => item.text,
     search: item => item.text,
     numbered: true,
+    sortable: true,
+    flags: [{ key: "showDate", label: "📅", title: "Visa datum i OBS för den här textrutan" }],
     // Numret syns bara här i kontrollpanelen, aldrig i sändningen.
     fill(button, item, number) {
       const index = document.createElement("span");
@@ -1635,8 +2064,7 @@
       updateChars();
     },
     focusForm() { txNew.focus(); },
-    // Textruta 0 är den enda som visar datumet.
-    send: (item, index) => api.set_textbox(item ? item.text : "", index === 0)
+    send: item => api.set_textbox(item ? item.text : "", Boolean(item && item.showDate))
   });
 
   /* ---------- Layout: sida vid sida när fönstret är brett ---------- */
@@ -1656,6 +2084,21 @@
     if (api) api.set_options({ autoBredd: autoWide.checked });
   });
 
+  /* ---------- Talare ovanför textrutan ---------- */
+
+  // I det läget är textrutan alltid bred, så "bredare automatiskt" spelar ingen roll.
+  const layoutStacked = document.getElementById("layout-stacked");
+
+  function updateLayoutOption() {
+    autoWide.disabled = layoutStacked.checked;
+    autoWide.closest("label").style.opacity = layoutStacked.checked ? 0.5 : "";
+  }
+
+  layoutStacked.addEventListener("change", () => {
+    updateLayoutOption();
+    if (api) api.set_options({ layout: layoutStacked.checked ? "ovanfor" : "sida" });
+  });
+
   /* ---------- Datum i textrutan ---------- */
 
   // Skickas till OBS en kort stund efter att man slutat skriva.
@@ -1670,7 +2113,8 @@
 
   /* ---------- Vad som är dolt/visat (sparas till nästa gång) ---------- */
 
-  let uiState = { pauseOpen: true, previewOpen: true };
+  // hiddenTexts: id:n på pausskärmens textkort vars inställningar är dolda.
+  let uiState = { pauseOpen: true, previewOpen: true, hiddenTexts: [] };
 
   function saveUi() {
     if (api) api.save_ui(uiState);
@@ -1680,12 +2124,14 @@
 
   const DEFAULT_LOGO = "ikoner/bodens-kommun-vapen.png";
   const UNITS = {
-    textSize: "px", textY: "%", textBoxOpacity: "%",
-    logoSize: "px", logoY: "%", zoom: "%", blurAmount: "px"
+    logoSize: "px", logoY: "%", zoom: "%", bgY: "%", brightness: "%",
+    blurAmount: "px", volume: "%"
   };
+  // Reglage som visar sitt värde på ett eget sätt (100 → "1.00x").
+  const FORMATS = { videoSpeed: value => `${(value / 100).toFixed(2)}x` };
+  const VIDEO_FILE = /\.(mp4|webm|mov|m4v|ogv)$/i;
   // Av/på-knappar i pausskärmen: knappens id → [inställning, text på knappen]
   const SWITCHES = {
-    "pause-text-box": ["textBox", "Svart ruta bakom texten"],
     "pause-blur": ["blur", "Oskärpa"]
   };
   const byId = id => document.getElementById(id);
@@ -1694,11 +2140,12 @@
   const pauseToggle = byId("pause-toggle");
   const pauseCollapse = byId("pause-collapse");
   const pauseBody = byId("pause-body");
-  const pauseText = byId("pause-text");
   const pauseMessage = byId("pause-message");
   const logoName = byId("pause-logo-name");
   const bgName = byId("pause-bg-name");
   const bgNone = byId("pause-bg-none");
+  const audioName = byId("pause-audio-name");
+  const audioNone = byId("pause-audio-none");
   const previewToggle = byId("preview-toggle");
   const previewBox = byId("preview-box");
   const previewFrame = byId("preview-frame");
@@ -1719,17 +2166,20 @@
     pauseToggle.textContent = on ? "■ Släck pausskärmen" : "⏸ Visa pausskärm";
     pauseToggle.setAttribute("aria-pressed", String(on));
 
-    // Skriv inte över texten medan man skriver i rutan.
-    if (document.activeElement !== pauseText) pauseText.value = pause.text || "";
+    syncTextCards();
 
     sliders.forEach(slider => {
       const value = pause[slider.dataset.key];
       // Höjdreglagen är omvända: åt höger = högre upp på skärmen.
       if (value !== undefined) slider.value = invertible(slider, value);
-      slider.nextElementSibling.textContent = `${slider.value} ${UNITS[slider.dataset.key]}`;
+      slider.nextElementSibling.textContent = FORMATS[slider.dataset.key]
+        ? FORMATS[slider.dataset.key](Number(slider.value))
+        : `${slider.value} ${UNITS[slider.dataset.key]}`;
       // Reglage som hör till en av/på-knapp går bara att dra när den är på.
       if (slider.dataset.needs) slider.disabled = !pause[slider.dataset.needs];
     });
+    // Hastigheten gäller bara när bakgrunden är en video.
+    byId("pause-video-speed").disabled = !VIDEO_FILE.test(pause.background || "");
 
     Object.entries(SWITCHES).forEach(([id, [key, label]]) => {
       const button = byId(id);
@@ -1744,13 +2194,20 @@
     bgName.textContent = pause.background ? fileName(pause.background) : "Ingen – mörk standardbakgrund";
     bgName.title = pause.background || "";
     bgNone.disabled = !pause.background;
+    audioName.textContent = pause.audio ? fileName(pause.audio) : "Inget ljud";
+    audioName.title = pause.audio || "";
+    audioNone.disabled = !pause.audio;
     checkMedia();
   }
 
   // Varnar om en vald logga eller bakgrund inte finns kvar, t.ex. om
   // filen har flyttats. Kollas när sökvägen ändras och när man kommer
   // tillbaka till appens fönster.
-  const MEDIA_WARNINGS = { logo: byId("pause-logo-missing"), background: byId("pause-bg-missing") };
+  const MEDIA_WARNINGS = {
+    logo: byId("pause-logo-missing"),
+    background: byId("pause-bg-missing"),
+    audio: byId("pause-audio-missing")
+  };
   let checkedMedia = {};
 
   async function checkMedia(force) {
@@ -1770,6 +2227,240 @@
   function invertible(slider, value) {
     return slider.dataset.invert !== undefined ? 100 - Number(value) : Number(value);
   }
+
+  /* ---------- Texterna på pausskärmen (ett kort per text) ---------- */
+
+  const MAX_PAUSE_TEXTS = 10;
+  const TEXT_UNITS = { size: "px", y: "%", boxOpacity: "%", shadowStrength: "%" };
+  const TEXT_SWITCHES = { box: "Svart ruta", shadow: "Skugga" };
+  // Nya texter börjar släckta, så att man kan skriva klart innan de syns i OBS.
+  // Unikt id för en ny text, även om flera skapas samma millisekund.
+  let textIdCounter = 0;
+  function newTextId() {
+    textIdCounter += 1;
+    return `t${Date.now().toString(36)}${textIdCounter}`;
+  }
+
+  const NEW_TEXT = {
+    live: false, text: "", size: 64, y: 50,
+    box: false, boxOpacity: 60, shadow: true, shadowStrength: 65
+  };
+  const textList = byId("pause-text-list");
+  const textTemplate = byId("pause-text-template");
+  const textAdd = byId("pause-text-add");
+  let textCardsKey = null;
+
+  function pauseTextList() {
+    return Array.isArray(pause.texts) ? pause.texts : [];
+  }
+
+  // Ritar om korten bara när texter lagts till eller tagits bort, annars
+  // uppdateras värdena på plats (så att man inte tappar markören när man skriver).
+  function syncTextCards(force) {
+    const texts = pauseTextList();
+    const key = texts.map(t => t.id).join(",");
+    if (force || key !== textCardsKey) {
+      textCardsKey = key;
+      textList.replaceChildren(...texts.map(buildTextCard));
+    }
+    [...textList.children].forEach((card, i) => fillTextCard(card, texts[i], i));
+    textAdd.disabled = texts.length >= MAX_PAUSE_TEXTS;
+    textAdd.textContent = texts.length >= MAX_PAUSE_TEXTS
+      ? `Max ${MAX_PAUSE_TEXTS} texter` : "+ Lägg till text";
+  }
+
+  function textSettingsHidden(id) {
+    return Array.isArray(uiState.hiddenTexts) && uiState.hiddenTexts.includes(id);
+  }
+
+  function fillTextCard(card, t, i) {
+    card.querySelector(".text-card-title").textContent = `⠿ Text ${i + 1}`;
+    const hidden = textSettingsHidden(t.id);
+    card.querySelector(".text-card-settings").hidden = hidden;
+    card.classList.toggle("collapsed", hidden);
+    card.querySelector(".text-duplicate").disabled = pauseTextList().length >= MAX_PAUSE_TEXTS;
+    // Triangel ner = expandera, triangel upp = minimera.
+    const collapse = card.querySelector(".text-collapse");
+    collapse.textContent = hidden ? "▼" : "▲";
+    collapse.title = hidden ? "Visa inställningar" : "Dölj inställningar";
+    collapse.setAttribute("aria-label", `${collapse.title} för text ${i + 1}`);
+    collapse.setAttribute("aria-expanded", String(!hidden));
+    const area = card.querySelector('[data-field="text"]');
+    if (document.activeElement !== area) area.value = t.text || "";
+    card.querySelectorAll('input[type="range"]').forEach(slider => {
+      const field = slider.dataset.field;
+      if (t[field] !== undefined) slider.value = invertible(slider, t[field]);
+      slider.nextElementSibling.textContent = `${slider.value} ${TEXT_UNITS[field]}`;
+      if (slider.dataset.needs) slider.disabled = !t[slider.dataset.needs];
+    });
+    card.querySelectorAll("[data-switch]").forEach(button => {
+      const key = button.dataset.switch;
+      button.setAttribute("aria-pressed", String(Boolean(t[key])));
+      button.textContent = key === "live"
+        ? (t.live ? "● Visas i OBS" : "○ Släckt i OBS")
+        : `${TEXT_SWITCHES[key]}: ${t[key] ? "på" : "av"}`;
+    });
+    card.classList.toggle("offair", !t.live);
+  }
+
+  function updateText(id, changes, immediate) {
+    changePause({
+      texts: pauseTextList().map(t => (t.id === id ? { ...t, ...changes } : t))
+    }, immediate);
+  }
+
+  function buildTextCard(t) {
+    const card = textTemplate.content.firstElementChild.cloneNode(true);
+    const id = t.id;
+
+    // Koppla etiketterna till reglagen.
+    card.querySelectorAll(".slider").forEach((row, n) => {
+      const input = row.querySelector("input");
+      input.id = `pause-${id}-${n}`;
+      row.querySelector("label").htmlFor = input.id;
+    });
+
+    const area = card.querySelector('[data-field="text"]');
+    area.setAttribute("aria-label", "Text på pausskärmen");
+    area.addEventListener("input", () => updateText(id, { text: area.value }));
+
+    card.querySelectorAll('input[type="range"]').forEach(slider => {
+      slider.addEventListener("input", () => {
+        updateText(id, { [slider.dataset.field]: invertible(slider, slider.value) });
+      });
+    });
+
+    card.querySelectorAll("[data-switch]").forEach(button => {
+      button.addEventListener("click", () => {
+        const current = pauseTextList().find(x => x.id === id) || {};
+        updateText(id, { [button.dataset.switch]: !current[button.dataset.switch] }, true);
+      });
+    });
+
+    enableTextDrag(card, id);
+
+    // Kopia med samma inställningar, direkt under originalet. Den börjar
+    // alltid släckt i OBS så att man kan ändra den innan den syns.
+    card.querySelector(".text-duplicate").addEventListener("click", () => {
+      const texts = pauseTextList();
+      const index = texts.findIndex(x => x.id === id);
+      if (index < 0 || texts.length >= MAX_PAUSE_TEXTS) return;
+      const copy = { ...texts[index], id: newTextId(), live: false };
+      changePause({ texts: [...texts.slice(0, index + 1), copy, ...texts.slice(index + 1)] }, true);
+    });
+
+    // Dölj/visa reglagen. Textfältet syns alltid. Valet sparas till nästa gång.
+    card.querySelector(".text-collapse").addEventListener("click", () => {
+      const hiddenIds = Array.isArray(uiState.hiddenTexts) ? uiState.hiddenTexts : [];
+      uiState.hiddenTexts = hiddenIds.includes(id)
+        ? hiddenIds.filter(x => x !== id)
+        : [...hiddenIds, id];
+      saveUi();
+      syncTextCards();
+    });
+
+    // Två klick krävs för att ta bort en text.
+    const remove = card.querySelector(".text-remove");
+    let armed = false;
+    let timer = 0;
+    remove.addEventListener("click", () => {
+      if (!armed) {
+        armed = true;
+        remove.classList.add("armed");
+        remove.textContent = "Klicka igen för att ta bort";
+        timer = window.setTimeout(() => {
+          armed = false;
+          remove.classList.remove("armed");
+          remove.textContent = "Ta bort";
+        }, 3000);
+        return;
+      }
+      window.clearTimeout(timer);
+      if (textSettingsHidden(id)) {
+        uiState.hiddenTexts = uiState.hiddenTexts.filter(x => x !== id);
+        saveUi();
+      }
+      changePause({ texts: pauseTextList().filter(x => x.id !== id) }, true);
+    });
+
+    return card;
+  }
+
+  /* ----- Dra textkorten för att ändra ordning ----- */
+
+  // Bara rubriken "⠿ Text 1" går att dra i, så att reglagen och
+  // textfältet fungerar som vanligt.
+  const TEXT_DRAG_TYPE = "application/x-paus-text";
+  let textDragId = null;
+
+  function clearTextDropMarks() {
+    textList.querySelectorAll(".drop-before, .drop-after").forEach(el => {
+      el.classList.remove("drop-before", "drop-after");
+    });
+  }
+
+  function cardDropsAfter(card, event) {
+    const rect = card.getBoundingClientRect();
+    return event.clientY > rect.top + rect.height / 2;
+  }
+
+  function enableTextDrag(card, id) {
+    const handle = card.querySelector(".drag-handle");
+    handle.addEventListener("mousedown", () => { card.draggable = true; });
+    handle.addEventListener("mouseup", () => { card.draggable = false; });
+
+    card.addEventListener("dragstart", event => {
+      if (!card.draggable) return;
+      textDragId = id;
+      event.dataTransfer.effectAllowed = "move";
+      event.dataTransfer.setData(TEXT_DRAG_TYPE, id);
+      card.classList.add("dragging");
+    });
+
+    card.addEventListener("dragend", () => {
+      card.draggable = false;
+      textDragId = null;
+      card.classList.remove("dragging");
+      clearTextDropMarks();
+    });
+
+    card.addEventListener("dragover", event => {
+      if (!textDragId) return;
+      event.preventDefault();
+      event.dataTransfer.dropEffect = "move";
+      const after = cardDropsAfter(card, event);
+      if (!card.classList.contains(after ? "drop-after" : "drop-before")) {
+        clearTextDropMarks();
+        card.classList.add(after ? "drop-after" : "drop-before");
+      }
+    });
+
+    card.addEventListener("drop", event => {
+      if (!textDragId) return;
+      // Stoppa också att id:t klistras in om man släpper över ett textfält.
+      event.preventDefault();
+      const texts = pauseTextList();
+      const from = texts.findIndex(t => t.id === textDragId);
+      let to = texts.findIndex(t => t.id === id) + (cardDropsAfter(card, event) ? 1 : 0);
+      textDragId = null;
+      clearTextDropMarks();
+      if (from < 0) return;
+      if (from < to) to -= 1;
+      if (from === to) return;
+      const reordered = texts.slice();
+      const [moved] = reordered.splice(from, 1);
+      reordered.splice(to, 0, moved);
+      changePause({ texts: reordered }, true);
+    });
+  }
+
+  textAdd.addEventListener("click", () => {
+    if (pauseTextList().length >= MAX_PAUSE_TEXTS) return;
+    const id = newTextId();
+    changePause({ texts: [...pauseTextList(), { ...NEW_TEXT, id }] }, true);
+    const area = textList.lastElementChild && textList.lastElementChild.querySelector("textarea");
+    if (area) area.focus();
+  });
 
   function sendPreview() {
     if (previewLoaded && previewFrame.contentWindow) {
@@ -1797,9 +2488,11 @@
 
   async function browse(kind, key) {
     if (!api) return;
-    setMessage(pauseMessage, kind === "background"
-      ? "Välj en bild eller video. Filen kopieras till mappen paus, stora videor kan ta en stund."
-      : "Välj en bild.");
+    setMessage(pauseMessage, {
+      background: "Välj en bild eller video. Filen kopieras till mappen paus, stora videor kan ta en stund.",
+      audio: "Välj en ljudfil. Den kopieras till mappen paus.",
+      logo: "Välj en bild."
+    }[kind]);
     let result;
     try {
       result = await api.choose_media(kind);
@@ -1853,7 +2546,6 @@
   });
 
   pauseToggle.addEventListener("click", () => changePause({ visible: !pause.visible }, true));
-  pauseText.addEventListener("input", () => changePause({ text: pauseText.value }));
   sliders.forEach(slider => {
     slider.addEventListener("input", () => {
       changePause({ [slider.dataset.key]: invertible(slider, slider.value) });
@@ -1863,10 +2555,155 @@
     byId(id).addEventListener("click", () => changePause({ [key]: !pause[key] }, true));
   });
   byId("pause-logo-browse").addEventListener("click", () => browse("logo", "logo"));
-  byId("pause-logo-default").addEventListener("click", () => changePause({ logo: DEFAULT_LOGO }, true));
   byId("pause-logo-none").addEventListener("click", () => changePause({ logo: "" }, true));
   byId("pause-bg-browse").addEventListener("click", () => browse("background", "background"));
   bgNone.addEventListener("click", () => changePause({ background: "" }, true));
+  byId("pause-audio-browse").addEventListener("click", () => browse("audio", "audio"));
+  audioNone.addEventListener("click", () => changePause({ audio: "" }, true));
+
+  /* ---------- Loggan i textrutans svarta fält ---------- */
+
+  const TEXTBOX_LOGO_DEFAULT = "ikoner/bodens-kommun-logotyp-beskuren.png";
+  const txLogoName = byId("tx-logo-name");
+  const txLogoNone = byId("tx-logo-none");
+  const txLogoMessage = byId("tx-logo-message");
+  const txLogoMissing = byId("tx-logo-missing");
+  let textboxLogo = TEXTBOX_LOGO_DEFAULT;
+
+  async function renderTextboxLogo() {
+    txLogoName.textContent = !textboxLogo ? "Ingen – inget svart fält"
+      : textboxLogo === TEXTBOX_LOGO_DEFAULT ? "Standard (Bodens kommun)"
+      : fileName(textboxLogo);
+    txLogoName.title = textboxLogo;
+    txLogoNone.disabled = !textboxLogo;
+    txLogoMissing.hidden = !textboxLogo || !api || await api.media_exists(textboxLogo);
+  }
+
+  function setTextboxLogo(path) {
+    textboxLogo = path;
+    renderTextboxLogo();
+    if (api) api.set_options({ textrutaLogga: path });
+  }
+
+  byId("tx-logo-browse").addEventListener("click", async () => {
+    if (!api) return;
+    setMessage(txLogoMessage, "Välj en bild. Den kopieras till mappen paus om den ligger utanför programmappen.");
+    let result;
+    try {
+      result = await api.choose_media("logo");
+    } catch (error) {
+      result = { fel: `Kunde inte öppna filen: ${error}` };
+    }
+    if (!result) {
+      setMessage(txLogoMessage, "");
+      return;
+    }
+    if (result.fel) {
+      setMessage(txLogoMessage, result.fel, "error");
+      return;
+    }
+    setTextboxLogo(result.path);
+    setMessage(txLogoMessage, `Valde ${fileName(result.path)}.`, "ok");
+  });
+
+  txLogoNone.addEventListener("click", () => {
+    setTextboxLogo("");
+    setMessage(txLogoMessage, "");
+  });
+
+  // Kolla igen om filen finns när man kommer tillbaka till fönstret.
+  window.addEventListener("focus", renderTextboxLogo);
+
+  /* ---------- Presets för pausskärmen ---------- */
+
+  const presetSelect = byId("preset-select");
+  const presetName = byId("preset-name");
+  const presetMessage = byId("preset-message");
+  const presetApply = byId("preset-apply");
+  const presetDelete = byId("preset-delete");
+  let presets = [];
+
+  async function refreshPresets(selectName) {
+    if (!api) return;
+    try {
+      presets = await api.list_pause_presets();
+    } catch (error) {
+      presets = [];
+    }
+    const wanted = selectName !== undefined ? selectName : presetSelect.value;
+    presetSelect.replaceChildren();
+    presetApply.disabled = presetDelete.disabled = presets.length === 0;
+    if (presets.length === 0) {
+      presetSelect.append(new Option("Inga presets ännu", ""));
+      return;
+    }
+    presets.forEach(preset => presetSelect.append(new Option(preset.namn, preset.namn)));
+    if (presets.some(preset => preset.namn === wanted)) presetSelect.value = wanted;
+  }
+
+  // Ett preset ändrar utseendet men aldrig om pausskärmen är på eller av.
+  presetApply.addEventListener("click", () => {
+    const preset = presets.find(p => p.namn === presetSelect.value);
+    if (!preset) return;
+    const { visible, ...look } = preset.settings;
+    changePause(look, true);
+    setMessage(presetMessage, `Använder “${preset.namn}”.`, "ok");
+  });
+
+  async function savePreset() {
+    const name = cleanText(presetName.value, 60) || presetSelect.value;
+    if (!name) {
+      setMessage(presetMessage, "Skriv ett namn på presetet först.", "error");
+      presetName.focus();
+      return;
+    }
+    const result = await api.save_pause_preset(name, pause);
+    if (result.fel) {
+      setMessage(presetMessage, result.fel, "error");
+      return;
+    }
+    presetName.value = "";
+    await refreshPresets(result.namn);
+    setMessage(presetMessage,
+      `${result.ersatt ? "Uppdaterade" : "Sparade"} presetet “${result.namn}”.`, "ok");
+  }
+
+  byId("preset-save").addEventListener("click", savePreset);
+  presetName.addEventListener("keydown", event => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      savePreset();
+    }
+  });
+
+  // Två klick krävs för att ta bort, precis som i listorna.
+  let presetDeleteArmed = false;
+  let presetDeleteTimer = 0;
+
+  function disarmPresetDelete() {
+    presetDeleteArmed = false;
+    presetDelete.classList.remove("armed");
+    presetDelete.textContent = "Ta bort valt preset";
+  }
+
+  presetDelete.addEventListener("click", async () => {
+    const name = presetSelect.value;
+    if (!name) return;
+    if (!presetDeleteArmed) {
+      presetDeleteArmed = true;
+      presetDelete.classList.add("armed");
+      presetDelete.textContent = `Klicka igen för att ta bort “${name}”`;
+      presetDeleteTimer = window.setTimeout(disarmPresetDelete, 3000);
+      return;
+    }
+    window.clearTimeout(presetDeleteTimer);
+    disarmPresetDelete();
+    await api.delete_pause_preset(name);
+    await refreshPresets("");
+    setMessage(presetMessage, `Tog bort presetet “${name}”.`, "ok");
+  });
+
+  presetSelect.addEventListener("change", disarmPresetDelete);
 
   pauseCollapse.addEventListener("click", () => {
     uiState.pauseOpen = !uiState.pauseOpen;
@@ -1893,11 +2730,17 @@
     const [display, savedUi] = await Promise.all([api.get_display(), api.load_ui()]);
 
     autoWide.checked = (display.installningar || {}).autoBredd !== false;
+    layoutStacked.checked = (display.installningar || {}).layout === "ovanfor";
+    updateLayoutOption();
+    const savedLogo = (display.installningar || {}).textrutaLogga;
+    textboxLogo = typeof savedLogo === "string" ? savedLogo : TEXTBOX_LOGO_DEFAULT;
+    renderTextboxLogo();
     dateInput.value = (display.installningar || {}).datum || "";
     uiState = { ...uiState, ...savedUi };
     pause = { ...(display.paus || {}) };
     renderPause();
     applyUiState();
+    refreshPresets();
 
     const speaker = display.talare || {};
     const text = (display.textruta || {}).text;
