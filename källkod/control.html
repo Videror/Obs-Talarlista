@@ -9,43 +9,77 @@
 
   [hidden] { display: none !important; }
 
+  /* Färgschema i samma stil som OBS Studios mörka tema (Yami).
+     Ändra här för att byta utseende på hela kontrollpanelen. */
+  :root {
+    color-scheme: dark;
+    --bg: #1d1f25;              /* fönstrets bakgrund */
+    --dock: #22252c;            /* dockornas innehåll */
+    --dock-title: #1a1c21;      /* dockornas rubrikrad och toppbaren */
+    --raised: #2a2d35;          /* flytande rutor, t.ex. elementinställningar */
+    --field: #2b2e36;           /* textfält, listor, knappar i listor */
+    --field-dark: #17191d;
+    --button: #3a3e49;
+    --button-hover: #464b58;
+    --border: #33363f;
+    --border-strong: #454a56;
+    --scrollbar: #4a4f5c;
+    --text: #e6e7eb;
+    --muted: #a5a9b4;
+    --faint: #7f838e;
+    --accent: #284cb8;          /* OBS blå: valt, aktivt */
+    --accent-strong: #3a62d1;
+    --accent-light: #5b8cff;    /* fokus, markeringar, värden */
+    --ok: #8fd19e;
+    --error: #ff8f8f;
+    --danger: #5c2630;
+    --danger-border: #7d3240;
+    --danger-hover: #6e2d39;
+    --danger-strong: #8f3445;
+    --danger-border-strong: #b04f62;
+    --warn: #d9a441;
+    --warn-bg: #4f3d1d;
+    --warn-text: #ffe2a3;
+    --warn-light: #f0c062;
+  }
+
   body {
     margin: 0;
     padding: 24px;
-    background: #151820;
-    color: #f4f6fa;
+    background: var(--bg);
+    color: var(--text);
     font-family: "Segoe UI", Arial, Helvetica, sans-serif;
     min-width: 280px;
   }
 
   h1 {
     margin: 0 0 8px;
-    font-size: 24px;
+    font-size: 18px;
   }
 
   h2 {
     margin: 0 0 12px;
-    font-size: 20px;
+    font-size: 14px;
   }
 
   h3 {
     margin: 0 0 12px;
-    font-size: 16px;
+    font-size: 14px;
   }
 
   .hint {
     margin: 0 0 22px;
-    color: #aeb6c5;
-    font-size: 14px;
+    color: var(--muted);
+    font-size: 13px;
     line-height: 1.5;
   }
 
   #no-app {
     margin: 0 0 18px;
     padding: 14px;
-    background: #512c35;
-    border: 1px solid #7e414e;
-    border-radius: 8px;
+    background: var(--danger);
+    border: 1px solid var(--danger-border);
+    border-radius: 4px;
     line-height: 1.5;
   }
 
@@ -63,7 +97,7 @@
 
   .panel + .panel {
     padding-top: 26px;
-    border-top: 1px solid #3b4352;
+    border-top: 1px solid var(--border);
   }
 
   body.wide .panel + .panel {
@@ -74,14 +108,14 @@
   .status {
     padding: 14px;
     margin-bottom: 18px;
-    background: #222835;
-    border-radius: 8px;
-    border: 1px solid #3b4352;
+    background: var(--field);
+    border-radius: 4px;
+    border: 1px solid var(--border);
     overflow-wrap: anywhere;
   }
 
   .current {
-    color: #50e3a4;
+    color: var(--accent-light);
     font-weight: 700;
   }
 
@@ -92,12 +126,12 @@
   select {
     min-width: 0;
     padding: 12px 14px;
-    border: 1px solid #41495a;
-    border-radius: 10px;
-    background: #222835;
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    background: var(--field);
     color: white;
     font-family: inherit;
-    font-size: 16px;
+    font-size: 14px;
   }
 
   textarea {
@@ -110,7 +144,7 @@
   textarea:focus,
   select:focus {
     outline: none;
-    border-color: #50e3a4;
+    border-color: var(--accent-light);
   }
 
   .search {
@@ -120,7 +154,7 @@
 
   .count {
     margin: 0 0 8px;
-    color: #aeb6c5;
+    color: var(--muted);
     font-size: 13px;
   }
 
@@ -135,7 +169,7 @@
     padding: 4px 6px 4px 0;
     overscroll-behavior: contain;
     scrollbar-width: thin;
-    scrollbar-color: #4a5366 transparent;
+    scrollbar-color: var(--scrollbar) transparent;
   }
 
   /* I helskärm får listorna växa med fönstret. */
@@ -152,9 +186,9 @@
   }
 
   button {
-    border: 1px solid #41495a;
-    border-radius: 10px;
-    background: #272e3b;
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    background: var(--button);
     color: white;
     font-family: inherit;
     font-weight: 700;
@@ -165,8 +199,8 @@
   }
 
   button:hover {
-    background: #353e4e;
-    border-color: #50e3a4;
+    background: var(--button-hover);
+    border-color: var(--accent-light);
   }
 
   button:active {
@@ -186,7 +220,7 @@
     width: 100%;
     min-height: 70px;
     padding: 12px 34px 12px 12px;
-    font-size: 18px;
+    font-size: 15px;
     text-align: left;
   }
 
@@ -194,14 +228,14 @@
     justify-content: flex-start;
     min-height: 68px;
     padding-left: 16px;
-    font-size: 15px;
+    font-size: 13px;
     font-weight: 400;
     line-height: 1.4;
   }
 
   .select.selected {
-    background: #1b5d48;
-    border-color: #50e3a4;
+    background: var(--accent);
+    border-color: var(--accent-light);
   }
 
   .select .icon {
@@ -219,7 +253,7 @@
   .select .party {
     display: block;
     margin-top: 2px;
-    color: #aeb6c5;
+    color: var(--muted);
     font-size: 12px;
     font-weight: 400;
   }
@@ -235,13 +269,13 @@
     border-radius: 6px;
     background: transparent;
     border-color: transparent;
-    color: #aeb6c5;
-    font-size: 14px;
+    color: var(--muted);
+    font-size: 13px;
   }
 
   .remove:hover {
-    background: #713745;
-    border-color: #7e414e;
+    background: var(--danger-hover);
+    border-color: var(--danger-border);
     color: white;
   }
 
@@ -251,8 +285,8 @@
   }
 
   .edit:hover {
-    background: #3d4658;
-    border-color: #f5c46b;
+    background: var(--button-hover);
+    border-color: var(--warn-light);
     color: white;
   }
 
@@ -273,7 +307,7 @@
     right: 0;
     height: 3px;
     border-radius: 2px;
-    background: #50e3a4;
+    background: var(--accent-light);
     pointer-events: none;
   }
 
@@ -293,30 +327,30 @@
     flex: 1 1 160px;
     min-width: 0;
     padding: 9px 12px;
-    font-size: 14px;
+    font-size: 13px;
   }
 
   .pause-controls .presets {
     margin-bottom: 6px;
     padding-bottom: 14px;
-    border-bottom: 1px solid #3b4352;
+    border-bottom: 1px solid var(--border);
   }
 
   #preset-delete.armed {
-    color: #ff9aa9;
+    color: var(--error);
   }
 
   /* Raden som redigeras just nu */
   .item.editing .select {
-    border-color: #f5c46b;
+    border-color: var(--warn-light);
     border-style: dashed;
   }
 
   .remove.armed {
     z-index: 1;
     padding: 0 8px;
-    background: #8a3446;
-    border-color: #b4566a;
+    background: var(--danger-strong);
+    border-color: var(--danger-border-strong);
     color: white;
     font-size: 12px;
   }
@@ -326,9 +360,9 @@
     margin: 0;
     padding: 18px;
     text-align: center;
-    color: #929bab;
-    border: 1px dashed #3b4352;
-    border-radius: 10px;
+    color: var(--faint);
+    border: 1px dashed var(--border);
+    border-radius: 4px;
     overflow-wrap: anywhere;
   }
 
@@ -346,7 +380,7 @@
   .add-form button {
     min-height: 46px;
     padding: 0 18px;
-    font-size: 16px;
+    font-size: 14px;
   }
 
   .add-form .link {
@@ -359,7 +393,7 @@
 
   .form-title {
     margin: 0;
-    color: #f5c46b;
+    color: var(--warn-light);
     font-size: 13px;
     font-weight: 700;
     overflow-wrap: anywhere;
@@ -368,12 +402,12 @@
   .add-form.editing input,
   .add-form.editing textarea,
   .add-form.editing select {
-    border-color: #f5c46b;
+    border-color: var(--warn-light);
   }
 
   .add-form .chars {
     align-self: center;
-    color: #929bab;
+    color: var(--faint);
     font-size: 12px;
   }
 
@@ -384,32 +418,32 @@
     line-height: 1.4;
   }
 
-  .msg.error { color: #ff9aa9; }
-  .msg.ok { color: #7be0b4; }
+  .msg.error { color: var(--error); }
+  .msg.ok { color: var(--ok); }
 
   .clear {
     width: 100%;
     margin-top: 10px;
     min-height: 55px;
-    background: #512c35;
-    border-color: #7e414e;
-    font-size: 16px;
+    background: var(--danger);
+    border-color: var(--danger-border);
+    font-size: 14px;
   }
 
   .clear:hover {
-    background: #713745;
+    background: var(--danger-hover);
   }
 
   .lists {
     margin-top: 26px;
     padding-top: 18px;
-    border-top: 1px solid #3b4352;
+    border-top: 1px solid var(--border);
   }
 
   .lists label {
     display: block;
     margin-bottom: 6px;
-    color: #aeb6c5;
+    color: var(--muted);
     font-size: 13px;
   }
 
@@ -427,7 +461,7 @@
   .tool {
     min-height: 48px;
     padding: 10px 12px;
-    font-size: 15px;
+    font-size: 13px;
   }
 
   .tool.wide {
@@ -467,7 +501,7 @@
     padding: 4px 0;
     border: none;
     background: none;
-    color: #aeb6c5;
+    color: var(--muted);
     font-size: 13px;
     font-weight: 400;
     text-decoration: underline;
@@ -492,15 +526,15 @@
     min-width: 30px;
     height: 30px;
     padding: 0 6px;
-    border-radius: 7px;
-    background: #353e4e;
-    color: #d8dde6;
-    font-size: 14px;
+    border-radius: 4px;
+    background: var(--button-hover);
+    color: var(--text);
+    font-size: 13px;
     font-weight: 700;
   }
 
   .select.selected .index {
-    background: #2a7a5f;
+    background: var(--accent-strong);
     color: white;
   }
 
@@ -509,7 +543,7 @@
     align-items: flex-start;
     gap: 8px;
     margin-top: 12px;
-    color: #aeb6c5;
+    color: var(--muted);
     font-size: 13px;
     line-height: 1.4;
     cursor: pointer;
@@ -523,13 +557,8 @@
   .date-label {
     display: block;
     margin: 0 0 6px;
-    color: #aeb6c5;
+    color: var(--muted);
     font-size: 13px;
-  }
-
-  .date-input {
-    width: 100%;
-    margin-bottom: 14px;
   }
 
   .tx-logo-label {
@@ -553,14 +582,14 @@
   }
 
   .flag:hover {
-    background: #3d4658;
-    border-color: #50e3a4;
+    background: var(--button-hover);
+    border-color: var(--accent-light);
     opacity: 0.8;
   }
 
   .flag[aria-pressed="true"] {
-    background: #1b5d48;
-    border-color: #50e3a4;
+    background: var(--accent);
+    border-color: var(--accent-light);
     filter: none;
     opacity: 1;
   }
@@ -575,14 +604,14 @@
   #pause-section {
     margin-bottom: 30px;
     padding: 18px 20px 20px;
-    background: #1b1f29;
-    border: 1px solid #3b4352;
-    border-radius: 12px;
+    background: var(--dock);
+    border: 1px solid var(--border);
+    border-radius: 6px;
   }
 
   #pause-section.on {
-    border-color: #e0b04a;
-    box-shadow: 0 0 0 1px #e0b04a inset;
+    border-color: var(--warn);
+    box-shadow: 0 0 0 1px var(--warn) inset;
   }
 
   .pause-head {
@@ -599,8 +628,8 @@
   .pill {
     padding: 3px 10px;
     border-radius: 999px;
-    background: #2b3240;
-    color: #aeb6c5;
+    background: var(--button);
+    color: var(--muted);
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.5px;
@@ -608,20 +637,20 @@
   }
 
   #pause-section.on .pill {
-    background: #e0b04a;
-    color: #1b1f29;
+    background: var(--warn);
+    color: var(--dock);
   }
 
   #pause-toggle {
     margin-left: auto;
     min-height: 44px;
     padding: 0 18px;
-    font-size: 15px;
+    font-size: 13px;
   }
 
   #pause-section.on #pause-toggle {
-    background: #5a4520;
-    border-color: #e0b04a;
+    background: var(--warn-bg);
+    border-color: var(--warn);
   }
 
   .pause-head .link {
@@ -634,171 +663,339 @@
     margin-top: 18px;
   }
 
+  /* Brett fönster: menyn till vänster, en dragbar list och förhandsvisningen.
+     --menu-w ändras när man drar i listen (sparas till nästa gång). */
   body.wide .pause-body {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-    gap: 36px;
+    grid-template-columns: minmax(240px, var(--menu-w, 380px)) 14px minmax(320px, 1fr);
+    gap: 10px;
   }
+
+  .splitter {
+    display: none;
+  }
+
+  body.wide .splitter {
+    display: block;
+    position: relative;
+    cursor: col-resize;
+    border-radius: 6px;
+    touch-action: none;
+  }
+
+  .splitter::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 6px;
+    width: 2px;
+    border-radius: 1px;
+    background: var(--border);
+  }
+
+  .splitter:hover::after,
+  .splitter:focus-visible::after,
+  .splitter.dragging::after {
+    left: 5px;
+    width: 4px;
+    background: var(--accent-light);
+  }
+
+  .splitter:focus-visible {
+    outline: none;
+  }
+
+  /* Den smalare listen mellan menyn och scenlistan */
+  #scenes-splitter::after { left: 4px; }
+  #scenes-splitter:hover::after,
+  #scenes-splitter:focus-visible::after,
+  #scenes-splitter.dragging::after { left: 3px; }
 
   .pause-controls h3 {
     margin: 18px 0 8px;
-    font-size: 14px;
-    color: #d8dde6;
+    font-size: 13px;
+    color: var(--text);
   }
 
   .pause-controls h3:first-child {
     margin-top: 0;
   }
 
-  /* Ett kort per text på pausskärmen */
-  .text-card {
-    position: relative;
-    margin-bottom: 12px;
-    padding: 12px 14px 14px;
-    background: #222835;
-    border: 1px solid #3b4352;
-    border-radius: 10px;
-  }
-
-  .text-card-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 8px;
-  }
-
-  .text-card-title {
-    color: #d8dde6;
-    font-size: 13px;
-    font-weight: 700;
-  }
-
-  .text-card .link {
-    margin-top: 0;
-  }
-
-  .text-remove.armed {
-    color: #ff9aa9;
-  }
-
-  /* Dra i rubriken för att ändra ordning på texterna */
-  .drag-handle {
-    cursor: grab;
-    user-select: none;
-  }
-
-  .text-card.dragging {
-    opacity: 0.4;
-  }
-
-  .text-card.drop-before::before,
-  .text-card.drop-after::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    height: 3px;
-    border-radius: 2px;
-    background: #50e3a4;
-    pointer-events: none;
-  }
-
-  .text-card.drop-before::before { top: -8px; }
-  .text-card.drop-after::after { bottom: -8px; }
-
-  /* Tänd/släck en text i OBS */
-  .text-card-head {
-    gap: 10px;
-  }
-
-  .text-card-head .text-card-title {
-    flex: 1;
-  }
-
-  .live-toggle {
-    min-height: 30px;
-    padding: 0 10px;
-    font-size: 12px;
-  }
-
-  .text-card .live-toggle[aria-pressed="true"] {
-    background: #5a4520;
-    border-color: #e0b04a;
-    color: #ffe2a3;
-  }
-
-  .text-card.offair {
-    border-style: dashed;
-  }
-
-  /* Minimerat kort (inställningarna dolda): så lågt som möjligt,
-     med textfältet på en rad. */
-  .text-card.collapsed {
-    margin-bottom: 6px;
-    padding: 6px 10px;
-  }
-
-  .text-card.collapsed .text-card-head {
-    margin-bottom: 4px;
-  }
-
-  .text-card.collapsed .live-toggle {
-    min-height: 24px;
-    padding: 0 8px;
-    font-size: 11px;
-  }
-
-  .text-card.collapsed textarea {
-    height: 32px;
-    min-height: 0;
-    padding: 5px 10px;
-    font-size: 14px;
-    line-height: 1.4;
-    resize: none;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-  }
-
-  /* Triangeln till vänster om "Text 1": expandera/minimera inställningarna */
-  .text-collapse {
-    flex: none;
-    width: 26px;
-    height: 26px;
-    padding: 0;
-    border-radius: 6px;
-    background: #2b3240;
-    border-color: #41495a;
-    color: #d8dde6;
-    font-size: 11px;
-    line-height: 1;
-  }
-
-  .text-card.collapsed .text-collapse {
-    width: 22px;
-    height: 22px;
-    font-size: 10px;
-  }
-
-  .text-card-actions {
-    display: flex;
-    gap: 16px;
-  }
-
   .slider-hint {
     margin: 4px 0 0;
-    color: #929bab;
+    color: var(--faint);
     font-size: 12px;
-  }
-
-  .text-card textarea {
-    width: 100%;
   }
 
   .switch-row {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-top: 12px;
+    margin-top: 10px;
+  }
+
+  /* Ljudindikator i rubriken: syns när en ljudfil är vald. */
+  .audio-pill {
+    min-height: 28px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: var(--button);
+    border-color: var(--border-strong);
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .audio-pill[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent-light);
+    color: white;
+  }
+
+  /* Ljudet spelas just nu i OBS */
+  .audio-pill.playing {
+    animation: audio-pulse 1.4s ease-in-out infinite;
+  }
+
+  @keyframes audio-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(91, 140, 255, 0.6); }
+    50% { box-shadow: 0 0 0 6px rgba(91, 140, 255, 0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .audio-pill.playing { animation: none; }
+  }
+
+  /* ---------- Redigeraren för pausskärmen ---------- */
+
+  .editor-add {
+    display: flex;
+    gap: 6px;
+  }
+
+  .editor-hint {
+    flex: 1;
+    min-width: 0;
+    margin: 0 12px;
+    color: var(--faint);
+    font-size: 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .editor-wrap {
+    position: relative;
+    overflow: hidden;    /* förhandsvisningen klipps vid panelens kant */
+  }
+
+  /* Vyns zoom: knapp uppe till höger som visar och återställer zoomen. */
+  .view-zoom {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    z-index: 6;
+    min-height: 0;
+    padding: 2px 8px;
+    font-size: 11px;
+    background: rgba(20, 22, 28, 0.85);
+  }
+
+  .editor-wrap.panning,
+  .editor-wrap.panning * {
+    cursor: grabbing !important;
+  }
+
+  .editor {
+    position: absolute;
+    inset: 0;
+    user-select: none;
+    touch-action: none;
+  }
+
+  /* Ett elements markering. Osynlig tills man pekar på den eller väljer den. */
+  .ed-el {
+    position: absolute;
+    cursor: move;
+    outline: 1px dashed transparent;
+  }
+
+  .ed-el:hover {
+    outline-color: rgba(255, 255, 255, 0.55);
+  }
+
+  .ed-el.selected {
+    outline: 2px solid var(--accent-light);
+  }
+
+  .ed-el.offair::after {
+    content: "Dold";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.7);
+    color: var(--warn-text);
+    font-size: 10px;
+    pointer-events: none;
+  }
+
+  /* Visar att elementet har sina ursprungliga proportioner (vid töjning). */
+  .ed-el.aspect-snap {
+    outline-color: var(--warn);
+  }
+
+  /* Handtag: hörn skalar med samma proportioner, sidor töjer. */
+  .handle {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    margin: -6px 0 0 -6px;
+    border: 2px solid var(--accent-light);
+    border-radius: 3px;
+    background: var(--bg);
+  }
+
+  .handle.side {
+    border-radius: 50%;
+  }
+
+  .ed-el:not(.selected) .handle {
+    display: none;
+  }
+
+  /* Verktygsrutan blir genomskinlig medan man drar, så att man ser vad man gör. */
+  .el-toolbar.dragging {
+    opacity: 0.25;
+    pointer-events: none;
+  }
+
+  .h-nw { left: 0; top: 0; cursor: nwse-resize; }
+  .h-n  { left: 50%; top: 0; cursor: ns-resize; }
+  .h-ne { left: 100%; top: 0; cursor: nesw-resize; }
+  .h-e  { left: 100%; top: 50%; cursor: ew-resize; }
+  .h-se { left: 100%; top: 100%; cursor: nwse-resize; }
+  .h-s  { left: 50%; top: 100%; cursor: ns-resize; }
+  .h-sw { left: 0; top: 100%; cursor: nesw-resize; }
+  .h-w  { left: 0; top: 50%; cursor: ew-resize; }
+
+  /* Hjälplinjer i mitten, syns när ett element fastnar mot dem. */
+  .guide {
+    position: absolute;
+    pointer-events: none;
+    background: #ff4fa3;
+    z-index: 2;
+  }
+
+  .guide-v { top: 0; bottom: 0; left: 50%; width: 1px; }
+  .guide-h { left: 0; right: 0; top: 50%; height: 1px; }
+
+  /* Inställningar för valt element, ovanför (eller under) elementet. */
+  .el-toolbar {
+    position: absolute;
+    z-index: 5;
+    width: 330px;
+    max-width: 100%;
+    padding: 10px 12px 12px;
+    background: var(--raised);
+    border: 1px solid var(--accent-light);
+    border-radius: 4px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+    font-size: 13px;
+  }
+
+  .el-toolbar textarea {
+    width: 100%;
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+
+  .el-toolbar .slider {
+    grid-template-columns: 100px 1fr 52px;
+    margin-top: 6px;
+    font-size: 12px;
+  }
+
+  .el-toolbar .switch-row {
+    margin-top: 8px;
+    gap: 6px;
+  }
+
+  .el-toolbar .small {
+    min-height: 30px;
+    padding: 0 9px;
+    font-size: 12px;
+  }
+
+  .el-toolbar .tb-time input[type="text"] {
+    flex: 1;
+    min-width: 0;
+    min-height: 30px;
+    padding: 2px 8px;
+    font-size: 12px;
+  }
+
+  .el-toolbar .tb-font select {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .el-toolbar .tb-target {
+    align-items: center;
+    font-size: 12px;
+  }
+
+  .el-toolbar input[type="time"] {
+    min-height: 30px;
+    padding: 2px 8px;
+    font-size: 12px;
+    color-scheme: dark;
+  }
+
+  .el-toolbar select,
+  .el-toolbar input[type="color"] {
+    min-height: 30px;
+    padding: 2px 8px;
+    font-size: 12px;
+  }
+
+  .el-toolbar input[type="color"] {
+    width: 46px;
+    padding: 2px;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--field);
+  }
+
+  .tb-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .tb-title {
+    flex: 1;
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  /* Dolt element: knappen "Visa" framhävs i blått. */
+  .tb-live[aria-pressed="true"] {
+    background: var(--accent) !important;
+    border-color: var(--accent-strong) !important;
+    color: white;
+  }
+
+  .tb-delete.armed {
+    background: var(--danger-strong);
+    border-color: var(--danger-border-strong);
+  }
+
+  .tb-file {
+    flex: 1 1 120px;
+    padding: 6px 9px;
+    font-size: 12px;
   }
 
   .slider {
@@ -807,17 +1004,17 @@
     align-items: center;
     gap: 10px;
     margin-top: 8px;
-    color: #aeb6c5;
+    color: var(--muted);
     font-size: 13px;
   }
 
   .slider input {
     width: 100%;
-    accent-color: #50e3a4;
+    accent-color: var(--accent-light);
   }
 
   .slider output {
-    color: #d8dde6;
+    color: var(--text);
     text-align: right;
     font-variant-numeric: tabular-nums;
   }
@@ -833,10 +1030,10 @@
     flex: 1 1 140px;
     min-width: 0;
     padding: 9px 12px;
-    background: #0f1218;
-    border: 1px solid #41495a;
-    border-radius: 8px;
-    color: #d8dde6;
+    background: var(--field-dark);
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    color: var(--text);
     font-size: 13px;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -850,8 +1047,8 @@
   }
 
   .toggle[aria-pressed="true"] {
-    background: #1b5d48;
-    border-color: #50e3a4;
+    background: var(--accent);
+    border-color: var(--accent-light);
   }
 
   .pause-controls .switch {
@@ -871,8 +1068,8 @@
 
   .preview-head h3 {
     margin: 0;
-    font-size: 14px;
-    color: #d8dde6;
+    font-size: 13px;
+    color: var(--text);
   }
 
   .preview-head .link {
@@ -884,13 +1081,17 @@
   .preview-box {
     position: relative;
     aspect-ratio: 16 / 9;
-    overflow: hidden;
-    border-radius: 8px;
-    border: 1px solid #3b4352;
+    overflow: visible;   /* markeringar får synas utanför bilden */
+    transform-origin: 0 0;
+    border-radius: 4px;
+    border: 1px solid var(--border);
     background: #000;
   }
 
   .preview-box iframe {
+    /* Samma färgschema som overlay.html, annars målar webbläsaren den vit
+       bakom standardscenens genomskinliga bakgrund. */
+    color-scheme: normal;
     position: absolute;
     top: 0;
     left: 0;
@@ -906,7 +1107,7 @@
   #obs {
     margin-top: 30px;
     padding-top: 18px;
-    border-top: 1px solid #3b4352;
+    border-top: 1px solid var(--border);
   }
 
   summary {
@@ -917,43 +1118,1344 @@
   #obs ol {
     margin: 12px 0 0;
     padding-left: 20px;
-    color: #d8dde6;
-    font-size: 14px;
+    color: var(--text);
+    font-size: 13px;
     line-height: 1.6;
   }
 
   footer {
     margin-top: 22px;
-    color: #929bab;
+    color: var(--faint);
     font-size: 12px;
     line-height: 1.5;
   }
+
+  /* ==================== OBS-stil: ram, toppbar och dockor ==================== */
+
+  body {
+    padding: 0;
+    font-size: 13px;
+  }
+
+  .app {
+    padding: 10px;
+  }
+
+  /* Toppbaren, som menyraden i OBS */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 32px;
+    padding: 0 6px;
+    background: var(--dock-title);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .topbar-icon {
+    width: 16px;
+    height: 16px;
+    margin: 0 6px 0 4px;
+  }
+
+  .menu-btn {
+    height: 24px;
+    padding: 0 10px;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    background: transparent;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 400;
+  }
+
+  .menu-btn:hover,
+  .menu-btn:focus-visible {
+    background: var(--button);
+    border-color: transparent;
+    outline: none;
+  }
+
+  .menu-btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+    background: transparent;
+  }
+
+  .menu-btn.icon-only {
+    width: 28px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .topbar-sep {
+    width: 1px;
+    height: 16px;
+    margin: 0 4px;
+    background: var(--border-strong);
+  }
+
+  .topbar-title {
+    margin-left: auto;
+    padding-right: 6px;
+    color: var(--faint);
+    font-size: 12px;
+  }
+
+  /* Dockor: pausskärm, talare och textrutor */
+  #pause-section,
+  .panel {
+    margin: 0 0 10px;
+    padding: 10px 12px 12px;
+    background: var(--dock);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+  }
+
+  #pause-section.on {
+    border-color: var(--warn);
+    box-shadow: none;
+  }
+
+  /* Dockans rubrikrad */
+  .panel > h2,
+  #pause-section > .pause-head {
+    margin: -10px -12px 10px;
+    padding: 0 12px;
+    min-height: 30px;
+    background: var(--dock-title);
+    border-bottom: 1px solid var(--border);
+    border-radius: 4px 4px 0 0;
+  }
+
+  .panel > h2 {
+    display: flex;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  #pause-section > .pause-head {
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+
+  .pause-head h2 {
+    font-size: 13px;
+  }
+
+  #pause-toggle {
+    min-height: 26px;
+    padding: 0 12px;
+    font-size: 12px;
+  }
+
+  .columns,
+  body.wide .columns {
+    gap: 10px;
+  }
+
+  .panel + .panel,
+  body.wide .panel + .panel {
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+
+  h3 {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: none;
+  }
+
+  /* Knappar och fält: platta och kompakta som i OBS */
+  button {
+    border-color: var(--button);
+    background: var(--button);
+    font-weight: 600;
+    transition: background 120ms ease, border-color 120ms ease;
+  }
+
+  button:hover {
+    background: var(--button-hover);
+    border-color: var(--button-hover);
+  }
+
+  button:active {
+    transform: none;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 1px solid var(--accent-light);
+    outline-offset: 1px;
+  }
+
+  input[type="text"],
+  input[type="search"],
+  textarea,
+  select {
+    padding: 7px 10px;
+    border-color: var(--border-strong);
+    border-radius: 3px;
+    background: var(--field);
+    font-size: 13px;
+  }
+
+  input[type="text"]:focus,
+  input[type="search"]:focus,
+  textarea:focus,
+  select:focus {
+    border-color: var(--accent-light);
+  }
+
+  .status {
+    padding: 8px 10px;
+    margin-bottom: 10px;
+    background: var(--field-dark);
+    border-color: var(--border);
+  }
+
+  .search {
+    margin-bottom: 8px;
+  }
+
+  .items {
+    gap: 6px;
+  }
+
+  .select {
+    min-height: 52px;
+    padding: 8px 34px 8px 10px;
+    border-color: var(--border);
+    background: var(--field);
+    font-size: 14px;
+  }
+
+  .select:hover {
+    background: var(--button);
+    border-color: var(--border-strong);
+  }
+
+  /* Valt = OBS blå markering */
+  .select.selected,
+  .select.selected:hover {
+    background: var(--accent);
+    border-color: var(--accent-strong);
+    color: white;
+  }
+
+  .select.selected .party {
+    color: #d6e0ff;
+  }
+
+  .select .icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .items.single .select {
+    min-height: 60px;
+  }
+
+  .tool {
+    min-height: 34px;
+    padding: 6px 10px;
+  }
+
+  .small {
+    min-height: 30px;
+    font-size: 12px;
+  }
+
+  .add-form {
+    margin-top: 10px;
+    gap: 6px;
+  }
+
+  .add-form button {
+    min-height: 34px;
+    font-size: 13px;
+  }
+
+  .clear {
+    min-height: 38px;
+    margin-top: 8px;
+    font-size: 13px;
+    background: var(--danger);
+    border-color: var(--danger-border);
+  }
+
+  .lists {
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top-color: var(--border);
+  }
+
+  .preview-box {
+    border-color: var(--border);
+    border-radius: 2px;
+  }
+
+  .pill {
+    border-radius: 3px;
+  }
+
+  /* Rullister som i OBS */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar) transparent;
+  }
+
+  footer {
+    margin-top: 6px;
+    padding: 0 2px;
+  }
+
+  /* ==================== Inställningar (öppnas från toppbaren) ==================== */
+
+  .app-dialog {
+    width: min(560px, calc(100vw - 32px));
+    max-height: calc(100vh - 60px);
+    padding: 0;
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    background: var(--dock);
+    color: var(--text);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6);
+  }
+
+  .app-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.55);
+  }
+
+  .dialog-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6px 0 14px;
+    height: 34px;
+    background: var(--dock-title);
+    border-bottom: 1px solid var(--border);
+    font-weight: 700;
+  }
+
+  .dialog-close {
+    width: 28px;
+    height: 26px;
+    padding: 0;
+    background: transparent;
+    border-color: transparent;
+    font-size: 15px;
+  }
+
+  .dialog-body {
+    padding: 14px 16px 6px;
+    overflow: auto;
+  }
+
+  .dialog-body h3 {
+    margin: 0 0 8px;
+  }
+
+  .dialog-group {
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .dialog-group:last-child {
+    border-bottom: none;
+  }
+
+  .scale-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .scale-presets .toggle[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent-strong);
+  }
+
+  .dialog-body ol {
+    margin: 0;
+    padding-left: 20px;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  .dialog-foot {
+    display: flex;
+    justify-content: flex-end;
+    padding: 10px 16px 14px;
+  }
+
+  .dialog-foot button {
+    min-height: 30px;
+    padding: 0 18px;
+    background: var(--accent);
+    border-color: var(--accent-strong);
+  }
+
+  /* ==================== Allt på en skärm ====================
+     Fönstret skrollar aldrig. Pausskärmen har en fast höjd och
+     talar- och textrutepanelerna fyller resten; bara listorna
+     (och pausskärmens meny) skrollar inuti sig själva. */
+
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .app {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 8px;
+    gap: 8px;
+  }
+
+  #no-app {
+    flex: none;
+    margin: 0;
+  }
+
+  #pause-section {
+    flex: none;
+    margin: 0;
+    padding-bottom: 8px;
+  }
+
+  /* Pausskärmen: menyn och förhandsvisningen sida vid sida med fast höjd. */
+  .pause-body,
+  body.wide .pause-body {
+    /* meny | scenlista | list | förhandsvisning */
+    grid-template-columns: minmax(220px, var(--menu-w, 300px)) 10px minmax(150px, min(420px, var(--scenes-w, 230px))) 14px minmax(260px, 1fr);
+    grid-template-rows: var(--pause-h);
+    gap: 6px;
+    margin-top: 0;
+    --pause-h: clamp(170px, 30vh, 330px);
+  }
+
+  .splitter {
+    display: block;
+    position: relative;
+    cursor: col-resize;
+    touch-action: none;
+  }
+
+  .pause-controls {
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 6px;
+    overscroll-behavior: contain;
+  }
+
+  .pause-preview {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .preview-head {
+    flex: none;
+    margin-bottom: 6px;
+  }
+
+  /* Förhandsvisningen blir så stor som höjden tillåter, i 16:9. */
+  .editor-wrap {
+    flex: 1;
+    min-height: 0;
+    container-type: size;
+  }
+
+  .preview-box {
+    width: min(100cqw, 100cqh * 16 / 9);
+    margin: 0 auto;
+  }
+
+  /* Talare och textrutor fyller resten av fönstret. */
+  .columns,
+  body.wide .columns {
+    flex: 1;
+    min-height: 0;
+    gap: 8px;
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  body.wide .columns {
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  /* Panelerna delar på utrymmet; listen emellan flyttar gränsen.
+     minmax(0, …) gör att långt innehåll aldrig breddar en panel. */
+  .columns,
+  body.wide .columns {
+    gap: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, var(--c1, 1fr)) 8px minmax(0, var(--c2, 1fr));
+  }
+
+  body.wide .columns {
+    grid-template-columns: minmax(0, var(--c1, 1fr)) 8px minmax(0, var(--c2, 1fr));
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .column-splitter {
+    position: relative;
+    cursor: row-resize;
+    touch-action: none;
+    z-index: 5;
+  }
+
+  body.wide .column-splitter {
+    cursor: col-resize;
+  }
+
+  .column-splitter::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 3px;
+    width: 46px;
+    height: 2px;
+    margin-left: -23px;
+    border-radius: 1px;
+    background: var(--border-strong);
+    transition: background 120ms ease;
+  }
+
+  body.wide .column-splitter::after {
+    left: 3px;
+    top: 50%;
+    width: 2px;
+    height: 46px;
+    margin: -23px 0 0;
+  }
+
+  .column-splitter:hover::after,
+  .column-splitter:focus-visible::after,
+  .column-splitter.dragging::after {
+    left: 0;
+    width: 100%;
+    margin-left: 0;
+    background: var(--accent-light);
+  }
+
+  body.wide .column-splitter:hover::after,
+  body.wide .column-splitter:focus-visible::after,
+  body.wide .column-splitter.dragging::after {
+    left: 3px;
+    top: 0;
+    width: 2px;
+    height: 100%;
+    margin: 0;
+  }
+
+  .column-splitter:focus-visible {
+    outline: none;
+  }
+
+  body.resizing-columns,
+  body.resizing-columns * {
+    cursor: row-resize !important;
+    user-select: none;
+  }
+
+  body.wide.resizing-columns,
+  body.wide.resizing-columns * {
+    cursor: col-resize !important;
+  }
+
+  body.resizing-columns iframe {
+    pointer-events: none;
+  }
+
+  .panel,
+  .panel + .panel,
+  body.wide .panel + .panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    margin: 0;
+    padding: 0 10px 8px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Rubrikrad med knappar uppe till höger */
+  .panel-head {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 32px;
+    margin: 0 -10px 8px;
+    padding: 0 6px 0 12px;
+    background: var(--dock-title);
+    border-bottom: 1px solid var(--border);
+    border-radius: 4px 4px 0 0;
+  }
+
+  .panel-head h2 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .head-actions {
+    display: flex;
+    gap: 4px;
+    margin-left: auto;
+  }
+
+  .head-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 24px;
+    padding: 0 9px;
+    background: transparent;
+    border-color: transparent;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .head-btn:hover,
+  .head-btn[aria-expanded="true"] {
+    background: var(--button);
+    border-color: var(--border-strong);
+  }
+
+  /* Rutorna som fälls ut under knapparna */
+  .pop {
+    position: absolute;
+    top: 30px;
+    right: 6px;
+    z-index: 40;
+    width: min(440px, calc(100% - 12px));
+    max-height: calc(100% - 38px);
+    overflow-y: auto;
+    padding: 12px;
+    background: var(--raised);
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  }
+
+  .pop .add-form {
+    margin-top: 0;
+  }
+
+  .pop .lists {
+    margin: 0;
+    padding: 0;
+    border: none;
+  }
+
+  .pop .lists h3 {
+    margin: 0 0 8px;
+  }
+
+  .pop .row {
+    display: flex;
+    gap: 6px;
+  }
+
+  .pop .row > input,
+  .pop .row > select {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .pop .option {
+    margin: 0 0 10px;
+  }
+
+  .pop label.spaced {
+    margin-top: 12px;
+  }
+
+  /* "Visas nu" med Släck-knappen till höger */
+  .status {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 36px;
+    padding: 4px 4px 4px 10px;
+    margin-bottom: 6px;
+  }
+
+  /* Lång text bryts på flera rader (högst fyra) i stället för att göra panelen bredare. */
+  .status-text {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    line-height: 1.35;
+  }
+
+  .status .clear {
+    flex: none;
+    width: auto;
+    min-height: 26px;
+    margin: 0;
+    padding: 0 12px;
+    font-size: 12px;
+  }
+
+  .panel .search {
+    flex: none;
+    margin-bottom: 4px;
+    padding: 5px 10px;
+  }
+
+  .panel .count {
+    flex: none;
+    margin: 0 0 4px;
+    font-size: 12px;
+  }
+
+  /* Listan tar resten av panelens höjd och skrollar inuti. */
+  .items,
+  body.wide .items {
+    flex: 1;
+    min-height: 0;
+    max-height: none;
+    gap: 4px;
+  }
+
+  .select {
+    min-height: 40px;
+    padding: 5px 34px 5px 8px;
+    font-size: 13px;
+  }
+
+  .items.single .select {
+    min-height: 44px;
+    padding: 5px 56px 5px 10px;
+  }
+
+  .select .icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .panel > .msg {
+    flex: none;
+    min-height: 0;
+    margin: 4px 0 0;
+  }
+
+  .msg:empty {
+    display: none;
+  }
+
+  .tips {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  .tips li + li {
+    margin-top: 4px;
+  }
+
+  /* Gråa symboler på knapparna i listorna */
+  .remove,
+  .edit,
+  .flag {
+    color: var(--muted);
+  }
+
+  /* Kompakta ✕, ✎ och datumknapp på de lägre raderna */
+  .remove,
+  .edit,
+  .flag {
+    top: 2px;
+    min-width: 22px;
+    height: 19px;
+    border-radius: 3px;
+    font-size: 11px;
+    line-height: 1;
+  }
+
+  .edit {
+    top: 22px;
+  }
+
+  .flag {
+    right: 28px;
+    filter: none;
+    opacity: 1;
+  }
+
+  .flag .ico {
+    width: 13px;
+    height: 13px;
+    vertical-align: middle;
+  }
+
+  .flag[aria-pressed="true"] .ico {
+    background-color: white;
+  }
+
+  /* Smal panel: talarna i en enda kolumn i stället för två hoptryckta. */
+  .columns > .panel {
+    container: panel / inline-size;
+  }
+
+  @container panel (max-width: 460px) {
+    .items {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* Mycket smalt fönster: pausskärmens meny ovanför förhandsvisningen. */
+  @media (max-width: 620px) {
+    .pause-body,
+    body.wide .pause-body {
+      grid-template-columns: 1fr;
+      grid-template-rows: minmax(0, 0.8fr) minmax(0, 0.7fr) minmax(0, 1fr);
+      height: clamp(320px, 52vh, 520px);
+    }
+
+    .splitter,
+    body.wide .splitter {
+      display: none;
+    }
+  }
+
+  /* Listen mellan pausskärmen och listorna */
+  .height-splitter {
+    flex: none;
+    position: relative;
+    height: 8px;
+    margin: -6px 0;
+    cursor: row-resize;
+    touch-action: none;
+    z-index: 5;
+  }
+
+  .height-splitter::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 3px;
+    width: 46px;
+    height: 2px;
+    margin-left: -23px;
+    border-radius: 1px;
+    background: var(--border-strong);
+    transition: background 120ms ease;
+  }
+
+  .height-splitter:hover::after,
+  .height-splitter:focus-visible::after,
+  .height-splitter.dragging::after {
+    left: 0;
+    width: 100%;
+    margin-left: 0;
+    background: var(--accent-light);
+  }
+
+  .height-splitter:focus-visible {
+    outline: none;
+  }
+
+  /* Under dragningen: ingen textmarkering och samma muspekare överallt. */
+  body.resizing-height,
+  body.resizing-height * {
+    cursor: row-resize !important;
+    user-select: none;
+  }
+
+  body.resizing-height iframe {
+    pointer-events: none;
+  }
+
+  /* ==================== Scenlistan ==================== */
+
+  .scenes {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 0 6px;
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+  }
+
+  .scenes-head {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+
+  .scenes-head h3 {
+    margin: 0;
+    color: var(--text);
+    font-size: 13px;
+  }
+
+  .scenes-head .small {
+    min-height: 24px;
+    padding: 0 8px;
+  }
+
+  .scene-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  /* Standardscenen först, med lite luft till de egna scenerna. */
+  .scene-list.standard {
+    flex: none;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  #scene-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .scene-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    min-height: 30px;
+    padding: 2px 3px 2px 2px;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    background: var(--field);
+  }
+
+  .scene-row:hover {
+    background: var(--button);
+  }
+
+  /* Scenen som redigeras: OBS-blå, som en vald scen i OBS. */
+  .scene-row.selected {
+    background: var(--accent);
+    border-color: var(--accent-strong);
+  }
+
+  .scene-name {
+    flex: 1;
+    min-width: 0;
+    height: auto;
+    min-height: 26px;
+    padding: 3px 6px;
+    overflow: hidden;
+    background: transparent;
+    border-color: transparent;
+    font-size: 13px;
+    font-weight: 400;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .scene-name-text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    line-height: 1.3;
+  }
+
+  .scene-name:hover {
+    background: transparent;
+    border-color: transparent;
+  }
+
+  .scene-row.selected .scene-name {
+    font-weight: 600;
+  }
+
+  .scene-rename {
+    flex: 1;
+    min-width: 0;
+    height: 26px;
+    padding: 2px 6px !important;
+  }
+
+  .scene-icon {
+    flex: none;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 4px;
+    background: transparent;
+    border-color: transparent;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 400;
+    opacity: 0;
+  }
+
+  .scene-row:hover .scene-icon,
+  .scene-row:focus-within .scene-icon,
+  .scene-row.selected .scene-icon,
+  .scene-icon.armed {
+    opacity: 1;
+  }
+
+  .scene-icon:hover {
+    background: var(--button-hover);
+    color: white;
+  }
+
+  .scene-remove.armed {
+    background: var(--danger-strong);
+    border-color: var(--danger-border-strong);
+    color: white;
+  }
+
+  /* Knappen till höger: visa scenen i OBS */
+  .scene-go {
+    flex: none;
+    height: 24px;
+    min-width: 56px;
+    padding: 0 8px;
+    font-size: 12px;
+  }
+
+  .scene-go[aria-pressed="true"] {
+    background: var(--warn-bg);
+    border-color: var(--warn);
+    color: var(--warn-text);
+    cursor: default;
+  }
+
+  .scene-row.live:not(.selected) {
+    border-color: var(--warn);
+  }
+
+  .scene-row.dragging {
+    opacity: 0.4;
+  }
+
+  .scene-row.drop-before {
+    box-shadow: 0 -2px 0 var(--accent-light);
+  }
+
+  .scene-row.drop-after {
+    box-shadow: 0 2px 0 var(--accent-light);
+  }
+
+  #scene-list .empty {
+    margin: 6px 2px;
+    color: var(--faint);
+    font-size: 12px;
+  }
+
+  .scenes .msg {
+    flex: none;
+    margin-top: 6px;
+    font-size: 12px;
+  }
+
+  /* Standardscenens färgval */
+  .color-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .color-row input[type="color"] {
+    width: 44px;
+    height: 28px;
+    padding: 2px;
+    border: 1px solid var(--border-strong);
+    border-radius: 3px;
+    background: var(--field);
+    cursor: pointer;
+  }
+
+  .color-row input[type="color"]:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  .color-value {
+    color: var(--muted);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+
+
+  #pause-status {
+    max-width: 260px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  #pause-section.on #pause-status {
+    background: var(--warn-bg);
+    color: var(--warn-text);
+  }
+
+  /* Vald bakgrund i förhandsvisningen */
+  .editor.has-bg {
+    cursor: move;
+  }
+
+  .ed-bg {
+    position: absolute;
+    z-index: 0;
+    outline: 2px dashed var(--accent-light);
+    outline-offset: -2px;
+    pointer-events: none;
+  }
+
+  .bg-handle {
+    z-index: 40;
+  }
+
+  .bg-handle.h-nw,
+  .bg-handle.h-se { cursor: nwse-resize; }
+
+  .bg-handle.h-ne,
+  .bg-handle.h-sw { cursor: nesw-resize; }
+
+  .ed-bg-info {
+    position: absolute;
+    left: 6px;
+    top: 6px;
+    z-index: 41;
+    padding: 2px 7px;
+    border-radius: 3px;
+    background: rgba(20, 22, 28, 0.85);
+    color: var(--text);
+    font-size: 11px;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  /* Oskärpa: knappen och reglaget på samma rad */
+  .blur-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  .blur-row .switch {
+    flex: none;
+    margin: 0;
+  }
+
+  .blur-row input[type="range"] {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .blur-row output {
+    flex: none;
+    width: 44px;
+    text-align: right;
+    font-size: 13px;
+  }
+
+  /* Handtag, ramar och hjälplinjer behåller sin storlek när vyn zoomas. */
+  .editor .handle {
+    width: calc(12px / var(--vz, 1));
+    height: calc(12px / var(--vz, 1));
+    margin: calc(-6px / var(--vz, 1)) 0 0 calc(-6px / var(--vz, 1));
+    border-width: calc(2px / var(--vz, 1));
+  }
+
+  .editor .ed-el { outline-width: calc(1px / var(--vz, 1)); }
+  .editor .ed-el.selected { outline-width: calc(2px / var(--vz, 1)); }
+  .editor .ed-bg {
+    outline-width: calc(2px / var(--vz, 1));
+    outline-offset: calc(-2px / var(--vz, 1));
+  }
+  .editor .guide-v { width: calc(1px / var(--vz, 1)); }
+  .editor .guide-h { height: calc(1px / var(--vz, 1)); }
+  .editor .ed-bg-info,
+  .editor .ed-el.offair::after {
+    transform-origin: 0 0;
+    transform: scale(calc(1 / var(--vz, 1)));
+  }
+
+  /* Gråa symboler i stället för färgade emojis. Ritas med textens färg. */
+  .ico {
+    display: inline-block;
+    flex: none;
+    width: 1.15em;
+    height: 1.15em;
+    vertical-align: -0.2em;
+    background-color: var(--muted);
+    -webkit-mask: var(--i) center / contain no-repeat;
+    mask: var(--i) center / contain no-repeat;
+  }
+  .ico[data-i="save"] { --i: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M5 3h11l3 3v15H5z%22/%3E%3Cpath d=%22M8 3v5h7V3%22/%3E%3Cpath d=%22M8 21v-7h8v7%22/%3E%3C/svg%3E"); }
+  .ico[data-i="folder"] { --i: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 6.5h6l2 2h10V19H3z%22/%3E%3C/svg%3E"); }
+  .ico[data-i="calendar"] { --i: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%224%22 y=%225%22 width=%2216%22 height=%2215%22 rx=%221.5%22/%3E%3Cpath d=%22M4 10h16M8 3v4M16 3v4%22/%3E%3C/svg%3E"); }
+  .ico[data-i="pause"] { --i: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M8 5v14M16 5v14%22 stroke-width=%223.2%22/%3E%3C/svg%3E"); }
+  .ico[data-i="speaker"] { --i: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 9.5h4l5-4v13l-5-4H4z%22/%3E%3Cpath d=%22M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11%22/%3E%3C/svg%3E"); }
+  .ico[data-i="muted"] { --i: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 9.5h4l5-4v13l-5-4H4z%22/%3E%3Cpath d=%22M16 9.5l5 5M21 9.5l-5 5%22/%3E%3C/svg%3E"); }
+  .ico[data-i="gear"] { --i: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%223%22/%3E%3Cpath d=%22M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%226.5%22/%3E%3C/svg%3E"); }
+  .ico[data-i="sliders"] { --i: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 7h16M4 17h16%22/%3E%3Ccircle cx=%229%22 cy=%227%22 r=%222.2%22 fill=%22white%22/%3E%3Ccircle cx=%2215%22 cy=%2217%22 r=%222.2%22 fill=%22white%22/%3E%3C/svg%3E"); }
+  .ico[data-i="undo"] { --i: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M9 14L4 9l5-5%22/%3E%3Cpath d=%22M4 9h10.5a5.5 5.5 0 0 1 0 11H11%22/%3E%3C/svg%3E"); }
+  .ico[data-i="redo"] { --i: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M15 14l5-5-5-5%22/%3E%3Cpath d=%22M20 9H9.5a5.5 5.5 0 0 0 0 11H13%22/%3E%3C/svg%3E"); }
 </style>
 </head>
 <body>
-  <h1>Boden Kommunfullmäktige Kontrollpanel</h1>
-  <p class="hint">
-    Klicka på den som talar eller på en textruta. Det som visas tonas
-    ut innan nästa visas i OBS.
-  </p>
+  <!-- Toppbar, som menyraden i OBS -->
+  <header class="topbar">
+    <img class="topbar-icon" src="ikoner/app-ikon.png" alt="">
+    <button type="button" id="open-settings" class="menu-btn"
+            aria-haspopup="dialog"><span class="ico" data-i="gear"></span> Inställningar</button>
+    <button type="button" id="open-obs-guide" class="menu-btn"
+            aria-haspopup="dialog">OBS-guide</button>
+    <span class="topbar-sep" aria-hidden="true"></span>
+    <button type="button" id="undo-btn" class="menu-btn icon-only" disabled aria-label="Ångra"
+            title="Ångra (Ctrl+Z)"><span class="ico" data-i="undo"></span></button>
+    <button type="button" id="redo-btn" class="menu-btn icon-only" disabled aria-label="Gör om"
+            title="Gör om (Ctrl+Shift+Z)"><span class="ico" data-i="redo"></span></button>
+    <span class="topbar-title">Boden Kommunfullmäktige Kontrollpanel</span>
+  </header>
 
+  <!-- Inställningar: gränssnittets storlek och tips -->
+  <dialog id="settings-dialog" class="app-dialog" aria-labelledby="settings-title">
+    <div class="dialog-head">
+      <span id="settings-title">Inställningar</span>
+      <button type="button" class="dialog-close" data-close aria-label="Stäng">✕</button>
+    </div>
+    <div class="dialog-body">
+      <section class="dialog-group">
+        <h3>Gränssnitt</h3>
+        <div class="slider">
+          <label for="ui-scale">Gränssnittets storlek</label>
+          <input type="range" id="ui-scale" min="70" max="160" step="5" value="100">
+          <output for="ui-scale">100 %</output>
+        </div>
+        <div class="scale-presets" role="group" aria-label="Snabbval för storlek">
+          <button type="button" class="toggle small" data-scale="85">Liten</button>
+          <button type="button" class="toggle small" data-scale="100">Normal</button>
+          <button type="button" class="toggle small" data-scale="115">Stor</button>
+          <button type="button" class="toggle small" data-scale="130">Större</button>
+        </div>
+        <p class="slider-hint">Gäller bara kontrollpanelen, inte det som syns i OBS.</p>
+      </section>
+
+      <section class="dialog-group">
+        <h3>Tips</h3>
+        <ul class="tips">
+          <li>Klicka på den som talar eller på en textruta för att visa den i OBS.
+              Klicka på den igen för att släcka.</li>
+          <li>Enter i sökrutan väljer när det bara finns en träff. Skriv t.ex. 3 i
+              textrutornas sökruta och tryck Enter för att visa textruta nummer 3.
+              Numren syns bara här, inte i sändningen.</li>
+          <li>Dra en textruta upp eller ner för att ändra ordningen. Klicka på
+              ✎ för att ändra en rad (Esc avbryter) och på ✕ två gånger för att ta bort den.</li>
+          <li>Scener: klicka på en scens namn för att redigera den i förhandsvisningen
+              och på <b>▶ Visa</b> för att visa den i OBS. Standard visar talare och
+              textruta. Dubbelklicka på ett namn för att byta det, dra scenerna för att
+              ändra ordningen.</li>
+          <li>Listorna sparas automatiskt. När appen stängs släcks allt i OBS.</li>
+          <li>Partier och ikoner ställer du in i filen partier.js.</li>
+        </ul>
+      </section>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" data-close>Klar</button>
+    </div>
+  </dialog>
+
+  <!-- OBS-guide: hur OBS ställs in -->
+  <dialog id="guide-dialog" class="app-dialog" aria-labelledby="guide-title">
+    <div class="dialog-head">
+      <span id="guide-title">OBS-guide</span>
+      <button type="button" class="dialog-close" data-close aria-label="Stäng">✕</button>
+    </div>
+    <div class="dialog-body">
+      <section class="dialog-group" id="obs-guide">
+        <h3>Ställ in OBS (görs en gång)</h3>
+        <ol>
+          <li>I OBS: klicka <b>+</b> under Källor → <b>Webbläsare</b>.</li>
+          <li>Bocka i <b>Lokal fil</b>, klicka <b>Bläddra</b> och välj
+              <b>overlay.html</b> i programmets mapp.</li>
+          <li>Sätt bredd <b>1920</b> och höjd <b>1080</b>. Både talare och
+              textrutor visas i samma källa.</li>
+          <li>Bocka i <b>Kontrollera ljud via OBS</b>, så kommer pausskärmens
+              ljud med i sändningen. Klart!</li>
+        </ol>
+      </section>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" data-close>Klar</button>
+    </div>
+  </dialog>
+
+  <main class="app">
   <p id="no-app" hidden>
     Den här sidan fungerar bara inne i appen. Starta
     <b>Boden Kommunfullmäktige Kontrollpanel.exe</b>.
   </p>
 
-  <!-- ==================== Pausskärm ==================== -->
+  <!-- ==================== Scener ==================== -->
   <section id="pause-section" aria-labelledby="pause-heading">
     <div class="pause-head">
-      <h2 id="pause-heading">Pausskärm</h2>
-      <span id="pause-status" class="pill">Av</span>
-      <button type="button" id="pause-collapse" class="link"
-              aria-expanded="true" aria-controls="pause-body">Dölj inställningar</button>
-      <button type="button" id="pause-toggle">⏸ Visa pausskärm</button>
+      <h2 id="pause-heading">Scener</h2>
+      <!-- Vilken scen som visas i OBS just nu -->
+      <span id="pause-status" class="pill"></span>
+      <!-- Visar om ljudet är på/spelas. Klicka för att slå på/av. -->
+      <button type="button" id="pause-audio-pill" class="audio-pill" hidden></button>
     </div>
 
     <div id="pause-body" class="pause-body">
-      <div class="pause-controls">
+      <div class="pause-controls" id="pause-controls">
+        <!-- Visas när standardscenen är vald i stället för scenens inställningar. -->
+        <div id="standard-settings" hidden>
+          <h3>Standard</h3>
+          <p class="slider-hint">
+            Visar talarnamn, textruta och scenens egna element. Bakgrundsfärgen
+            syns bara här i förhandsvisningen – i OBS är bakgrunden alltid
+            genomskinlig, så att kameran syns.
+          </p>
+          <div class="color-row">
+            <button type="button" id="std-bg-toggle" class="toggle small" aria-pressed="false">Bakgrundsfärg: av</button>
+            <input type="color" id="std-bg-color" value="#1d1f25" aria-label="Bakgrundsfärg">
+            <span id="std-bg-value" class="color-value"></span>
+          </div>
+        </div>
+
         <div class="presets">
           <h3>Presets</h3>
           <div class="preset-row">
@@ -963,81 +2465,13 @@
           <div class="preset-row">
             <input id="preset-name" type="text" maxlength="60" autocomplete="off"
                    placeholder="Namn på nytt preset…" aria-label="Namn på preset">
-            <button type="button" id="preset-save" class="small">💾 Spara som preset</button>
+            <button type="button" id="preset-save" class="small"><span class="ico" data-i="save"></span> Spara som preset</button>
           </div>
           <button type="button" id="preset-delete" class="link">Ta bort valt preset</button>
           <p id="preset-message" class="msg" aria-live="polite"></p>
         </div>
 
-        <h3>Texter</h3>
-        <div id="pause-text-list"></div>
-        <button type="button" id="pause-text-add" class="small">+ Lägg till text</button>
-
-        <!-- Mall för en text på pausskärmen, kopieras av JavaScript. -->
-        <template id="pause-text-template">
-          <div class="text-card">
-            <div class="text-card-head">
-              <button type="button" class="text-collapse" aria-expanded="true"></button>
-              <span class="text-card-title drag-handle" title="Dra för att ändra ordning"></span>
-              <button type="button" class="toggle small live-toggle" data-switch="live"
-                      aria-pressed="false" title="Tänd eller släck texten i OBS"></button>
-              <span class="text-card-actions">
-                <button type="button" class="link text-duplicate">Duplicera</button>
-                <button type="button" class="link text-remove">Ta bort</button>
-              </span>
-            </div>
-            <textarea data-field="text" rows="2" maxlength="300"
-                      placeholder="Text på pausskärmen…"></textarea>
-            <div class="text-card-settings">
-            <div class="slider">
-              <label>Textstorlek</label>
-              <input type="range" data-field="size" min="12" max="240">
-              <output></output>
-            </div>
-            <div class="slider">
-              <label>Textens höjd</label>
-              <input type="range" data-field="y" data-invert min="0" max="100">
-              <output></output>
-            </div>
-            <div class="switch-row">
-              <button type="button" class="toggle small" data-switch="box" aria-pressed="false"></button>
-              <button type="button" class="toggle small" data-switch="shadow" aria-pressed="false"></button>
-            </div>
-            <div class="slider">
-              <label>Rutans opacitet</label>
-              <input type="range" data-field="boxOpacity" data-needs="box" min="0" max="100">
-              <output></output>
-            </div>
-            <div class="slider">
-              <label>Skuggans styrka</label>
-              <input type="range" data-field="shadowStrength" data-needs="shadow" min="0" max="100">
-              <output></output>
-            </div>
-            </div>
-          </div>
-        </template>
-
-        <h3>Logga</h3>
-        <div class="file-row">
-          <span id="pause-logo-name" class="file-name"></span>
-          <button type="button" id="pause-logo-browse" class="small">Bläddra…</button>
-          <button type="button" id="pause-logo-none" class="small">Ingen</button>
-        </div>
-        <p id="pause-logo-missing" class="msg error" hidden>
-          Filen finns inte längre där den valdes (flyttad eller borttagen?).
-          Välj den igen med Bläddra.
-        </p>
-        <div class="slider">
-          <label for="pause-logo-size">Loggans storlek</label>
-          <input type="range" id="pause-logo-size" data-key="logoSize" min="20" max="1000">
-          <output for="pause-logo-size"></output>
-        </div>
-        <div class="slider">
-          <label for="pause-logo-y">Loggans höjd</label>
-          <input type="range" id="pause-logo-y" data-key="logoY" data-invert min="0" max="100">
-          <output for="pause-logo-y"></output>
-        </div>
-
+        <div id="scene-settings">
         <h3>Bakgrund (bild eller video)</h3>
         <div class="file-row">
           <span id="pause-bg-name" class="file-name"></span>
@@ -1048,16 +2482,8 @@
           Filen finns inte längre där den valdes (flyttad eller borttagen?).
           Välj den igen med Bläddra.
         </p>
-        <div class="slider">
-          <label for="pause-zoom">Zoom</label>
-          <input type="range" id="pause-zoom" data-key="zoom" min="20" max="400">
-          <output for="pause-zoom"></output>
-        </div>
-        <div class="slider">
-          <label for="pause-bg-y">Bakgrundens höjd</label>
-          <input type="range" id="pause-bg-y" data-key="bgY" min="-50" max="50">
-          <output for="pause-bg-y"></output>
-        </div>
+        <p class="slider-hint">Klicka på bakgrunden i förhandsvisningen för att flytta
+          den (dra) och skala den (dra i hörnen). Dubbelklicka för att återställa.</p>
         <div class="slider">
           <label for="pause-video-speed">Videons hastighet</label>
           <input type="range" id="pause-video-speed" data-key="videoSpeed" min="10" max="200" step="5">
@@ -1069,16 +2495,16 @@
           <output for="pause-brightness"></output>
         </div>
         <p class="slider-hint">50 % är normalt, 0 % helt svart och 100 % helt vit.</p>
-        <button type="button" id="pause-blur" class="toggle small switch"
-                aria-pressed="false">Oskärpa: av</button>
-        <div class="slider">
-          <label for="pause-blur-amount">Oskärpans styrka</label>
+        <!-- Oskärpa: knappen och styrkan på samma rad -->
+        <div class="blur-row">
+          <button type="button" id="pause-blur" class="toggle small switch"
+                  aria-pressed="false">Oskärpa: av</button>
           <input type="range" id="pause-blur-amount" data-key="blurAmount"
-                 data-needs="blur" min="0" max="60">
+                 data-needs="blur" min="0" max="60" aria-label="Oskärpans styrka">
           <output for="pause-blur-amount"></output>
         </div>
 
-        <h3>Ljud (loopar medan pausskärmen visas)</h3>
+        <h3>Scenljud</h3>
         <div class="file-row">
           <span id="pause-audio-name" class="file-name"></span>
           <button type="button" id="pause-audio-browse" class="small">Bläddra…</button>
@@ -1088,9 +2514,11 @@
           Filen finns inte längre där den valdes (flyttad eller borttagen?).
           Välj den igen med Bläddra.
         </p>
+        <button type="button" id="pause-audio-on" class="toggle small switch"
+                aria-pressed="false">Ljud: av</button>
         <div class="slider">
           <label for="pause-volume">Volym</label>
-          <input type="range" id="pause-volume" data-key="volume" min="0" max="100">
+          <input type="range" id="pause-volume" data-key="volume" data-needs="audioOn" min="0" max="100">
           <output for="pause-volume"></output>
         </div>
         <p class="slider-hint">
@@ -1099,28 +2527,121 @@
         </p>
 
         <p id="pause-message" class="msg" aria-live="polite"></p>
+        </div>
       </div>
+
+      <!-- Dra i listen för att fördela bredden mellan menyn och scenlistan. -->
+      <div id="scenes-splitter" class="splitter" role="separator" aria-orientation="vertical"
+           aria-label="Ändra bredd på menyn och scenlistan" tabindex="0"
+           title="Dra för att ändra bredden · dubbelklicka för standard"></div>
+
+      <!-- Scenlistan. Klick på namnet = redigera, knappen till höger = visa i OBS. -->
+      <div class="scenes" id="scenes">
+        <div class="scenes-head">
+          <h3>Scener</h3>
+          <button type="button" id="scene-add" class="small">+ Ny scen</button>
+        </div>
+        <div id="scene-standard" class="scene-list standard" role="list"></div>
+        <div id="scene-list" class="scene-list" role="list" aria-label="Egna scener"></div>
+        <p id="scene-message" class="msg" aria-live="polite"></p>
+      </div>
+
+      <!-- Dra i listen för att ändra hur mycket plats förhandsvisningen får. -->
+      <div id="pause-splitter" class="splitter" role="separator" aria-orientation="vertical"
+           aria-label="Ändra storlek på förhandsvisningen" tabindex="0"></div>
 
       <div class="pause-preview">
         <div class="preview-head">
-          <h3>Förhandsvisning</h3>
+          <div class="editor-add" role="group" aria-label="Lägg till på pausskärmen">
+            <button type="button" id="add-text" class="small">+ Text</button>
+            <button type="button" id="add-image" class="small">+ Bild</button>
+            <button type="button" id="add-shape" class="small">+ Figur</button>
+            <button type="button" id="add-clock" class="small"
+                    title="Visar datorns klocka (tt:mm)">+ Klocka</button>
+            <button type="button" id="add-countdown" class="small"
+                    title="Räknar ner (tt:mm) till ett klockslag">+ Nedräkning</button>
+          </div>
+          <span class="editor-hint">Klicka för att välja · dra för att flytta · hörn = skala · sidor = töj · mushjulet = zooma vyn · mittenknappen = panorera</span>
           <button type="button" id="preview-toggle" class="link"
                   aria-expanded="true" aria-controls="preview-box">Dölj</button>
         </div>
-        <div id="preview-box" class="preview-box">
-          <iframe id="preview-frame" title="Förhandsvisning av pausskärmen" tabindex="-1"></iframe>
+        <div class="editor-wrap">
+          <div id="preview-box" class="preview-box">
+            <iframe id="preview-frame" title="Förhandsvisning av pausskärmen" tabindex="-1"></iframe>
+            <!-- Redigeringslagret ovanpå förhandsvisningen: markeringar, handtag och hjälplinjer. -->
+            <div id="editor" class="editor">
+              <div class="guide guide-v" hidden></div>
+              <div class="guide guide-h" hidden></div>
+            </div>
+          </div>
+          <!-- Inställningarna för det valda elementet visas här, ovanför elementet. -->
+          <div id="el-toolbar" class="el-toolbar" hidden></div>
+          <button type="button" id="view-zoom" class="view-zoom" hidden
+                  title="Klicka för att återställa vyn">Vy 100 %</button>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- Dra för att göra pausskärmen högre eller lägre; listorna får resten. -->
+  <div id="height-splitter" class="height-splitter" role="separator" aria-orientation="horizontal"
+       tabindex="0" aria-label="Pausskärmens höjd"
+       title="Dra för att ändra pausskärmens höjd · dubbelklicka för standard"></div>
+
   <div class="columns">
     <!-- ==================== Talare ==================== -->
     <section class="panel" id="sp">
-      <h2>Talare</h2>
+      <div class="panel-head">
+        <h2>Talare</h2>
+        <div class="head-actions">
+          <button type="button" class="head-btn" data-pop="sp-add-pop" aria-expanded="false">+ Lägg till</button>
+          <button type="button" class="head-btn" data-pop="sp-lists-pop" aria-expanded="false"><span class="ico" data-i="folder"></span> Listor</button>
+        </div>
+      </div>
+
+      <div class="pop" id="sp-add-pop" hidden>
+        <form id="sp-form" class="add-form" autocomplete="off">
+          <p id="sp-form-title" class="form-title full" hidden></p>
+          <input id="sp-new" class="full" type="text" maxlength="80"
+                 placeholder="Nytt namn…" aria-label="Namn">
+          <select id="sp-party" aria-label="Parti"></select>
+          <button type="submit" id="sp-submit">+ Lägg till</button>
+          <button type="button" id="sp-cancel" class="link full" hidden>Avbryt redigering</button>
+        </form>
+      </div>
+      <div class="pop" id="sp-lists-pop" hidden>
+        <div class="lists">
+          <h3>Sparade talarlistor</h3>
+          <label for="sp-list-name">Listans namn (blir filnamn)</label>
+          <div class="row">
+            <input id="sp-list-name" class="list-name" type="text" maxlength="60"
+                   value="Talarlista" autocomplete="off">
+            <button type="button" id="sp-save" class="tool"><span class="ico" data-i="save"></span> Spara</button>
+          </div>
+
+          <label for="sp-saved" class="spaced">Öppna en sparad lista</label>
+          <div class="row">
+            <select id="sp-saved" class="saved" aria-label="Sparade listor"></select>
+            <button type="button" id="sp-open" class="tool"><span class="ico" data-i="folder"></span> Öppna</button>
+          </div>
+          <label class="check">
+            <input type="checkbox" id="sp-merge">
+            Lägg till i nuvarande lista i stället för att ersätta den
+          </label>
+          <div class="links">
+            <button type="button" id="sp-open-file" class="link">Öppna en fil från datorn…</button>
+            <button type="button" id="sp-open-folder" class="link">Visa mappen listor</button>
+          </div>
+
+          <input type="file" id="sp-file" accept=".json,application/json" hidden>
+          <p id="sp-list-message" class="msg" aria-live="polite"></p>
+          <button type="button" id="sp-undo" class="tool undo" hidden>↶ Ångra senaste öppning</button>
+        </div>
+      </div>
 
       <div class="status" aria-live="polite">
-        Visas nu: <span class="current" id="sp-current">Ingen</span>
+        <span class="status-text">Visas nu: <span class="current" id="sp-current">Ingen</span></span>
+        <button type="button" id="sp-clear" class="clear" title="Släck talarnamnet i OBS">✕ Släck</button>
       </div>
 
       <input id="sp-search" class="search" type="search" autocomplete="off"
@@ -1128,156 +2649,105 @@
 
       <p id="sp-count" class="count" aria-live="polite"></p>
       <div class="items" id="sp-items"></div>
-
-      <form id="sp-form" class="add-form" autocomplete="off">
-        <p id="sp-form-title" class="form-title full" hidden></p>
-        <input id="sp-new" class="full" type="text" maxlength="80"
-               placeholder="Nytt namn…" aria-label="Namn">
-        <select id="sp-party" aria-label="Parti"></select>
-        <button type="submit" id="sp-submit">+ Lägg till</button>
-        <button type="button" id="sp-cancel" class="link full" hidden>Avbryt redigering</button>
-      </form>
       <p id="sp-message" class="msg" aria-live="polite"></p>
-
-      <button type="button" id="sp-clear" class="clear">✕ Släck talarnamnet</button>
-
-      <div class="lists">
-        <h3>Sparade talarlistor</h3>
-
-        <label for="sp-list-name">Listans namn (blir filnamn)</label>
-        <input id="sp-list-name" class="list-name" type="text" maxlength="60"
-               value="Talarlista" autocomplete="off">
-        <button type="button" id="sp-save" class="tool wide">💾 Spara lista</button>
-
-        <label for="sp-saved" class="spaced">Öppna en sparad lista</label>
-        <div class="row">
-          <select id="sp-saved" class="saved" aria-label="Sparade talarlistor"></select>
-          <button type="button" id="sp-open" class="tool">📂 Öppna</button>
-        </div>
-        <div class="links">
-          <button type="button" id="sp-open-file" class="link">Öppna en fil från datorn…</button>
-          <button type="button" id="sp-open-folder" class="link">Visa mappen listor</button>
-        </div>
-
-        <label class="check">
-          <input type="checkbox" id="sp-merge">
-          Lägg till i nuvarande lista i stället för att ersätta den
-        </label>
-
-        <input type="file" id="sp-file" accept=".json,application/json" hidden>
-        <p id="sp-list-message" class="msg" aria-live="polite"></p>
-        <button type="button" id="sp-undo" class="tool undo" hidden>↶ Ångra senaste öppning</button>
-      </div>
     </section>
+
+    <!-- Dra för att ändra hur mycket plats talare och textrutor får. -->
+    <div id="column-splitter" class="column-splitter" role="separator" tabindex="0"
+         aria-label="Fördelning mellan talare och textrutor"
+         title="Dra för att ändra panelernas storlek · dubbelklicka för lika stora"></div>
 
     <!-- ==================== Textrutor ==================== -->
     <section class="panel" id="tx">
-      <h2>Textrutor</h2>
-
-      <div class="status" aria-live="polite">
-        Visas nu: <span class="current" id="tx-current">Ingen</span>
+      <div class="panel-head">
+        <h2>Textrutor</h2>
+        <div class="head-actions">
+          <button type="button" class="head-btn" data-pop="tx-add-pop" aria-expanded="false">+ Lägg till</button>
+          <button type="button" class="head-btn" data-pop="tx-lists-pop" aria-expanded="false"><span class="ico" data-i="folder"></span> Listor</button>
+          <button type="button" class="head-btn" data-pop="tx-options-pop" aria-expanded="false"><span class="ico" data-i="sliders"></span> Alternativ</button>
+        </div>
       </div>
 
-      <label for="tx-date" class="date-label">Datum (visas längst till höger i textrutor med 📅 påslaget)</label>
-      <input id="tx-date" class="date-input" type="text" maxlength="40" autocomplete="off"
-             placeholder="t.ex. 10 oktober 2026">
+      <div class="pop" id="tx-add-pop" hidden>
+        <form id="tx-form" class="add-form" autocomplete="off">
+          <p id="tx-form-title" class="form-title full" hidden></p>
+          <textarea id="tx-new" class="full" rows="3" maxlength="400"
+                    placeholder="Ny textruta…"
+                    aria-label="Textruta"></textarea>
+          <span id="tx-chars" class="chars"></span>
+          <button type="submit" id="tx-submit">+ Lägg till</button>
+          <button type="button" id="tx-cancel" class="link full" hidden>Avbryt redigering</button>
+        </form>
+      </div>
+      <div class="pop" id="tx-lists-pop" hidden>
+        <div class="lists">
+          <h3>Sparade textrutelistor</h3>
+          <label for="tx-list-name">Listans namn (blir filnamn)</label>
+          <div class="row">
+            <input id="tx-list-name" class="list-name" type="text" maxlength="60"
+                   value="Textrutor" autocomplete="off">
+            <button type="button" id="tx-save" class="tool"><span class="ico" data-i="save"></span> Spara</button>
+          </div>
+
+          <label for="tx-saved" class="spaced">Öppna en sparad lista</label>
+          <div class="row">
+            <select id="tx-saved" class="saved" aria-label="Sparade listor"></select>
+            <button type="button" id="tx-open" class="tool"><span class="ico" data-i="folder"></span> Öppna</button>
+          </div>
+          <label class="check">
+            <input type="checkbox" id="tx-merge">
+            Lägg till i nuvarande lista i stället för att ersätta den
+          </label>
+          <div class="links">
+            <button type="button" id="tx-open-file" class="link">Öppna en fil från datorn…</button>
+            <button type="button" id="tx-open-folder" class="link">Visa mappen textrutor</button>
+          </div>
+
+          <input type="file" id="tx-file" accept=".json,application/json" hidden>
+          <p id="tx-list-message" class="msg" aria-live="polite"></p>
+          <button type="button" id="tx-undo" class="tool undo" hidden>↶ Ångra senaste öppning</button>
+        </div>
+      </div>
+
+      <div class="pop" id="tx-options-pop" hidden>
+        <label class="option">
+          <input type="checkbox" id="auto-wide" checked>
+          Gör textrutan bredare automatiskt när ingen talare visas
+        </label>
+
+        <label class="option">
+          <input type="checkbox" id="layout-stacked">
+          Talare ovanför textrutan (textrutan är då alltid bred och talarrutan
+          växer åt höger vid långa namn)
+        </label>
+
+        <label class="date-label tx-logo-label" for="tx-logo-browse">Logga i textrutans svarta fält</label>
+        <div class="file-row">
+          <span id="tx-logo-name" class="file-name"></span>
+          <button type="button" id="tx-logo-browse" class="small">Bläddra…</button>
+          <button type="button" id="tx-logo-none" class="small">Ingen</button>
+        </div>
+        <p id="tx-logo-missing" class="msg error" hidden>
+          Filen finns inte längre där den valdes (flyttad eller borttagen?).
+          Välj den igen med Bläddra.
+        </p>
+        <p id="tx-logo-message" class="msg" aria-live="polite"></p>
+      </div>
+
+      <div class="status" aria-live="polite">
+        <span class="status-text">Visas nu: <span class="current" id="tx-current">Ingen</span></span>
+        <button type="button" id="tx-clear" class="clear" title="Släck textrutan i OBS">✕ Släck</button>
+      </div>
 
       <input id="tx-search" class="search" type="search" autocomplete="off"
              placeholder="Sök text eller nummer…" aria-label="Sök textruta">
 
       <p id="tx-count" class="count" aria-live="polite"></p>
       <div class="items single" id="tx-items"></div>
-
-      <form id="tx-form" class="add-form" autocomplete="off">
-        <p id="tx-form-title" class="form-title full" hidden></p>
-        <textarea id="tx-new" class="full" rows="3" maxlength="400"
-                  placeholder="Ny textruta…"
-                  aria-label="Textruta"></textarea>
-        <span id="tx-chars" class="chars"></span>
-        <button type="submit" id="tx-submit">+ Lägg till</button>
-        <button type="button" id="tx-cancel" class="link full" hidden>Avbryt redigering</button>
-      </form>
       <p id="tx-message" class="msg" aria-live="polite"></p>
-
-      <button type="button" id="tx-clear" class="clear">✕ Släck textrutan</button>
-
-      <label class="option">
-        <input type="checkbox" id="auto-wide" checked>
-        Gör textrutan bredare automatiskt när ingen talare visas
-      </label>
-
-      <label class="option">
-        <input type="checkbox" id="layout-stacked">
-        Talare ovanför textrutan (textrutan är då alltid bred och talarrutan
-        växer åt höger vid långa namn)
-      </label>
-
-      <label class="date-label tx-logo-label" for="tx-logo-browse">Logga i textrutans svarta fält</label>
-      <div class="file-row">
-        <span id="tx-logo-name" class="file-name"></span>
-        <button type="button" id="tx-logo-browse" class="small">Bläddra…</button>
-        <button type="button" id="tx-logo-none" class="small">Ingen</button>
-      </div>
-      <p id="tx-logo-missing" class="msg error" hidden>
-        Filen finns inte längre där den valdes (flyttad eller borttagen?).
-        Välj den igen med Bläddra.
-      </p>
-      <p id="tx-logo-message" class="msg" aria-live="polite"></p>
-
-      <div class="lists">
-        <h3>Sparade textrutelistor</h3>
-
-        <label for="tx-list-name">Listans namn (blir filnamn)</label>
-        <input id="tx-list-name" class="list-name" type="text" maxlength="60"
-               value="Textrutor" autocomplete="off">
-        <button type="button" id="tx-save" class="tool wide">💾 Spara lista</button>
-
-        <label for="tx-saved" class="spaced">Öppna en sparad lista</label>
-        <div class="row">
-          <select id="tx-saved" class="saved" aria-label="Sparade textrutelistor"></select>
-          <button type="button" id="tx-open" class="tool">📂 Öppna</button>
-        </div>
-        <div class="links">
-          <button type="button" id="tx-open-file" class="link">Öppna en fil från datorn…</button>
-          <button type="button" id="tx-open-folder" class="link">Visa mappen textrutor</button>
-        </div>
-
-        <label class="check">
-          <input type="checkbox" id="tx-merge">
-          Lägg till i nuvarande lista i stället för att ersätta den
-        </label>
-
-        <input type="file" id="tx-file" accept=".json,application/json" hidden>
-        <p id="tx-list-message" class="msg" aria-live="polite"></p>
-        <button type="button" id="tx-undo" class="tool undo" hidden>↶ Ångra senaste öppning</button>
-      </div>
     </section>
   </div>
-
-  <section id="obs">
-    <details id="obs-setup">
-      <summary>Ställ in OBS (görs en gång)</summary>
-      <ol>
-        <li>I OBS: klicka <b>+</b> under Källor → <b>Webbläsare</b>.</li>
-        <li>Bocka i <b>Lokal fil</b>, klicka <b>Bläddra</b> och välj
-            <b>overlay.html</b> i programmets mapp.</li>
-        <li>Sätt bredd <b>1920</b> och höjd <b>1080</b>. Både talare och
-            textrutor visas i samma källa.</li>
-        <li>Bocka i <b>Kontrollera ljud via OBS</b>, så kommer pausskärmens
-            ljud med i sändningen. Klart!</li>
-      </ol>
-    </details>
-  </section>
-
-  <footer>
-    Listorna sparas automatiskt. Enter i sökrutan väljer när det bara finns
-    en träff – skriv t.ex. 3 i textrutornas sökruta och tryck Enter för att
-    visa textruta nummer 3. Numren syns bara här, inte i sändningen.
-    Dra en textruta upp eller ner för att ändra ordningen. Klicka på ✎ i hörnet av en knapp för att ändra den (Esc avbryter)
-    och på ✕ två gånger för att ta bort den.
-    När appen stängs släcks allt i OBS. Partier och ikoner ställer du in i
-    filen partier.js.
-  </footer>
+  </main>
 
 <script src="partier.js"></script>
 <script>
@@ -1302,6 +2772,56 @@
 
   function lower(text) {
     return text.toLocaleLowerCase("sv");
+  }
+
+  /* ---------- Rutorna under knapparna uppe till höger i panelerna ---------- */
+
+  function popButton(pop) {
+    return pop && document.querySelector(`[data-pop="${pop.id}"]`);
+  }
+
+  function closePop(pop) {
+    if (!pop || pop.hidden) return;
+    pop.hidden = true;
+    popButton(pop)?.setAttribute("aria-expanded", "false");
+  }
+
+  function closeAllPops(except) {
+    document.querySelectorAll(".pop").forEach(pop => { if (pop !== except) closePop(pop); });
+  }
+
+  function openPop(pop) {
+    if (!pop) return;
+    closeAllPops(pop);
+    pop.hidden = false;
+    popButton(pop)?.setAttribute("aria-expanded", "true");
+    // Första fältet får fokus, så att man kan skriva direkt.
+    const field = pop.querySelector("input[type=text], textarea");
+    if (field && !pop.contains(document.activeElement)) field.focus();
+  }
+
+  document.addEventListener("click", event => {
+    const button = event.target.closest("[data-pop]");
+    if (button) {
+      const pop = document.getElementById(button.dataset.pop);
+      if (pop.hidden) openPop(pop); else closePop(pop);
+      return;
+    }
+    // Klick utanför stänger rutorna (✎ öppnar redigeringsrutan själv).
+    if (!event.target.closest(".pop, .edit, dialog")) closeAllPops();
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+    const open = [...document.querySelectorAll(".pop")].find(pop => !pop.hidden);
+    if (!open) return;
+    closePop(open);
+    popButton(open)?.focus();
+  });
+
+  // En grå symbol (se .ico i stilmallen).
+  function icon(name) {
+    return `<span class="ico" data-i="${name}" aria-hidden="true"></span>`;
   }
 
   function setMessage(el, text, kind) {
@@ -1338,6 +2858,77 @@
        loadForm  fyller formuläret med ett objekt som ska redigeras
        send      skickar ett objekt (eller null) till OBS via appen
   */
+  /* ---------- Ångra och Gör om ---------- */
+
+  // Varje ändring sparas som ett steg med ett läge före och efter.
+  // Gäller listorna (talare och textrutor) och scenerna.
+  const Undo = {
+    done: [],
+    undone: [],
+    LIMIT: 100,
+    restoring: false,
+    busy: false,
+
+    record(entry) {
+      if (this.restoring) return;
+      this.done.push(entry);
+      if (this.done.length > this.LIMIT) this.done.shift();
+      this.undone = [];
+      this.render();
+    },
+
+    undo() { return this.step(this.done, this.undone, "undo"); },
+    redo() { return this.step(this.undone, this.done, "redo"); },
+
+    async step(from, to, direction) {
+      if (this.busy) return;
+      flushPendingHistory();
+      const entry = from.pop();
+      if (!entry) return;
+      this.busy = true;
+      this.restoring = true;
+      try {
+        await entry[direction]();
+      } catch (error) {
+        console.error("Kunde inte ångra/göra om.", error);
+      } finally {
+        this.restoring = false;
+        this.busy = false;
+      }
+      to.push(entry);
+      this.render();
+    },
+
+    render() {
+      const undoButton = document.getElementById("undo-btn");
+      const redoButton = document.getElementById("redo-btn");
+      const last = this.done[this.done.length - 1];
+      const next = this.undone[this.undone.length - 1];
+      undoButton.disabled = !last;
+      redoButton.disabled = !next;
+      undoButton.title = last ? `Ångra: ${last.label} (Ctrl+Z)` : "Inget att ångra (Ctrl+Z)";
+      redoButton.title = next ? `Gör om: ${next.label} (Ctrl+Shift+Z)` : "Inget att göra om (Ctrl+Shift+Z)";
+    }
+  };
+
+  document.getElementById("undo-btn").addEventListener("click", () => Undo.undo());
+  document.getElementById("redo-btn").addEventListener("click", () => Undo.redo());
+
+  // Ctrl+Z ångrar, Ctrl+Shift+Z (eller Ctrl+Y) gör om. I textfält ångrar
+  // Ctrl+Z skrivandet i fältet, som vanligt.
+  document.addEventListener("keydown", event => {
+    if (!(event.ctrlKey || event.metaKey) || event.altKey) return;
+    const key = event.key.toLowerCase();
+    if (key !== "z" && key !== "y") return;
+    const field = event.target.closest && event.target.closest("textarea, input");
+    const typing = field && (field.tagName === "TEXTAREA" ||
+      ["text", "search", "number", "email", "url", ""].includes(field.type));
+    if (typing) return;
+    event.preventDefault();
+    if (key === "y" || event.shiftKey) Undo.redo();
+    else Undo.undo();
+  });
+
   function createPanel(cfg) {
     const $ = id => document.getElementById(`${cfg.prefix}-${id}`);
     const ui = {
@@ -1390,7 +2981,34 @@
       return { name, items: result.slice(0, MAX_ENTRIES) };
     }
 
+    // Läget som senast sparades (för Ångra). null tills listan är inläst.
+    let lastSnapshot = null;
+
+    function snapshot() {
+      return JSON.stringify({ items, listName });
+    }
+
+    function restoreSnapshot(json) {
+      const state = JSON.parse(json);
+      stopEdit();
+      items = state.items;
+      listName = state.listName || "";
+      ui.listName.value = listName;
+      saveSession();
+      renderList();
+    }
+
     function saveSession() {
+      const now = snapshot();
+      if (lastSnapshot !== null && now !== lastSnapshot) {
+        const before = lastSnapshot;
+        Undo.record({
+          label: cfg.historyLabel,
+          undo: () => restoreSnapshot(before),
+          redo: () => restoreSnapshot(now)
+        });
+      }
+      if (lastSnapshot !== null || api) lastSnapshot = now;
       if (!api) return;
       api.save_session(cfg.kind, toFileFormat(listName)).catch(error => {
         console.error("Kunde inte spara listan.", error);
@@ -1459,7 +3077,7 @@
       const button = document.createElement("button");
       button.type = "button";
       button.className = "flag";
-      button.textContent = flag.label;
+      button.innerHTML = icon(flag.icon);
       button.title = flag.title;
       button.setAttribute("aria-label", `${flag.title}: ${cfg.label(item)}`);
       button.setAttribute("aria-pressed", String(Boolean(item[flag.key])));
@@ -1525,7 +3143,9 @@
         select.setAttribute("aria-pressed", String(selected));
         // Numreringen börjar på 0.
         cfg.fill(select, item, items.indexOf(item));
-        select.addEventListener("click", () => show(item));
+        if (selected) select.title = "Visas i OBS – klicka för att släcka";
+        // Klick på det som redan visas släcker det.
+        select.addEventListener("click", () => show(cfg.key(item) === shownKey ? null : item));
 
         wrap.append(select, buildEditButton(item), buildRemoveButton(item),
           ...(cfg.flags || []).map(flag => buildFlagButton(item, flag)));
@@ -1580,7 +3200,7 @@
       ui.cancel.hidden = false;
       setMessage(ui.message, "");
       renderList();
-      ui.form.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      openPop(ui.form.closest(".pop"));
       cfg.focusForm();
     }
 
@@ -1629,6 +3249,7 @@
         renderList();
       }
       setMessage(ui.message, `Ändrade till “${cfg.label(item)}”.`, "ok");
+      closePop(ui.form.closest(".pop"));
       return true;
     }
 
@@ -1924,6 +3545,7 @@
       }
       const match = shown ? items.find(item => cfg.key(item) === cfg.key(shown)) : null;
       setShown(match || shown);
+      lastSnapshot = snapshot();
       refreshSaved();
       return Boolean(parsed);
     };
@@ -1941,6 +3563,7 @@
   const startSpeakers = createPanel({
     prefix: "sp",
     kind: "talare",
+    historyLabel: "ändring i talarlistan",
     folder: "listor",
     defaultListName: "Talarlista",
     defaults: ["Anna", "Erik", "Sara", "Johan"],
@@ -2023,6 +3646,7 @@
   const startTexts = createPanel({
     prefix: "tx",
     kind: "textrutor",
+    historyLabel: "ändring i textrutelistan",
     folder: "textrutor",
     defaultListName: "Textrutor",
 
@@ -2039,7 +3663,7 @@
     search: item => item.text,
     numbered: true,
     sortable: true,
-    flags: [{ key: "showDate", label: "📅", title: "Visa datum i OBS för den här textrutan" }],
+    flags: [{ key: "showDate", icon: "calendar", title: "Visa dagens datum (åååå-mm-dd) i OBS för den här textrutan" }],
     // Numret syns bara här i kontrollpanelen, aldrig i sändningen.
     fill(button, item, number) {
       const index = document.createElement("span");
@@ -2071,7 +3695,9 @@
 
   function updateLayout() {
     const screenWidth = window.screen.availWidth || window.screen.width || 1600;
-    document.body.classList.toggle("wide", window.innerWidth > screenWidth / 2);
+    // Med större gränssnitt får innehållet mindre plats, så det staplas tidigare.
+    const zoom = Number(document.documentElement.style.zoom) || 1;
+    document.body.classList.toggle("wide", window.innerWidth / zoom > screenWidth / 2);
   }
 
   window.addEventListener("resize", updateLayout);
@@ -2099,22 +3725,12 @@
     if (api) api.set_options({ layout: layoutStacked.checked ? "ovanfor" : "sida" });
   });
 
-  /* ---------- Datum i textrutan ---------- */
-
-  // Skickas till OBS en kort stund efter att man slutat skriva.
-  const dateInput = document.getElementById("tx-date");
-  let dateTimer = 0;
-  dateInput.addEventListener("input", () => {
-    window.clearTimeout(dateTimer);
-    dateTimer = window.setTimeout(() => {
-      if (api) api.set_options({ datum: cleanText(dateInput.value, 40) });
-    }, 300);
-  });
-
   /* ---------- Vad som är dolt/visat (sparas till nästa gång) ---------- */
 
-  // hiddenTexts: id:n på pausskärmens textkort vars inställningar är dolda.
-  let uiState = { pauseOpen: true, previewOpen: true, hiddenTexts: [] };
+  // menuWidth: pausskärmsmenyns bredd i px (ändras med listen mot förhandsvisningen).
+  // uiScale: gränssnittets storlek i procent (Inställningar i toppbaren).
+  // pauseHeight: pausskärmens höjd i px (0 = standard), ändras med listen under den.
+  let uiState = { pauseOpen: true, previewOpen: true, menuWidth: 0, uiScale: 100, pauseHeight: 0 };
 
   function saveUi() {
     if (api) api.save_ui(uiState);
@@ -2122,26 +3738,20 @@
 
   /* ---------- Pausskärm ---------- */
 
-  const DEFAULT_LOGO = "ikoner/bodens-kommun-vapen.png";
-  const UNITS = {
-    logoSize: "px", logoY: "%", zoom: "%", bgY: "%", brightness: "%",
-    blurAmount: "px", volume: "%"
-  };
+  const UNITS = { zoom: "%", bgY: "%", brightness: "%", blurAmount: "px", volume: "%" };
   // Reglage som visar sitt värde på ett eget sätt (100 → "1.00x").
   const FORMATS = { videoSpeed: value => `${(value / 100).toFixed(2)}x` };
   const VIDEO_FILE = /\.(mp4|webm|mov|m4v|ogv)$/i;
   // Av/på-knappar i pausskärmen: knappens id → [inställning, text på knappen]
   const SWITCHES = {
-    "pause-blur": ["blur", "Oskärpa"]
+    "pause-blur": ["blur", "Oskärpa"],
+    "pause-audio-on": ["audioOn", "Ljud"]
   };
   const byId = id => document.getElementById(id);
   const pauseSection = byId("pause-section");
   const pauseStatus = byId("pause-status");
-  const pauseToggle = byId("pause-toggle");
-  const pauseCollapse = byId("pause-collapse");
   const pauseBody = byId("pause-body");
   const pauseMessage = byId("pause-message");
-  const logoName = byId("pause-logo-name");
   const bgName = byId("pause-bg-name");
   const bgNone = byId("pause-bg-none");
   const audioName = byId("pause-audio-name");
@@ -2153,20 +3763,39 @@
 
   let pause = {};
   let pauseSaveTimer = 0;
+  // Scener: standardscenen (talare och textruta) och egna pausskärmar.
+  const STANDARD_SCENE = "standard";
+  let scenes = [];
+  let standardName = "Standard";
+  // Standardscenens egna element (talare och textruta styrs i panelerna nedan).
+  let standardScene = { elements: [] };
+  let activeSceneId = STANDARD_SCENE; // visas i OBS
+  let editSceneId = STANDARD_SCENE;   // visas i förhandsvisningen och redigeras
+  let renamingSceneId = "";
   let previewLoaded = false;
+  // "preview" = vald scens pausskärm, "standard" = talare och textruta, "" = dold.
+  let previewMode = "";
 
   function fileName(path) {
     return path.split("/").pop();
   }
 
   function renderPause() {
-    const on = Boolean(pause.visible);
-    pauseSection.classList.toggle("on", on);
-    pauseStatus.textContent = on ? "Visas i sändningen" : "Av";
-    pauseToggle.textContent = on ? "■ Släck pausskärmen" : "⏸ Visa pausskärm";
-    pauseToggle.setAttribute("aria-pressed", String(on));
+    // Gul ram när en egen scen (pausskärm) visas i OBS.
+    const live = liveScene();
+    pauseSection.classList.toggle("on", activeSceneId !== STANDARD_SCENE);
+    pauseStatus.textContent = `I OBS: ${live ? live.namn : standardName}`;
+    // Standardscenen har egna element och presets men ingen bakgrund och inget ljud.
+    const standard = editSceneId === STANDARD_SCENE;
+    pauseBody.classList.toggle("standard-scene", standard);
+    // Standardscenen har bara en bakgrundsfärg; övriga scener har hela menyn.
+    byId("scene-settings").hidden = standard;
+    byId("standard-settings").hidden = !standard;
 
-    syncTextCards();
+    renderEditor();
+    renderAudioPill();
+    // Presets: standardscenen har sina egna.
+    if (api && byId("preset-select").dataset.kind !== presetKind()) refreshPresets("");
 
     sliders.forEach(slider => {
       const value = pause[slider.dataset.key];
@@ -2187,10 +3816,6 @@
       button.textContent = `${label}: ${pause[key] ? "på" : "av"}`;
     });
 
-    logoName.textContent = !pause.logo ? "Ingen logga"
-      : pause.logo === DEFAULT_LOGO ? "Standard (Bodens kommunvapen)"
-      : fileName(pause.logo);
-    logoName.title = pause.logo || "";
     bgName.textContent = pause.background ? fileName(pause.background) : "Ingen – mörk standardbakgrund";
     bgName.title = pause.background || "";
     bgNone.disabled = !pause.background;
@@ -2204,7 +3829,6 @@
   // filen har flyttats. Kollas när sökvägen ändras och när man kommer
   // tillbaka till appens fönster.
   const MEDIA_WARNINGS = {
-    logo: byId("pause-logo-missing"),
     background: byId("pause-bg-missing"),
     audio: byId("pause-audio-missing")
   };
@@ -2228,239 +3852,1217 @@
     return slider.dataset.invert !== undefined ? 100 - Number(value) : Number(value);
   }
 
-  /* ---------- Texterna på pausskärmen (ett kort per text) ---------- */
+  /* ---------- Redigeraren: element på pausskärmen ----------
 
-  const MAX_PAUSE_TEXTS = 10;
-  const TEXT_UNITS = { size: "px", y: "%", boxOpacity: "%", shadowStrength: "%" };
-  const TEXT_SWITCHES = { box: "Svart ruta", shadow: "Skugga" };
-  // Nya texter börjar släckta, så att man kan skriva klart innan de syns i OBS.
-  // Unikt id för en ny text, även om flera skapas samma millisekund.
-  let textIdCounter = 0;
-  function newTextId() {
-    textIdCounter += 1;
-    return `t${Date.now().toString(36)}${textIdCounter}`;
+     Pausskärmen består av element (text, bild, figur) med läge och storlek
+     på en yta på 1920 × 1080. I förhandsvisningen ligger ett lager med en
+     markering per element. Klicka för att välja, dra för att flytta,
+     dra i hörnen för att skala (samma proportioner) och i sidorna för att
+     töja. Elementen fastnar mot mittlinjerna och mot sina ursprungliga
+     proportioner – håll nere Alt för att slippa det. */
+
+  const CANVAS_W = 1920;
+  const CANVAS_H = 1080;
+  const MAX_ELEMENTS = 30;
+  const SNAP_PX = 8;          // hur nära (i skärmpixlar) innan något fastnar
+  const ASPECT_SNAP = 0.04;   // ±4 % från originalproportionerna fastnar
+  const MIN_SIZE = 10;
+  const HANDLES = ["nw", "n", "ne", "e", "se", "s", "sw", "w"];
+  const TYPE_NAMES = { text: "Text", image: "Bild", shape: "Figur", clock: "Klocka", countdown: "Nedräkning" };
+  // Element med text som skalas med rutan.
+  const hasText = type => type === "text" || type === "clock" || type === "countdown";
+  const editor = byId("editor");
+  const editorWrap = editor.closest(".editor-wrap");
+  const toolbar = byId("el-toolbar");
+  const guideV = editor.querySelector(".guide-v");
+  const guideH = editor.querySelector(".guide-h");
+
+  let selectedId = null;
+  let aspectSnapId = null;
+  // Bakgrunden väljs som ett "element" med detta id (den finns inte i elementlistan).
+  const BG_ID = "__bakgrund";
+  const BG_CORNERS = ["nw", "ne", "se", "sw"];
+  const bgFrame = document.createElement("div");
+  bgFrame.className = "ed-bg";
+  bgFrame.hidden = true;
+  const bgInfo = document.createElement("div");
+  bgInfo.className = "ed-bg-info";
+  bgInfo.hidden = true;
+  const bgHandles = BG_CORNERS.map(dir => {
+    const handle = document.createElement("span");
+    handle.className = `handle bg-handle h-${dir}`;
+    handle.dataset.dir = dir;
+    handle.hidden = true;
+    return handle;
+  });
+  editor.prepend(bgFrame);
+  editor.append(bgInfo, ...bgHandles);
+  let toolbarFor = "";
+  let drag = null;
+  let elementCounter = 0;
+
+  function elementList() {
+    return Array.isArray(pause.elements) ? pause.elements : [];
   }
 
-  const NEW_TEXT = {
-    live: false, text: "", size: 64, y: 50,
-    box: false, boxOpacity: 60, shadow: true, shadowStrength: 65
-  };
-  const textList = byId("pause-text-list");
-  const textTemplate = byId("pause-text-template");
-  const textAdd = byId("pause-text-add");
-  let textCardsKey = null;
-
-  function pauseTextList() {
-    return Array.isArray(pause.texts) ? pause.texts : [];
+  function findElement(id) {
+    return elementList().find(e => e.id === id) || null;
   }
 
-  // Ritar om korten bara när texter lagts till eller tagits bort, annars
-  // uppdateras värdena på plats (så att man inte tappar markören när man skriver).
-  function syncTextCards(force) {
-    const texts = pauseTextList();
-    const key = texts.map(t => t.id).join(",");
-    if (force || key !== textCardsKey) {
-      textCardsKey = key;
-      textList.replaceChildren(...texts.map(buildTextCard));
+  function newElementId() {
+    elementCounter += 1;
+    return `e${Date.now().toString(36)}${elementCounter}`;
+  }
+
+  // Förminskningen räknat i sidans egna mått (för placering inuti rutan).
+  function editorScale() {
+    return previewBox.clientWidth / CANVAS_W || 0.25;
+  }
+
+  // Förminskningen räknat i skärmpixlar, som musens position. Skiljer sig
+  // från editorScale när gränssnittets storlek är ändrad i Inställningar.
+  function screenScale() {
+    return editor.getBoundingClientRect().width / CANVAS_W || editorScale();
+  }
+
+  // Originalproportioner (bredd/höjd): bildens egna, figurer 1:1, texter inga.
+  function originalAspect(e) {
+    if (e.type === "image") return Number(e.aspect) || 1;
+    if (e.type === "shape") return 1;
+    return null;
+  }
+
+  // Ändringar under dragning visas direkt men sparas först när man släpper.
+  function previewElements(list) {
+    pause.elements = list;
+    renderEditor();
+    sendPreview();
+  }
+
+  function saveElements(list, immediate) {
+    changePause({ elements: list }, immediate);
+  }
+
+  function changeElement(id, changes, immediate) {
+    saveElements(elementList().map(e => (e.id === id ? { ...e, ...changes } : e)), immediate);
+  }
+
+  function select(id) {
+    selectedId = id;
+    renderEditor();
+  }
+
+  /* ----- Markeringarna ----- */
+
+  function buildEditorBox(id) {
+    const box = document.createElement("div");
+    box.className = "ed-el";
+    box.dataset.id = id;
+    HANDLES.forEach(dir => {
+      const handle = document.createElement("span");
+      handle.className = `handle h-${dir}${dir.length === 1 ? " side" : ""}`;
+      handle.dataset.dir = dir;
+      box.append(handle);
+    });
+    return box;
+  }
+
+  // Den del av ytan (i 1920 × 1080-mått) som syns i panelen just nu, med marginal i skärmpixlar.
+  function visibleCanvasArea(insetPx) {
+    const er = editor.getBoundingClientRect();
+    const wr = editorWrap.getBoundingClientRect();
+    const s = er.width / CANVAS_W;
+    if (!s) return { left: 0, top: 0, right: CANVAS_W, bottom: CANVAS_H };
+    return {
+      left: (wr.left + insetPx - er.left) / s,
+      top: (wr.top + insetPx - er.top) / s,
+      right: (wr.right - insetPx - er.left) / s,
+      bottom: (wr.bottom - insetPx - er.top) / s
+    };
+  }
+
+  // Bakgrundens ruta i ytans mått (1920 × 1080): mitt, bredd och höjd.
+  function bgRect(p) {
+    const z = (Number(p.zoom) || 100) / 100;
+    return {
+      cx: CANVAS_W / 2 + ((Number(p.bgX) || 0) / 100) * CANVAS_W,
+      cy: CANVAS_H / 2 - ((Number(p.bgY) || 0) / 100) * CANVAS_H,
+      w: CANVAS_W * z,
+      h: CANVAS_H * z
+    };
+  }
+
+  function pct(value, total) {
+    return `${(value / total) * 100}%`;
+  }
+
+  // Ram och hörn runt bakgrunden när den är vald. Hörnen hålls inom
+  // förhandsvisningen så att de går att ta tag i även när bilden är inzoomad.
+  function renderBgFrame() {
+    const on = selectedId === BG_ID;
+    // Muspekaren visar att bakgrunden går att flytta.
+    editor.classList.toggle("has-bg", Boolean(pause.background));
+    bgFrame.hidden = bgInfo.hidden = !on;
+    bgHandles.forEach(handle => { handle.hidden = !on; });
+    if (!on) return;
+    const r = bgRect(pause);
+    Object.assign(bgFrame.style, {
+      left: pct(r.cx - r.w / 2, CANVAS_W), top: pct(r.cy - r.h / 2, CANVAS_H),
+      width: pct(r.w, CANVAS_W), height: pct(r.h, CANVAS_H)
+    });
+    const vis = visibleCanvasArea(8);
+    bgHandles.forEach(handle => {
+      const dir = handle.dataset.dir;
+      const x = dir.includes("w") ? r.cx - r.w / 2 : r.cx + r.w / 2;
+      const y = dir.includes("n") ? r.cy - r.h / 2 : r.cy + r.h / 2;
+      handle.style.left = pct(Math.min(vis.right, Math.max(vis.left, x)), CANVAS_W);
+      handle.style.top = pct(Math.min(vis.bottom, Math.max(vis.top, y)), CANVAS_H);
+    });
+    bgInfo.textContent = `Bakgrund · ${Math.round(Number(pause.zoom) || 100)} % · dubbelklicka för att återställa`;
+  }
+
+  function renderEditor() {
+    const list = elementList();
+    if (selectedId === BG_ID && !pause.background) selectedId = null;
+    if (selectedId && selectedId !== BG_ID && !findElement(selectedId)) selectedId = null;
+    renderBgFrame();
+
+    const existing = new Map([...editor.querySelectorAll(".ed-el")].map(n => [n.dataset.id, n]));
+    list.forEach((e, index) => {
+      let box = existing.get(e.id);
+      if (!box) {
+        box = buildEditorBox(e.id);
+        editor.append(box);
+      }
+      existing.delete(e.id);
+      Object.assign(box.style, {
+        // I procent av ytan, så att markeringarna alltid ligger rätt.
+        left: `${(e.x / CANVAS_W) * 100}%`,
+        top: `${(e.y / CANVAS_H) * 100}%`,
+        width: `${(e.w / CANVAS_W) * 100}%`,
+        height: `${(e.h / CANVAS_H) * 100}%`,
+        zIndex: index + 1
+      });
+      box.classList.toggle("selected", e.id === selectedId);
+      box.classList.toggle("offair", e.live === false);
+      box.classList.toggle("aspect-snap", e.id === aspectSnapId);
+      box.title = TYPE_NAMES[e.type] + (e.type === "text" && e.text ? `: ${e.text.slice(0, 40)}` : "");
+    });
+    existing.forEach(box => box.remove());
+    renderToolbar();
+  }
+
+  /* ----- Flytta och ändra storlek ----- */
+
+  function canvasPoint(event) {
+    const rect = editor.getBoundingClientRect();
+    return {
+      x: ((event.clientX - rect.left) / rect.width) * CANVAS_W,
+      y: ((event.clientY - rect.top) / rect.height) * CANVAS_H
+    };
+  }
+
+  // Flytta. Elementets mitt fastnar mot ytans mittlinjer, och dess kanter
+  // mot förhandsvisningens kanter och mittlinjer.
+  function moveBox(o, dx, dy, free) {
+    let x = o.x + dx;
+    let y = o.y + dy;
+    let lineX = null;
+    let lineY = null;
+    if (!free) {
+      const snap = SNAP_PX / screenScale();
+      const sx = nearestSnap([[x + o.w / 2, CANVAS_W / 2], [x, 0], [x + o.w, CANVAS_W],
+        [x, CANVAS_W / 2], [x + o.w, CANVAS_W / 2]], snap);
+      const sy = nearestSnap([[y + o.h / 2, CANVAS_H / 2], [y, 0], [y + o.h, CANVAS_H],
+        [y, CANVAS_H / 2], [y + o.h, CANVAS_H / 2]], snap);
+      if (sx) { x += sx[0]; lineX = sx[1]; }
+      if (sy) { y += sy[0]; lineY = sy[1]; }
     }
-    [...textList.children].forEach((card, i) => fillTextCard(card, texts[i], i));
-    textAdd.disabled = texts.length >= MAX_PAUSE_TEXTS;
-    textAdd.textContent = texts.length >= MAX_PAUSE_TEXTS
-      ? `Max ${MAX_PAUSE_TEXTS} texter` : "+ Lägg till text";
+    showGuides(lineX, lineY);
+    return { x: Math.round(x), y: Math.round(y) };
   }
 
-  function textSettingsHidden(id) {
-    return Array.isArray(uiState.hiddenTexts) && uiState.hiddenTexts.includes(id);
-  }
+  // Kanten som dras fastnar mot förhandsvisningens kanter och mittlinjer.
+  // Ger { w, h, lineX, lineY } eller null om inget fastnade.
+  function snapResize(o, dir, w, h, snap) {
+    const xTargets = [0, CANVAS_W / 2, CANVAS_W];
+    const yTargets = [0, CANVAS_H / 2, CANVAS_H];
+    // Kantens läge för en viss bredd/höjd.
+    const edgeX = width => dir.includes("e") ? o.x + width : o.x + o.w - width;
+    const edgeY = height => dir.includes("s") ? o.y + height : o.y + o.h - height;
+    // Bredd/höjd som lägger kanten på linjen.
+    const widthAt = line => dir.includes("e") ? line - o.x : o.x + o.w - line;
+    const heightAt = line => dir.includes("s") ? line - o.y : o.y + o.h - line;
+    const movesX = dir.includes("e") || dir.includes("w");
+    const movesY = dir.includes("s") || dir.includes("n");
 
-  function fillTextCard(card, t, i) {
-    card.querySelector(".text-card-title").textContent = `⠿ Text ${i + 1}`;
-    const hidden = textSettingsHidden(t.id);
-    card.querySelector(".text-card-settings").hidden = hidden;
-    card.classList.toggle("collapsed", hidden);
-    card.querySelector(".text-duplicate").disabled = pauseTextList().length >= MAX_PAUSE_TEXTS;
-    // Triangel ner = expandera, triangel upp = minimera.
-    const collapse = card.querySelector(".text-collapse");
-    collapse.textContent = hidden ? "▼" : "▲";
-    collapse.title = hidden ? "Visa inställningar" : "Dölj inställningar";
-    collapse.setAttribute("aria-label", `${collapse.title} för text ${i + 1}`);
-    collapse.setAttribute("aria-expanded", String(!hidden));
-    const area = card.querySelector('[data-field="text"]');
-    if (document.activeElement !== area) area.value = t.text || "";
-    card.querySelectorAll('input[type="range"]').forEach(slider => {
-      const field = slider.dataset.field;
-      if (t[field] !== undefined) slider.value = invertible(slider, t[field]);
-      slider.nextElementSibling.textContent = `${slider.value} ${TEXT_UNITS[field]}`;
-      if (slider.dataset.needs) slider.disabled = !t[slider.dataset.needs];
-    });
-    card.querySelectorAll("[data-switch]").forEach(button => {
-      const key = button.dataset.switch;
-      button.setAttribute("aria-pressed", String(Boolean(t[key])));
-      button.textContent = key === "live"
-        ? (t.live ? "● Visas i OBS" : "○ Släckt i OBS")
-        : `${TEXT_SWITCHES[key]}: ${t[key] ? "på" : "av"}`;
-    });
-    card.classList.toggle("offair", !t.live);
-  }
-
-  function updateText(id, changes, immediate) {
-    changePause({
-      texts: pauseTextList().map(t => (t.id === id ? { ...t, ...changes } : t))
-    }, immediate);
-  }
-
-  function buildTextCard(t) {
-    const card = textTemplate.content.firstElementChild.cloneNode(true);
-    const id = t.id;
-
-    // Koppla etiketterna till reglagen.
-    card.querySelectorAll(".slider").forEach((row, n) => {
-      const input = row.querySelector("input");
-      input.id = `pause-${id}-${n}`;
-      row.querySelector("label").htmlFor = input.id;
-    });
-
-    const area = card.querySelector('[data-field="text"]');
-    area.setAttribute("aria-label", "Text på pausskärmen");
-    area.addEventListener("input", () => updateText(id, { text: area.value }));
-
-    card.querySelectorAll('input[type="range"]').forEach(slider => {
-      slider.addEventListener("input", () => {
-        updateText(id, { [slider.dataset.field]: invertible(slider, slider.value) });
+    if (dir.length === 2) {
+      // Hörn: samma proportioner, så den närmaste av de två kanterna avgör.
+      let best = null;
+      xTargets.forEach(line => {
+        const diff = Math.abs(edgeX(w) - line);
+        const s = widthAt(line) / o.w;
+        if (diff < snap && (!best || diff < best.diff)) best = { diff, s, lineX: line, lineY: null };
       });
-    });
-
-    card.querySelectorAll("[data-switch]").forEach(button => {
-      button.addEventListener("click", () => {
-        const current = pauseTextList().find(x => x.id === id) || {};
-        updateText(id, { [button.dataset.switch]: !current[button.dataset.switch] }, true);
+      yTargets.forEach(line => {
+        const diff = Math.abs(edgeY(h) - line);
+        const s = heightAt(line) / o.h;
+        if (diff < snap && (!best || diff < best.diff)) best = { diff, s, lineX: null, lineY: line };
       });
+      if (!best || best.s * Math.min(o.w, o.h) < MIN_SIZE) return null;
+      return { w: o.w * best.s, h: o.h * best.s, lineX: best.lineX, lineY: best.lineY };
+    }
+    if (movesX) {
+      const hit = nearestSnap(xTargets.map(line => [edgeX(w), line]), snap);
+      if (hit && widthAt(hit[1]) >= MIN_SIZE) return { w: widthAt(hit[1]), h, lineX: hit[1], lineY: null };
+    }
+    if (movesY) {
+      const hit = nearestSnap(yTargets.map(line => [edgeY(h), line]), snap);
+      if (hit && heightAt(hit[1]) >= MIN_SIZE) return { w, h: heightAt(hit[1]), lineX: null, lineY: hit[1] };
+    }
+    return null;
+  }
+
+  // Visar hjälplinjerna där något fastnade (null = ingen linje).
+  function showGuides(x, y) {
+    guideV.hidden = x === null;
+    guideH.hidden = y === null;
+    if (x !== null) guideV.style.left = pct(x, CANVAS_W);
+    if (y !== null) guideH.style.top = pct(y, CANVAS_H);
+  }
+
+  // Närmaste fästpunkt inom avståndet: [förskjutning, linjens läge] eller null.
+  function nearestSnap(candidates, snap) {
+    let best = null;
+    candidates.forEach(([value, target]) => {
+      const diff = target - value;
+      if (Math.abs(diff) < snap && (!best || Math.abs(diff) < Math.abs(best[0]))) best = [diff, target];
+    });
+    return best;
+  }
+
+  // Flytta bakgrunden. Mitten fastnar mot ytans mitt och kanterna mot ytans kanter.
+  function moveBg(o, dx, dy, free) {
+    const r = bgRect(o);
+    let cx = r.cx + dx;
+    let cy = r.cy + dy;
+    let lineX = null;
+    let lineY = null;
+    if (!free) {
+      const snap = SNAP_PX / screenScale();
+      const sx = nearestSnap([[cx, CANVAS_W / 2], [cx - r.w / 2, 0], [cx + r.w / 2, CANVAS_W],
+        [cx - r.w / 2, CANVAS_W / 2], [cx + r.w / 2, CANVAS_W / 2]], snap);
+      const sy = nearestSnap([[cy, CANVAS_H / 2], [cy - r.h / 2, 0], [cy + r.h / 2, CANVAS_H],
+        [cy - r.h / 2, CANVAS_H / 2], [cy + r.h / 2, CANVAS_H / 2]], snap);
+      if (sx) { cx += sx[0]; lineX = sx[1]; }
+      if (sy) { cy += sy[0]; lineY = sy[1]; }
+    }
+    showGuides(lineX, lineY);
+    const round1 = v => Math.round(Math.min(150, Math.max(-150, v)) * 10) / 10;
+    return {
+      bgX: round1(((cx - CANVAS_W / 2) / CANVAS_W) * 100),
+      bgY: round1((-(cy - CANVAS_H / 2) / CANVAS_H) * 100)
+    };
+  }
+
+  // Skala bakgrunden kring dess mitt. Fastnar på 100 % (fyller exakt).
+  function zoomFromDistance(o, start, point, free) {
+    const r = bgRect(o);
+    const d0 = Math.max(1, Math.hypot(start.x - r.cx, start.y - r.cy));
+    const d1 = Math.hypot(point.x - r.cx, point.y - r.cy);
+    return clampZoom((Number(o.zoom) || 100) * (d1 / d0), free);
+  }
+
+  function clampZoom(zoom, free) {
+    let z = Math.min(400, Math.max(20, zoom));
+    if (!free && Math.abs(z - 100) < 3) z = 100;
+    return Math.round(z * 10) / 10;
+  }
+
+  function previewBg(changes) {
+    Object.assign(pause, changes);
+    renderEditor();
+    sendPreview();
+  }
+
+  // Hörn: skalar med samma proportioner (texten skalas med).
+  // Sidor: töjer, och fastnar mot originalproportionerna.
+  function resizeBox(o, dir, dx, dy, free) {
+    let w = o.w;
+    let h = o.h;
+    const changes = {};
+    aspectSnapId = null;
+
+    if (dir.length === 2) {
+      const sx = (o.w + (dir.includes("e") ? dx : -dx)) / o.w;
+      const sy = (o.h + (dir.includes("s") ? dy : -dy)) / o.h;
+      const s = Math.max(sx, sy, MIN_SIZE / Math.min(o.w, o.h));
+      w = o.w * s;
+      h = o.h * s;
+    } else {
+      if (dir === "e") w = Math.max(MIN_SIZE, o.w + dx);
+      if (dir === "w") w = Math.max(MIN_SIZE, o.w - dx);
+      if (dir === "s") h = Math.max(MIN_SIZE, o.h + dy);
+      if (dir === "n") h = Math.max(MIN_SIZE, o.h - dy);
+      const aspect = originalAspect(o);
+      if (aspect && !free) {
+        if (dir === "e" || dir === "w") {
+          const target = h * aspect;
+          if (Math.abs(w - target) / target < ASPECT_SNAP) {
+            w = target;
+            aspectSnapId = o.id;
+          }
+        } else {
+          const target = w / aspect;
+          if (Math.abs(h - target) / target < ASPECT_SNAP) {
+            h = target;
+            aspectSnapId = o.id;
+          }
+        }
+      }
+    }
+
+    // Fäste mot förhandsvisningens kanter (om originalproportionerna inte redan fastnade).
+    let lineX = null;
+    let lineY = null;
+    if (!free && aspectSnapId !== o.id) {
+      const hit = snapResize(o, dir, w, h, SNAP_PX / screenScale());
+      if (hit) ({ w, h, lineX, lineY } = hit);
+    }
+    showGuides(lineX, lineY);
+    // Hörn skalar texten med.
+    if (dir.length === 2 && hasText(o.type)) {
+      changes.fontSize = Math.round(Math.min(400, Math.max(8, o.fontSize * (w / o.w))));
+    }
+
+    // Motsatt kant/hörn står still.
+    const x = dir.includes("w") ? o.x + o.w - w : o.x;
+    const y = dir.includes("n") ? o.y + o.h - h : o.y;
+    return { ...changes, x: Math.round(x), y: Math.round(y), w: Math.round(w), h: Math.round(h) };
+  }
+
+  editor.addEventListener("pointerdown", event => {
+    if (event.button !== 0) return;
+    const box = event.target.closest(".ed-el");
+    const bgHandle = event.target.closest(".bg-handle");
+    // Klick bredvid elementen väljer bakgrunden (om det finns en bild eller video).
+    if (bgHandle || (!box && pause.background)) {
+      event.preventDefault();
+      if (selectedId !== BG_ID) select(BG_ID);
+      try { editor.setPointerCapture(event.pointerId); } catch (error) { /* syntetiska händelser */ }
+      drag = { id: BG_ID, mode: bgHandle ? "scale" : "move", start: canvasPoint(event),
+               orig: { bgX: pause.bgX, bgY: pause.bgY, zoom: pause.zoom }, moved: false };
+      return;
+    }
+    if (!box) {
+      select(null);
+      return;
+    }
+    const e = findElement(box.dataset.id);
+    if (!e) return;
+    event.preventDefault();
+    if (selectedId !== e.id) select(e.id);
+    const handle = event.target.closest(".handle");
+    try { editor.setPointerCapture(event.pointerId); } catch (error) { /* t.ex. syntetiska händelser */ }
+    drag = { id: e.id, mode: handle ? handle.dataset.dir : "move", start: canvasPoint(event), orig: { ...e }, moved: false };
+  });
+
+  editor.addEventListener("pointermove", event => {
+    if (!drag) return;
+    const p = canvasPoint(event);
+    const dx = p.x - drag.start.x;
+    const dy = p.y - drag.start.y;
+    // Ett vanligt klick ska inte flytta något.
+    if (!drag.moved && Math.hypot(dx, dy) * screenScale() < 3) return;
+    if (!drag.moved) toolbar.classList.add("dragging");
+    drag.moved = true;
+    if (drag.id === BG_ID) {
+      previewBg(drag.mode === "move"
+        ? moveBg(drag.orig, dx, dy, event.altKey)
+        : { zoom: zoomFromDistance(drag.orig, drag.start, p, event.altKey) });
+      return;
+    }
+    const changes = drag.mode === "move"
+      ? moveBox(drag.orig, dx, dy, event.altKey)
+      : resizeBox(drag.orig, drag.mode, dx, dy, event.altKey);
+    previewElements(elementList().map(e => (e.id === drag.id ? { ...e, ...changes } : e)));
+  });
+
+  function endDrag() {
+    if (!drag) return;
+    const moved = drag.moved;
+    const wasBg = drag.id === BG_ID;
+    drag = null;
+    guideV.hidden = true;
+    guideH.hidden = true;
+    aspectSnapId = null;
+    toolbar.classList.remove("dragging");
+    if (moved && wasBg) changePause({ bgX: pause.bgX, bgY: pause.bgY, zoom: pause.zoom }, true);
+    else if (moved) saveElements(elementList(), true);
+    else renderEditor();
+  }
+
+  /* ----- Zooma och panorera vyn (ändrar inte scenen) ----- */
+
+  const VIEW_MIN = 0.2;
+  const VIEW_MAX = 6;
+  const view = { z: 1, x: 0, y: 0 };
+  const viewZoomButton = byId("view-zoom");
+  let pan = null;
+
+  function applyView() {
+    previewBox.style.transform = view.z === 1 && !view.x && !view.y
+      ? "" : `translate(${view.x}px, ${view.y}px) scale(${view.z})`;
+    editor.style.setProperty("--vz", view.z);
+    const isDefault = view.z === 1 && !view.x && !view.y;
+    viewZoomButton.hidden = isDefault;
+    viewZoomButton.textContent = `Vy ${Math.round(view.z * 100)} % · återställ`;
+    renderEditor();
+  }
+
+  function resetView() {
+    Object.assign(view, { z: 1, x: 0, y: 0 });
+    applyView();
+  }
+
+  // Punkten under muspekaren, i panelens egna mått.
+  function wrapPoint(event) {
+    const wr = editorWrap.getBoundingClientRect();
+    return { x: (event.clientX - wr.left) / pageZoom(), y: (event.clientY - wr.top) / pageZoom() };
+  }
+
+  // Mushjulet zoomar kring muspekaren.
+  editorWrap.addEventListener("wheel", event => {
+    if (event.target.closest(".el-toolbar")) return;
+    event.preventDefault();
+    const c = wrapPoint(event);
+    const bx = previewBox.offsetLeft;
+    const by = previewBox.offsetTop;
+    let z = view.z * Math.exp(-event.deltaY * 0.0015);
+    z = Math.min(VIEW_MAX, Math.max(VIEW_MIN, z));
+    if (Math.abs(z - 1) < 0.04) z = 1;
+    const ux = (c.x - bx - view.x) / view.z;
+    const uy = (c.y - by - view.y) / view.z;
+    view.x = c.x - bx - ux * z;
+    view.y = c.y - by - uy * z;
+    view.z = z;
+    if (z === 1 && Math.abs(view.x) < 4 && Math.abs(view.y) < 4) view.x = view.y = 0;
+    applyView();
+  }, { passive: false });
+
+  // Panorera: mittenknappen var som helst, eller vänsterknappen utanför bilden.
+  editorWrap.addEventListener("pointerdown", event => {
+    const outside = event.button === 0 && event.target === editorWrap;
+    if (event.button !== 1 && !outside) return;
+    event.preventDefault();
+    try { editorWrap.setPointerCapture(event.pointerId); } catch (error) { /* syntetiska händelser */ }
+    pan = { x: event.clientX, y: event.clientY, vx: view.x, vy: view.y, moved: false, outside };
+    editorWrap.classList.add("panning");
+  });
+
+  editorWrap.addEventListener("pointermove", event => {
+    if (!pan) return;
+    if (Math.hypot(event.clientX - pan.x, event.clientY - pan.y) > 3) pan.moved = true;
+    view.x = pan.vx + (event.clientX - pan.x) / pageZoom();
+    view.y = pan.vy + (event.clientY - pan.y) / pageZoom();
+    applyView();
+  });
+
+  function endPan() {
+    if (!pan) return;
+    // Ett klick utanför bilden (utan att dra) avmarkerar.
+    if (!pan.moved && pan.outside) select(null);
+    pan = null;
+    editorWrap.classList.remove("panning");
+  }
+  editorWrap.addEventListener("pointerup", endPan);
+  editorWrap.addEventListener("pointercancel", endPan);
+  // Mittenknappen ska inte starta webbläsarens automatiska rullning.
+  editorWrap.addEventListener("mousedown", event => { if (event.button === 1) event.preventDefault(); });
+  editorWrap.addEventListener("dblclick", event => { if (event.target === editorWrap) resetView(); });
+  viewZoomButton.addEventListener("click", resetView);
+
+  // Dubbelklick på bakgrunden: tillbaka till att fylla bilden exakt.
+  editor.addEventListener("dblclick", event => {
+    if (selectedId !== BG_ID || event.target.closest(".ed-el")) return;
+    changePause({ bgX: 0, bgY: 0, zoom: 100 }, true);
+  });
+
+  editor.addEventListener("pointerup", endDrag);
+  editor.addEventListener("pointercancel", endDrag);
+
+  // Tangentbord: piltangenter flyttar (Shift = 10 px), Delete tar bort, Esc avmarkerar.
+  document.addEventListener("keydown", event => {
+    if (!selectedId || event.target.closest("input, textarea, select")) return;
+    if (selectedId === BG_ID) {
+      if (event.key === "Escape") select(null);
+      return;
+    }
+    const e = findElement(selectedId);
+    if (!e) return;
+    const step = event.shiftKey ? 10 : 1;
+    const moves = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
+    if (moves[event.key]) {
+      event.preventDefault();
+      changeElement(e.id, { x: e.x + moves[event.key][0], y: e.y + moves[event.key][1] });
+    } else if (event.key === "Delete") {
+      event.preventDefault();
+      removeElement(e.id);
+    } else if (event.key === "Escape") {
+      select(null);
+    }
+  });
+
+  /* ----- Lägg till, duplicera, ta bort, lagerordning ----- */
+
+  // Nya element börjar släckta i OBS, så att man kan göra klart dem först.
+  function addElement(element) {
+    const list = elementList();
+    if (list.length >= MAX_ELEMENTS) {
+      setMessage(editSceneId === STANDARD_SCENE ? sceneMessage : pauseMessage,
+        `En scen kan ha högst ${MAX_ELEMENTS} element.`, "error");
+      return;
+    }
+    const e = { opacity: 100, ...element, id: newElementId(), live: false };
+    selectedId = e.id;
+    saveElements([...list, e], true);
+    if (e.type === "text") {
+      const area = toolbar.querySelector('[data-field="text"]');
+      if (area) {
+        area.focus();
+        area.select();
+      }
+    }
+  }
+
+  function removeElement(id) {
+    if (selectedId === id) selectedId = null;
+    saveElements(elementList().filter(e => e.id !== id), true);
+  }
+
+  function duplicateElement(id) {
+    const list = elementList();
+    const index = list.findIndex(e => e.id === id);
+    if (index < 0 || list.length >= MAX_ELEMENTS) return;
+    // Kopian hamnar lite snett nedanför och börjar alltid släckt.
+    const copy = { ...list[index], id: newElementId(), x: list[index].x + 30, y: list[index].y + 30, live: false };
+    selectedId = copy.id;
+    saveElements([...list.slice(0, index + 1), copy, ...list.slice(index + 1)], true);
+  }
+
+  function moveLayer(id, toFront) {
+    const list = elementList();
+    const e = list.find(x => x.id === id);
+    const rest = list.filter(x => x.id !== id);
+    saveElements(toFront ? [...rest, e] : [e, ...rest], true);
+  }
+
+  function imageAspect(path) {
+    return new Promise(resolve => {
+      const img = new Image();
+      img.onload = () => resolve(img.naturalWidth && img.naturalHeight ? img.naturalWidth / img.naturalHeight : 1);
+      img.onerror = () => resolve(1);
+      img.src = path.split("/").map(encodeURIComponent).join("/");
+    });
+  }
+
+  async function chooseImage() {
+    if (!api) return null;
+    setMessage(pauseMessage, "Välj en bild. Ligger den utanför programmappen kopieras den till mappen paus.");
+    let result;
+    try {
+      result = await api.choose_media("logo");
+    } catch (error) {
+      result = { fel: `Kunde inte öppna filen: ${error}` };
+    }
+    if (!result) {
+      setMessage(pauseMessage, "");
+      return null;
+    }
+    if (result.fel) {
+      setMessage(pauseMessage, result.fel, "error");
+      return null;
+    }
+    setMessage(pauseMessage, `Valde ${fileName(result.path)}.`, "ok");
+    return { src: result.path, aspect: await imageAspect(result.path) };
+  }
+
+  byId("add-text").addEventListener("click", () => addElement({
+    type: "text", text: "Ny text", fontSize: 72, x: 560, y: 480, w: 800, h: 120,
+    box: false, boxOpacity: 60, shadow: true, shadowStrength: 65
+  }));
+
+  byId("add-clock").addEventListener("click", () => addElement({
+    type: "clock", fontSize: 96, x: 810, y: 470, w: 300, h: 140,
+    box: false, boxOpacity: 60, shadow: true, shadowStrength: 65
+  }));
+
+  byId("add-countdown").addEventListener("click", () => {
+    // Förval: 15 minuter fram, avrundat uppåt till närmaste 5 minuter.
+    const at = new Date(Date.now() + 15 * 60000);
+    at.setMinutes(Math.ceil(at.getMinutes() / 5) * 5, 0, 0);
+    const two = n => String(n).padStart(2, "0");
+    addElement({
+      type: "countdown", text: "Vi är tillbaka om", separator: ":",
+      target: `${two(at.getHours())}:${two(at.getMinutes())}`,
+      fontSize: 80, x: 560, y: 470, w: 800, h: 140,
+      box: false, boxOpacity: 60, shadow: true, shadowStrength: 65
+    });
+  });
+
+  byId("add-shape").addEventListener("click", () => addElement({
+    type: "shape", shape: "rect", color: "#1b1b1b", opacity: 80, x: 660, y: 390, w: 600, h: 300
+  }));
+
+  byId("add-image").addEventListener("click", async () => {
+    const image = await chooseImage();
+    if (!image) return;
+    let w = 600;
+    let h = w / image.aspect;
+    if (h > 600) {
+      h = 600;
+      w = h * image.aspect;
+    }
+    addElement({
+      type: "image", src: image.src, aspect: Math.round(image.aspect * 10000) / 10000,
+      x: Math.round(CANVAS_W / 2 - w / 2), y: Math.round(CANVAS_H / 2 - h / 2),
+      w: Math.round(w), h: Math.round(h)
+    });
+  });
+
+  /* ----- Inställningar för valt element (ovanför elementet) ----- */
+
+  const TOOLBAR_BODY = {
+    text: `
+      <textarea data-field="text" rows="2" maxlength="300" placeholder="Text…" aria-label="Text"></textarea>
+      <div class="switch-row tb-font">
+        <select data-field="font" aria-label="Typsnitt" title="Typsnitt">
+          <option value="">Standard (Segoe UI)</option>
+          <option value="arial" style="font-family: Arial, sans-serif">Arial</option>
+          <option value="verdana" style="font-family: Verdana, sans-serif">Verdana</option>
+          <option value="tahoma" style="font-family: Tahoma, sans-serif">Tahoma</option>
+          <option value="trebuchet" style="font-family: &quot;Trebuchet MS&quot;, sans-serif">Trebuchet MS</option>
+          <option value="calibri" style="font-family: Calibri, sans-serif">Calibri</option>
+          <option value="bahnschrift" style="font-family: Bahnschrift, &quot;Segoe UI&quot;, sans-serif">Bahnschrift</option>
+          <option value="georgia" style="font-family: Georgia, serif">Georgia</option>
+          <option value="times" style="font-family: &quot;Times New Roman&quot;, serif">Times New Roman</option>
+          <option value="cambria" style="font-family: Cambria, Georgia, serif">Cambria</option>
+          <option value="consolas" style="font-family: Consolas, monospace">Consolas</option>
+          <option value="impact" style="font-family: Impact, sans-serif">Impact</option>
+        </select>
+        <input type="color" data-field="textColor" aria-label="Textfärg" title="Textfärg">
+      </div>
+      <div class="slider"><label>Max textstorlek</label>
+        <input type="range" data-field="fontSize" min="8" max="400"><output></output></div>
+      <div class="switch-row">
+        <button type="button" class="toggle small" data-toggle="box"></button>
+        <button type="button" class="toggle small" data-toggle="shadow"></button>
+      </div>
+      <div class="slider"><label>Rutans opacitet</label>
+        <input type="range" data-field="boxOpacity" data-needs="box" min="0" max="100"><output></output></div>
+      <div class="slider"><label>Skuggans styrka</label>
+        <input type="range" data-field="shadowStrength" data-needs="shadow" min="0" max="100"><output></output></div>`,
+    image: `
+      <div class="file-row">
+        <span class="file-name tb-file"></span>
+        <button type="button" class="small" data-act="replace-image">Byt bild…</button>
+      </div>
+      <p class="msg error tb-missing" hidden>Filen finns inte längre. Välj den igen med Byt bild.</p>
+      <div class="slider"><label>Opacitet</label>
+        <input type="range" data-field="opacity" min="0" max="100"><output></output></div>
+      <div class="switch-row">
+        <button type="button" class="small" data-act="original">Originalproportioner</button>
+      </div>`,
+    shape: `
+      <div class="switch-row">
+        <select data-field="shape" aria-label="Form">
+          <option value="rect">Rektangel</option>
+          <option value="rounded">Rundad rektangel</option>
+          <option value="ellipse">Ellips / cirkel</option>
+        </select>
+        <input type="color" data-field="color" aria-label="Färg">
+        <button type="button" class="small" data-act="original">Kvadrat / cirkel 1:1</button>
+      </div>
+      <div class="slider"><label>Opacitet</label>
+        <input type="range" data-field="opacity" min="0" max="100"><output></output></div>`
+  };
+  // Klocka och nedräkning: valfri text före tiden och valfritt tecken mellan tt och mm.
+  const TIME_FIELDS = `
+      <div class="switch-row tb-time">
+        <input type="text" data-field="text" maxlength="80" placeholder="Text före tiden (valfri)" aria-label="Text före tiden">
+        <select data-field="separator" aria-label="Tecken mellan timmar och minuter" title="Tecken mellan timmar och minuter">
+          <option value=":">tt:mm</option>
+          <option value=".">tt.mm</option>
+          <option value=",">tt,mm</option>
+          <option value=" ">tt mm</option>
+        </select>
+        <button type="button" class="toggle small" data-toggle="seconds"
+                title="Visa sekunder också (tt:mm:ss)"></button>
+      </div>`;
+  const TEXT_STYLE = TOOLBAR_BODY.text.replace(/<textarea[^>]*><\/textarea>/, "");
+  TOOLBAR_BODY.clock = `
+      <p class="slider-hint">Visar datorns klocka och uppdateras av sig själv.</p>
+      ${TIME_FIELDS}${TEXT_STYLE}`;
+  TOOLBAR_BODY.countdown = `
+      <p class="slider-hint">Räknar ner till klockslaget. Står på 00:00 när det är nått.</p>
+      <div class="switch-row tb-target">
+        <label>Räkna ner till kl.</label>
+        <input type="time" data-field="target" aria-label="Räkna ner till klockslaget">
+      </div>
+      ${TIME_FIELDS}${TEXT_STYLE}`;
+  const TOGGLE_NAMES = { box: "Svart ruta", shadow: "Skugga", seconds: "Sekunder" };
+  let toolbarCheckedSrc = null;
+  let deleteArmed = false;
+  let deleteTimer = 0;
+
+  function buildToolbar(e) {
+    // Bara fast HTML här – texter från användaren sätts som värden, aldrig som HTML.
+    toolbar.innerHTML = `
+      <div class="tb-head">
+        <span class="tb-title"></span>
+        <button type="button" class="toggle small tb-live" data-act="live"></button>
+      </div>
+      ${TOOLBAR_BODY[e.type]}
+      <div class="switch-row">
+        <button type="button" class="small" data-act="duplicate">Duplicera</button>
+        <button type="button" class="small" data-act="front" title="Lägg överst">Överst</button>
+        <button type="button" class="small" data-act="back" title="Lägg underst">Underst</button>
+        <button type="button" class="small tb-delete" data-act="delete">Ta bort</button>
+      </div>`;
+    deleteArmed = false;
+    toolbarCheckedSrc = null;
+  }
+
+  function fillToolbar(e) {
+    toolbar.querySelector(".tb-title").textContent = TYPE_NAMES[e.type];
+    const live = toolbar.querySelector(".tb-live");
+    // Knappen säger vad som händer: döljer eller visar elementet i scenen.
+    const shown = e.live !== false;
+    live.textContent = shown ? "Dölj" : "Visa";
+    live.title = shown
+      ? "Dölj elementet i scenen (det syns kvar här, streckat)"
+      : "Visa elementet i scenen";
+    live.setAttribute("aria-pressed", String(!shown));
+
+    toolbar.querySelectorAll("[data-field]").forEach(field => {
+      const key = field.dataset.field;
+      if (document.activeElement !== field && e[key] !== undefined) field.value = e[key];
+      if (field.type === "range") {
+        field.nextElementSibling.textContent = key === "fontSize" ? `${field.value} px` : `${field.value} %`;
+        if (field.dataset.needs) field.disabled = !e[field.dataset.needs];
+      }
+    });
+    toolbar.querySelectorAll("[data-toggle]").forEach(button => {
+      const key = button.dataset.toggle;
+      button.setAttribute("aria-pressed", String(Boolean(e[key])));
+      button.textContent = `${TOGGLE_NAMES[key]}: ${e[key] ? "på" : "av"}`;
     });
 
-    enableTextDrag(card, id);
+    if (e.type === "image") {
+      const name = toolbar.querySelector(".tb-file");
+      name.textContent = e.src ? fileName(e.src) : "Ingen bild";
+      name.title = e.src || "";
+      if (api && toolbarCheckedSrc !== e.src) {
+        toolbarCheckedSrc = e.src;
+        const warning = toolbar.querySelector(".tb-missing");
+        api.media_exists(e.src || "").then(exists => { warning.hidden = exists || !e.src; });
+      }
+    }
+  }
 
-    // Kopia med samma inställningar, direkt under originalet. Den börjar
-    // alltid släckt i OBS så att man kan ändra den innan den syns.
-    card.querySelector(".text-duplicate").addEventListener("click", () => {
-      const texts = pauseTextList();
-      const index = texts.findIndex(x => x.id === id);
-      if (index < 0 || texts.length >= MAX_PAUSE_TEXTS) return;
-      const copy = { ...texts[index], id: newTextId(), live: false };
-      changePause({ texts: [...texts.slice(0, index + 1), copy, ...texts.slice(index + 1)] }, true);
-    });
+  // Ovanför elementet om det får plats, annars under.
+  function positionToolbar(e) {
+    const wrap = toolbar.parentElement;
+    const er = editor.getBoundingClientRect();
+    const wr = wrap.getBoundingClientRect();
+    const z = pageZoom();
+    const s = er.width / CANVAS_W || editorScale() * z;
+    const top0 = (er.top - wr.top) / z;
+    const left0 = (er.left - wr.left) / z;
+    const scale = s / z;
+    const elTop = top0 + e.y * scale;
+    const elBottom = top0 + (e.y + e.h) * scale;
+    const tbH = toolbar.offsetHeight;
+    const tbW = toolbar.offsetWidth;
+    let top = elTop - tbH - 10;
+    if (top < 0) top = elBottom + 10;
+    if (top + tbH > wrap.clientHeight && elTop - tbH - 10 < 0) {
+      top = Math.max(0, wrap.clientHeight - tbH);
+    }
+    top = Math.max(0, Math.min(top, wrap.clientHeight - tbH));
+    const centre = left0 + (e.x + e.w / 2) * scale;
+    const left = Math.max(0, Math.min(centre - tbW / 2, wrap.clientWidth - tbW));
+    toolbar.style.top = `${top}px`;
+    toolbar.style.left = `${left}px`;
+  }
 
-    // Dölj/visa reglagen. Textfältet syns alltid. Valet sparas till nästa gång.
-    card.querySelector(".text-collapse").addEventListener("click", () => {
-      const hiddenIds = Array.isArray(uiState.hiddenTexts) ? uiState.hiddenTexts : [];
-      uiState.hiddenTexts = hiddenIds.includes(id)
-        ? hiddenIds.filter(x => x !== id)
-        : [...hiddenIds, id];
-      saveUi();
-      syncTextCards();
-    });
+  function renderToolbar() {
+    const e = selectedId ? findElement(selectedId) : null;
+    if (!e || previewBox.hidden) {
+      toolbar.hidden = true;
+      toolbarFor = "";
+      return;
+    }
+    const key = `${e.id}:${e.type}`;
+    if (toolbarFor !== key) {
+      buildToolbar(e);
+      toolbarFor = key;
+    }
+    toolbar.hidden = false;
+    fillToolbar(e);
+    positionToolbar(e);
+  }
 
-    // Två klick krävs för att ta bort en text.
-    const remove = card.querySelector(".text-remove");
-    let armed = false;
-    let timer = 0;
-    remove.addEventListener("click", () => {
-      if (!armed) {
-        armed = true;
-        remove.classList.add("armed");
-        remove.textContent = "Klicka igen för att ta bort";
-        timer = window.setTimeout(() => {
-          armed = false;
-          remove.classList.remove("armed");
-          remove.textContent = "Ta bort";
+  toolbar.addEventListener("input", event => {
+    const field = event.target.closest("[data-field]");
+    if (!field || !selectedId) return;
+    const key = field.dataset.field;
+    const value = field.type === "range" ? Number(field.value) : field.value;
+    changeElement(selectedId, { [key]: value });
+  });
+
+  toolbar.addEventListener("click", async event => {
+    const e = selectedId ? findElement(selectedId) : null;
+    if (!e) return;
+    const toggle = event.target.closest("[data-toggle]");
+    if (toggle) {
+      changeElement(e.id, { [toggle.dataset.toggle]: !e[toggle.dataset.toggle] }, true);
+      return;
+    }
+    const button = event.target.closest("[data-act]");
+    if (!button) return;
+    const act = button.dataset.act;
+
+    if (act === "live") {
+      changeElement(e.id, { live: e.live === false }, true);
+    } else if (act === "duplicate") {
+      duplicateElement(e.id);
+    } else if (act === "front" || act === "back") {
+      moveLayer(e.id, act === "front");
+    } else if (act === "delete") {
+      // Två klick krävs, precis som i listorna.
+      if (!deleteArmed) {
+        deleteArmed = true;
+        button.classList.add("armed");
+        button.textContent = "Klicka igen";
+        deleteTimer = window.setTimeout(() => {
+          deleteArmed = false;
+          button.classList.remove("armed");
+          button.textContent = "Ta bort";
         }, 3000);
         return;
       }
-      window.clearTimeout(timer);
-      if (textSettingsHidden(id)) {
-        uiState.hiddenTexts = uiState.hiddenTexts.filter(x => x !== id);
-        saveUi();
-      }
-      changePause({ texts: pauseTextList().filter(x => x.id !== id) }, true);
-    });
-
-    return card;
-  }
-
-  /* ----- Dra textkorten för att ändra ordning ----- */
-
-  // Bara rubriken "⠿ Text 1" går att dra i, så att reglagen och
-  // textfältet fungerar som vanligt.
-  const TEXT_DRAG_TYPE = "application/x-paus-text";
-  let textDragId = null;
-
-  function clearTextDropMarks() {
-    textList.querySelectorAll(".drop-before, .drop-after").forEach(el => {
-      el.classList.remove("drop-before", "drop-after");
-    });
-  }
-
-  function cardDropsAfter(card, event) {
-    const rect = card.getBoundingClientRect();
-    return event.clientY > rect.top + rect.height / 2;
-  }
-
-  function enableTextDrag(card, id) {
-    const handle = card.querySelector(".drag-handle");
-    handle.addEventListener("mousedown", () => { card.draggable = true; });
-    handle.addEventListener("mouseup", () => { card.draggable = false; });
-
-    card.addEventListener("dragstart", event => {
-      if (!card.draggable) return;
-      textDragId = id;
-      event.dataTransfer.effectAllowed = "move";
-      event.dataTransfer.setData(TEXT_DRAG_TYPE, id);
-      card.classList.add("dragging");
-    });
-
-    card.addEventListener("dragend", () => {
-      card.draggable = false;
-      textDragId = null;
-      card.classList.remove("dragging");
-      clearTextDropMarks();
-    });
-
-    card.addEventListener("dragover", event => {
-      if (!textDragId) return;
-      event.preventDefault();
-      event.dataTransfer.dropEffect = "move";
-      const after = cardDropsAfter(card, event);
-      if (!card.classList.contains(after ? "drop-after" : "drop-before")) {
-        clearTextDropMarks();
-        card.classList.add(after ? "drop-after" : "drop-before");
-      }
-    });
-
-    card.addEventListener("drop", event => {
-      if (!textDragId) return;
-      // Stoppa också att id:t klistras in om man släpper över ett textfält.
-      event.preventDefault();
-      const texts = pauseTextList();
-      const from = texts.findIndex(t => t.id === textDragId);
-      let to = texts.findIndex(t => t.id === id) + (cardDropsAfter(card, event) ? 1 : 0);
-      textDragId = null;
-      clearTextDropMarks();
-      if (from < 0) return;
-      if (from < to) to -= 1;
-      if (from === to) return;
-      const reordered = texts.slice();
-      const [moved] = reordered.splice(from, 1);
-      reordered.splice(to, 0, moved);
-      changePause({ texts: reordered }, true);
-    });
-  }
-
-  textAdd.addEventListener("click", () => {
-    if (pauseTextList().length >= MAX_PAUSE_TEXTS) return;
-    const id = newTextId();
-    changePause({ texts: [...pauseTextList(), { ...NEW_TEXT, id }] }, true);
-    const area = textList.lastElementChild && textList.lastElementChild.querySelector("textarea");
-    if (area) area.focus();
+      window.clearTimeout(deleteTimer);
+      removeElement(e.id);
+    } else if (act === "original") {
+      // Behåll bredden och mitten, ändra höjden till originalproportionerna.
+      const h = Math.round(e.w / originalAspect(e));
+      changeElement(e.id, { h, y: Math.round(e.y + e.h / 2 - h / 2) }, true);
+    } else if (act === "replace-image") {
+      const image = await chooseImage();
+      if (!image) return;
+      const h = Math.round(e.w / image.aspect);
+      changeElement(e.id, {
+        src: image.src, aspect: Math.round(image.aspect * 10000) / 10000,
+        h, y: Math.round(e.y + e.h / 2 - h / 2)
+      }, true);
+    }
   });
+
+  /* ----- Listen mellan menyn och förhandsvisningen ----- */
+
+  const splitter = byId("pause-splitter");
+
+  // Scenlistans bredd plus listen och mellanrummen till menyn.
+  function scenesWidth() {
+    return byId("scenes").offsetWidth + 6 + byId("scenes-splitter").offsetWidth + 6;
+  }
+
+  // Listen mot förhandsvisningen ändrar först scenlistans bredd. Först när
+  // scenlistan är så smal eller bred den kan bli flyttas även menyn.
+  let previewDrag = null;
+
+  function resizeScenesFirst(menu0, scenes0, dx, save) {
+    let scenes = scenes0 + dx;
+    let menu = menu0;
+    if (scenes < MIN_SCENES_W) { menu += scenes - MIN_SCENES_W; scenes = MIN_SCENES_W; }
+    if (scenes > MAX_SCENES_W) { menu += scenes - MAX_SCENES_W; scenes = MAX_SCENES_W; }
+    menu = Math.max(MIN_MENU_W, menu);
+    // Förhandsvisningen behåller minst 260 px (plus listerna och mellanrummen).
+    const room = pauseBody.clientWidth - 260 - 48;
+    if (menu + scenes > room) menu = Math.max(MIN_MENU_W, room - scenes);
+    if (menu + scenes > room) scenes = Math.max(MIN_SCENES_W, room - menu);
+    uiState.menuWidth = Math.round(menu);
+    uiState.scenesWidth = Math.round(scenes);
+    pauseBody.style.setProperty("--menu-w", `${uiState.menuWidth}px`);
+    applyScenesWidth();
+    if (save) saveUi();
+  }
+
+  function currentWidths() {
+    return { menu: pauseBody.querySelector(".pause-controls").offsetWidth, scenes: byId("scenes").offsetWidth };
+  }
+
+  splitter.addEventListener("pointerdown", event => {
+    try { splitter.setPointerCapture(event.pointerId); } catch (error) { /* ignoreras */ }
+    splitter.classList.add("dragging");
+    previewDrag = { x: event.clientX, ...currentWidths() };
+  });
+
+  splitter.addEventListener("pointermove", event => {
+    if (!previewDrag || !splitter.classList.contains("dragging")) return;
+    // Från skärmpixlar till sidans egna mått (gränssnittets storlek kan vara ändrad).
+    resizeScenesFirst(previewDrag.menu, previewDrag.scenes, (event.clientX - previewDrag.x) / pageZoom());
+  });
+
+  function stopSplitter() {
+    if (!splitter.classList.contains("dragging")) return;
+    splitter.classList.remove("dragging");
+    previewDrag = null;
+    saveUi();
+  }
+
+  splitter.addEventListener("pointerup", stopSplitter);
+  splitter.addEventListener("pointercancel", stopSplitter);
+  splitter.addEventListener("keydown", event => {
+    const step = event.shiftKey ? 60 : 20;
+    const w = currentWidths();
+    if (event.key === "ArrowLeft") resizeScenesFirst(w.menu, w.scenes, -step, true);
+    if (event.key === "ArrowRight") resizeScenesFirst(w.menu, w.scenes, step, true);
+  });
+
+  /* ----- Listen mellan menyn och scenlistan ----- */
+
+  const scenesSplitter = byId("scenes-splitter");
+  const MIN_MENU_W = 220;
+  const MIN_SCENES_W = 150;
+  const MAX_SCENES_W = 420;
+  let scenesDrag = null;
+
+  function applyScenesWidth() {
+    if (uiState.scenesWidth) pauseBody.style.setProperty("--scenes-w", `${uiState.scenesWidth}px`);
+    else pauseBody.style.removeProperty("--scenes-w");
+  }
+
+  // Menyn och scenlistan delar på samma bredd; förhandsvisningen påverkas inte.
+  function setMenuAndScenes(menu, total, save) {
+    const lowest = Math.max(MIN_MENU_W, total - MAX_SCENES_W);
+    const m = Math.round(Math.min(Math.max(lowest, menu), total - MIN_SCENES_W));
+    uiState.menuWidth = m;
+    uiState.scenesWidth = Math.round(total - m);
+    pauseBody.style.setProperty("--menu-w", `${m}px`);
+    applyScenesWidth();
+    if (save) saveUi();
+  }
+
+  scenesSplitter.addEventListener("pointerdown", event => {
+    try { scenesSplitter.setPointerCapture(event.pointerId); } catch (error) { /* ignoreras */ }
+    scenesSplitter.classList.add("dragging");
+    const menu = pauseBody.querySelector(".pause-controls").offsetWidth;
+    scenesDrag = { x: event.clientX, menu, total: menu + byId("scenes").offsetWidth };
+    event.preventDefault();
+  });
+
+  scenesSplitter.addEventListener("pointermove", event => {
+    if (!scenesDrag) return;
+    setMenuAndScenes(scenesDrag.menu + (event.clientX - scenesDrag.x) / pageZoom(), scenesDrag.total);
+  });
+
+  function stopScenesDrag() {
+    if (!scenesDrag) return;
+    scenesDrag = null;
+    scenesSplitter.classList.remove("dragging");
+    saveUi();
+  }
+
+  scenesSplitter.addEventListener("pointerup", stopScenesDrag);
+  scenesSplitter.addEventListener("pointercancel", stopScenesDrag);
+  scenesSplitter.addEventListener("dblclick", () => {
+    uiState.menuWidth = 0;
+    uiState.scenesWidth = 0;
+    pauseBody.style.removeProperty("--menu-w");
+    applyScenesWidth();
+    saveUi();
+  });
+  scenesSplitter.addEventListener("keydown", event => {
+    const step = event.shiftKey ? 60 : 20;
+    const menu = pauseBody.querySelector(".pause-controls").offsetWidth;
+    const total = menu + byId("scenes").offsetWidth;
+    if (event.key === "ArrowLeft") setMenuAndScenes(menu - step, total, true);
+    if (event.key === "ArrowRight") setMenuAndScenes(menu + step, total, true);
+  });
+
+  /* ----- Listen mellan pausskärmen och listorna ----- */
+
+  const heightSplitter = byId("height-splitter");
+  const MIN_PAUSE_H = 120;
+  // Så mycket plats behåller talar- och textrutepanelerna minst.
+  const MIN_LISTS_H = 200;
+  let heightDrag = null;
+
+  // Sidans egna px per skärmpixel (gränssnittets storlek kan vara ändrad).
+  function pageZoom() {
+    return Number(document.documentElement.style.zoom) || 1;
+  }
+
+  function maxPauseHeight() {
+    const columns = document.querySelector(".columns");
+    const room = pauseBody.clientHeight + columns.clientHeight - MIN_LISTS_H;
+    return Math.max(MIN_PAUSE_H, room);
+  }
+
+  // 0 = standardhöjden: scenpanelen täcker två tredjedelar av fönstret.
+  function applyPauseHeight() {
+    let height = uiState.pauseHeight;
+    if (!height) {
+      const zoom = pageZoom();
+      const top = pauseBody.getBoundingClientRect().top / zoom;
+      const bottomPadding = 8;
+      height = (window.innerHeight / zoom) * 2 / 3 - top - bottomPadding;
+    }
+    height = Math.min(Math.max(MIN_PAUSE_H, height), maxPauseHeight());
+    pauseBody.style.setProperty("--pause-h", `${Math.round(height)}px`);
+  }
+
+  function setPauseHeight(px, save) {
+    uiState.pauseHeight = Math.round(Math.min(Math.max(MIN_PAUSE_H, px), maxPauseHeight()));
+    applyPauseHeight();
+    if (save) saveUi();
+  }
+
+  heightSplitter.addEventListener("pointerdown", event => {
+    try { heightSplitter.setPointerCapture(event.pointerId); } catch (error) { /* ignoreras */ }
+    heightSplitter.classList.add("dragging");
+    document.body.classList.add("resizing-height");
+    heightDrag = { y: event.clientY, height: pauseBody.clientHeight };
+    event.preventDefault();
+  });
+
+  heightSplitter.addEventListener("pointermove", event => {
+    if (!heightDrag) return;
+    setPauseHeight(heightDrag.height + (event.clientY - heightDrag.y) / pageZoom());
+  });
+
+  function stopHeightDrag() {
+    if (!heightDrag) return;
+    heightDrag = null;
+    heightSplitter.classList.remove("dragging");
+    document.body.classList.remove("resizing-height");
+    saveUi();
+  }
+
+  heightSplitter.addEventListener("pointerup", stopHeightDrag);
+  heightSplitter.addEventListener("pointercancel", stopHeightDrag);
+  heightSplitter.addEventListener("dblclick", () => {
+    uiState.pauseHeight = 0;
+    applyPauseHeight();
+    saveUi();
+  });
+  heightSplitter.addEventListener("keydown", event => {
+    const step = event.shiftKey ? 60 : 20;
+    if (event.key === "ArrowUp") setPauseHeight(pauseBody.clientHeight - step, true);
+    if (event.key === "ArrowDown") setPauseHeight(pauseBody.clientHeight + step, true);
+  });
+  // Ett mindre fönster ska inte trycka ihop listorna under minimihöjden.
+  window.addEventListener("resize", applyPauseHeight);
+
+  /* ----- Listen mellan Talare och Textrutor ----- */
+
+  const columnsEl = document.querySelector(".columns");
+  const columnSplitter = byId("column-splitter");
+  const MIN_PANEL_W = 280;   // minsta bredd per panel sida vid sida
+  const MIN_PANEL_H = 140;   // minsta höjd per panel under varandra
+  let columnDrag = false;
+
+  // Andelen (0–1) som Talare får. Sparas i promille, 0 = lika stora.
+  function columnShare() {
+    return uiState.columnSplit ? uiState.columnSplit / 1000 : 0.5;
+  }
+
+  function clampShare(share) {
+    const wide = document.body.classList.contains("wide");
+    const total = wide ? columnsEl.clientWidth : columnsEl.clientHeight;
+    const min = total > 0 ? Math.min(0.45, (wide ? MIN_PANEL_W : MIN_PANEL_H) / total) : 0.15;
+    return Math.min(1 - min, Math.max(min, share));
+  }
+
+  function applyColumnSplit() {
+    if (!uiState.columnSplit) {
+      columnsEl.style.removeProperty("--c1");
+      columnsEl.style.removeProperty("--c2");
+      return;
+    }
+    const share = clampShare(columnShare());
+    columnsEl.style.setProperty("--c1", `${share}fr`);
+    columnsEl.style.setProperty("--c2", `${1 - share}fr`);
+  }
+
+  function setColumnShare(share, save) {
+    uiState.columnSplit = Math.round(clampShare(share) * 1000);
+    applyColumnSplit();
+    if (save) saveUi();
+  }
+
+  columnSplitter.addEventListener("pointerdown", event => {
+    try { columnSplitter.setPointerCapture(event.pointerId); } catch (error) { /* ignoreras */ }
+    columnDrag = true;
+    columnSplitter.classList.add("dragging");
+    document.body.classList.add("resizing-columns");
+    event.preventDefault();
+  });
+
+  columnSplitter.addEventListener("pointermove", event => {
+    if (!columnDrag) return;
+    const r = columnsEl.getBoundingClientRect();
+    const half = 4 * pageZoom();  // halva listens bredd
+    const share = document.body.classList.contains("wide")
+      ? (event.clientX - r.left - half) / (r.width - 2 * half)
+      : (event.clientY - r.top - half) / (r.height - 2 * half);
+    setColumnShare(share);
+  });
+
+  function stopColumnDrag() {
+    if (!columnDrag) return;
+    columnDrag = false;
+    columnSplitter.classList.remove("dragging");
+    document.body.classList.remove("resizing-columns");
+    saveUi();
+  }
+
+  columnSplitter.addEventListener("pointerup", stopColumnDrag);
+  columnSplitter.addEventListener("pointercancel", stopColumnDrag);
+  columnSplitter.addEventListener("dblclick", () => {
+    uiState.columnSplit = 0;
+    applyColumnSplit();
+    saveUi();
+  });
+  columnSplitter.addEventListener("keydown", event => {
+    const step = event.shiftKey ? 0.1 : 0.03;
+    const back = ["ArrowLeft", "ArrowUp"].includes(event.key);
+    const fwd = ["ArrowRight", "ArrowDown"].includes(event.key);
+    if (back || fwd) {
+      event.preventDefault();
+      setColumnShare(columnShare() + (fwd ? step : -step), true);
+    }
+  });
+  window.addEventListener("resize", applyColumnSplit);
+
+  /* ----- Ljudindikator i rubriken ----- */
+
+  const audioPill = byId("pause-audio-pill");
+
+  function renderAudioPill() {
+    audioPill.hidden = !pause.audio;
+    const on = pause.audioOn !== false;
+    // Ljudet spelas när scenen som redigeras är den som visas i OBS.
+    const playing = on && editSceneId !== STANDARD_SCENE && editSceneId === activeSceneId;
+    audioPill.setAttribute("aria-pressed", String(on));
+    audioPill.classList.toggle("playing", playing);
+    audioPill.innerHTML = !on ? `${icon("muted")} Ljud av` : playing ? `${icon("speaker")} Ljud spelas` : `${icon("speaker")} Ljud på`;
+    audioPill.title = "Klicka för att slå på eller av ljudet";
+  }
+
+  audioPill.addEventListener("click", () => changePause({ audioOn: pause.audioOn === false }, true));
 
   function sendPreview() {
     if (previewLoaded && previewFrame.contentWindow) {
@@ -2476,13 +5078,27 @@
     sendPreview();
     window.clearTimeout(pauseSaveTimer);
     if (!api) return;
-    const save = () => api.set_pause(pause).catch(error => {
-      setMessage(pauseMessage, `Kunde inte spara pausskärmen: ${error}`, "error");
+    // Ändringarna sparas i scenen som redigeras. Visas den i OBS syns de där direkt.
+    const sceneId = editSceneId;
+    const standard = sceneId === STANDARD_SCENE;
+    if (standard) {
+      standardScene = { elements: pause.elements || [] };
+    } else {
+      const scene = findScene(sceneId);
+      if (scene) scene.settings = { ...pause };
+    }
+    noteScenes(500);
+    const save = () => {
+      pauseSaveTimer = 0;
+      return api.save_scene(sceneId, standard ? standardScene : pause);
+    };
+    const saveOrReport = () => save().catch(error => {
+      setMessage(pauseMessage, `Kunde inte spara scenen: ${error}`, "error");
     });
     if (immediate) {
-      save();
+      saveOrReport();
     } else {
-      pauseSaveTimer = window.setTimeout(save, 150);
+      pauseSaveTimer = window.setTimeout(saveOrReport, 150);
     }
   }
 
@@ -2514,27 +5130,29 @@
   // Visar/döljer sektionen och förhandsvisningen. Förhandsvisningen laddas
   // bara när den syns, så att en bakgrundsvideo inte spelas i onödan.
   function applyUiState() {
-    pauseBody.hidden = !uiState.pauseOpen;
-    pauseCollapse.textContent = uiState.pauseOpen ? "Dölj inställningar" : "Visa inställningar";
-    pauseCollapse.setAttribute("aria-expanded", String(uiState.pauseOpen));
+    if (uiState.menuWidth) pauseBody.style.setProperty("--menu-w", `${uiState.menuWidth}px`);
+    applyScenesWidth();
+    applyPauseHeight();
+    applyColumnSplit();
 
     previewBox.hidden = !uiState.previewOpen;
     previewToggle.textContent = uiState.previewOpen ? "Dölj" : "Visa";
     previewToggle.setAttribute("aria-expanded", String(uiState.previewOpen));
 
-    const showPreview = uiState.pauseOpen && uiState.previewOpen;
-    if (showPreview && !previewLoaded) {
-      previewLoaded = true;
-      previewFrame.src = "overlay.html?preview";
-    } else if (!showPreview && previewLoaded) {
-      previewLoaded = false;
-      previewFrame.src = "about:blank";
+    // Standardscenen visar talare och textruta som i OBS, övriga scener
+    // visar scenens pausskärm (inställningarna skickas hit direkt).
+    const mode = !uiState.previewOpen ? "" : editSceneId === STANDARD_SCENE ? "standard" : "preview";
+    if (mode !== previewMode) {
+      previewMode = mode;
+      previewLoaded = Boolean(mode);
+      previewFrame.src = mode ? `overlay.html?${mode}` : "about:blank";
     }
   }
 
-  // Förminska 1920 × 1080 så att den fyller rutan.
+  // Förminska 1920 × 1080 så att den fyller rutan, och flytta markeringarna med.
   new ResizeObserver(() => {
     previewFrame.style.setProperty("--scale", previewBox.clientWidth / 1920);
+    renderEditor();
   }).observe(previewBox);
 
   // Förhandsvisningen säger till när den är redo att ta emot inställningar.
@@ -2545,7 +5163,6 @@
     }
   });
 
-  pauseToggle.addEventListener("click", () => changePause({ visible: !pause.visible }, true));
   sliders.forEach(slider => {
     slider.addEventListener("input", () => {
       changePause({ [slider.dataset.key]: invertible(slider, slider.value) });
@@ -2554,8 +5171,6 @@
   Object.entries(SWITCHES).forEach(([id, [key]]) => {
     byId(id).addEventListener("click", () => changePause({ [key]: !pause[key] }, true));
   });
-  byId("pause-logo-browse").addEventListener("click", () => browse("logo", "logo"));
-  byId("pause-logo-none").addEventListener("click", () => changePause({ logo: "" }, true));
   byId("pause-bg-browse").addEventListener("click", () => browse("background", "background"));
   bgNone.addEventListener("click", () => changePause({ background: "" }, true));
   byId("pause-audio-browse").addEventListener("click", () => browse("audio", "audio"));
@@ -2614,6 +5229,399 @@
   // Kolla igen om filen finns när man kommer tillbaka till fönstret.
   window.addEventListener("focus", renderTextboxLogo);
 
+  /* ---------- Standardscenens bakgrundsfärg ---------- */
+
+  const stdBgToggle = byId("std-bg-toggle");
+  const stdBgColor = byId("std-bg-color");
+  let standardBg = ""; // "" = genomskinlig
+  let standardBgTimer = 0;
+
+  function renderStandardBg() {
+    const on = Boolean(standardBg);
+    stdBgToggle.setAttribute("aria-pressed", String(on));
+    stdBgToggle.textContent = `Bakgrundsfärg: ${on ? "på" : "av"}`;
+    stdBgColor.disabled = !on;
+    byId("std-bg-value").textContent = on ? standardBg : "Genomskinlig";
+  }
+
+  // Färgväljaren skickar många ändringar medan man drar, så OBS får dem en kort stund senare.
+  function setStandardBg(color) {
+    standardBg = color;
+    renderStandardBg();
+    noteScenes(500);
+    window.clearTimeout(standardBgTimer);
+    standardBgTimer = window.setTimeout(() => {
+      if (api) api.set_options({ standardBakgrund: standardBg });
+    }, 120);
+  }
+
+  stdBgToggle.addEventListener("click", () => setStandardBg(standardBg ? "" : stdBgColor.value));
+  stdBgColor.addEventListener("input", () => setStandardBg(stdBgColor.value));
+
+  /* ---------- Scener ---------- */
+
+  // Ångra/Gör om för scenerna: hela scenlistan (namn, ordning, utseende)
+  // och standardscenens bakgrundsfärg sparas som ett läge.
+  let scenesSnapshotJson = null;
+  let scenesNoteTimer = 0;
+
+  function scenesSnapshot() {
+    return JSON.stringify({
+      standardNamn: standardName,
+      scener: scenes.map(scene => ({ id: scene.id, namn: scene.namn, settings: scene.settings })),
+      standard: standardScene,
+      standardBg
+    });
+  }
+
+  // Noterar ändringar i scenerna som ett steg. Med fördröjning slås snabba
+  // ändringar (t.ex. ett reglage man drar i) ihop till ett enda steg.
+  function noteScenes(delay) {
+    window.clearTimeout(scenesNoteTimer);
+    scenesNoteTimer = 0;
+    if (delay) {
+      scenesNoteTimer = window.setTimeout(() => noteScenes(0), delay);
+      return;
+    }
+    if (scenesSnapshotJson === null || Undo.restoring) return;
+    const now = scenesSnapshot();
+    if (now === scenesSnapshotJson) return;
+    const before = scenesSnapshotJson;
+    scenesSnapshotJson = now;
+    Undo.record({
+      label: "ändring i scenerna",
+      undo: () => restoreScenes(before),
+      redo: () => restoreScenes(now)
+    });
+  }
+
+  // Ändringar som väntar på att bli ett steg noteras innan man ångrar.
+  function flushPendingHistory() {
+    if (scenesNoteTimer) noteScenes(0);
+  }
+
+  async function restoreScenes(json) {
+    if (!api) return;
+    const target = JSON.parse(json);
+    // Visa scenen som ändras, så att man ser vad som ångrades.
+    const changed = target.scener.find(scene => {
+      const current = findScene(scene.id);
+      return !current || JSON.stringify(current.settings) !== JSON.stringify(scene.settings);
+    });
+    const removed = scenes.find(scene => !target.scener.some(other => other.id === scene.id));
+    window.clearTimeout(pauseSaveTimer);
+    pauseSaveTimer = 0;
+    const standardChanged = JSON.stringify(target.standard || { elements: [] }) !== JSON.stringify(standardScene);
+    const result = await api.restore_scenes({
+      standardNamn: target.standardNamn, scener: target.scener, standard: target.standard || { elements: [] }
+    });
+    scenes = result.scener || [];
+    standardName = result.standardNamn || "Standard";
+    standardScene = result.standard || { elements: [] };
+    activeSceneId = result.aktiv || STANDARD_SCENE;
+    let show = changed ? changed.id : standardChanged ? STANDARD_SCENE : editSceneId;
+    if ((target.standardBg || "") !== standardBg) {
+      standardBg = target.standardBg || "";
+      if (standardBg) stdBgColor.value = standardBg;
+      renderStandardBg();
+      api.set_options({ standardBakgrund: standardBg });
+      show = STANDARD_SCENE;
+    }
+    if (removed && removed.id === editSceneId && !changed) show = scenes[0] ? scenes[0].id : STANDARD_SCENE;
+    renamingSceneId = "";
+    selectScene(show, true);
+    scenesSnapshotJson = scenesSnapshot();
+  }
+
+  const sceneStandardList = byId("scene-standard");
+  const sceneList = byId("scene-list");
+  const sceneMessage = byId("scene-message");
+
+  function findScene(id) {
+    return scenes.find(scene => scene.id === id) || null;
+  }
+
+  function liveScene() {
+    return findScene(activeSceneId);
+  }
+
+  function sceneName(id) {
+    return id === STANDARD_SCENE ? standardName : (findScene(id) || {}).namn || "";
+  }
+
+  async function loadScenes() {
+    const data = await api.list_scenes();
+    scenes = data.scener || [];
+    standardName = data.standardNamn || "Standard";
+    standardScene = data.standard || { elements: [] };
+    activeSceneId = data.aktiv || STANDARD_SCENE;
+    // Fortsätt med scenen som redigerades sist, annars den som visas.
+    const last = (uiState.editScene || [])[0];
+    const start = findScene(last) ? last : last === STANDARD_SCENE ? last
+      : activeSceneId !== STANDARD_SCENE ? activeSceneId : (scenes[0] ? scenes[0].id : STANDARD_SCENE);
+    selectScene(start, true);
+    scenesSnapshotJson = scenesSnapshot();
+  }
+
+  // Väljer vilken scen som redigeras och syns i förhandsvisningen.
+  function selectScene(id, quiet) {
+    if (!findScene(id)) id = STANDARD_SCENE;
+    flushSceneSave();
+    editSceneId = id;
+    selectedId = null;
+    pause = id === STANDARD_SCENE ? { ...standardScene } : { ...findScene(id).settings };
+    setMessage(pauseMessage, "");
+    renderScenes();
+    renderPause();
+    applyUiState();
+    sendPreview();
+    uiState.editScene = [id];
+    if (!quiet) saveUi();
+  }
+
+  // Skickar en väntande ändring direkt, t.ex. innan scenen visas i OBS.
+  function flushSceneSave() {
+    if (!pauseSaveTimer) return null;
+    window.clearTimeout(pauseSaveTimer);
+    pauseSaveTimer = 0;
+    if (!api) return null;
+    return api.save_scene(editSceneId, editSceneId === STANDARD_SCENE ? { elements: pause.elements || [] } : pause);
+  }
+
+  // Visar scenen i OBS.
+  async function goLive(id) {
+    if (!api) return;
+    await flushSceneSave();
+    activeSceneId = id;
+    renderScenes();
+    renderPause();
+    try {
+      activeSceneId = await api.activate_scene(id);
+    } catch (error) {
+      setMessage(sceneMessage, `Kunde inte byta scen: ${error}`, "error");
+    }
+    renderScenes();
+    renderPause();
+  }
+
+  function sceneIconButton(text, title, className) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = `scene-icon ${className}`;
+    button.textContent = text;
+    button.title = title;
+    button.setAttribute("aria-label", title);
+    return button;
+  }
+
+  function buildSceneRow(id) {
+    const standard = id === STANDARD_SCENE;
+    const name = sceneName(id);
+    const row = document.createElement("div");
+    row.className = "scene-row";
+    row.setAttribute("role", "listitem");
+    row.dataset.id = id;
+    row.classList.toggle("selected", id === editSceneId);
+    row.classList.toggle("live", id === activeSceneId);
+
+    if (id === renamingSceneId) {
+      const input = document.createElement("input");
+      input.type = "text";
+      input.className = "scene-rename";
+      input.maxLength = 60;
+      input.value = name;
+      input.setAttribute("aria-label", "Scenens namn");
+      let done = false;
+      const finish = async save => {
+        if (done) return;
+        done = true;
+        renamingSceneId = "";
+        if (save && input.value.trim() && input.value.trim() !== name) {
+          const result = await api.rename_scene(id, input.value);
+          if (result.fel) {
+            setMessage(sceneMessage, result.fel, "error");
+          } else if (standard) {
+            standardName = result.namn;
+          } else {
+            findScene(id).namn = result.namn;
+          }
+          noteScenes(0);
+        }
+        renderScenes();
+        renderPause();
+      };
+      input.addEventListener("keydown", event => {
+        if (event.key === "Enter") { event.preventDefault(); finish(true); }
+        if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); finish(false); }
+      });
+      input.addEventListener("blur", () => finish(true));
+      row.append(input);
+      window.setTimeout(() => { input.focus(); input.select(); }, 0);
+    } else {
+      const nameButton = document.createElement("button");
+      nameButton.type = "button";
+      nameButton.className = "scene-name";
+      // Långa namn bryts på upp till tre rader.
+      const nameText = document.createElement("span");
+      nameText.className = "scene-name-text";
+      nameText.textContent = name;
+      nameButton.append(nameText);
+      nameButton.title = standard
+        ? "Talarnamn och textruta. Klicka för att se den i förhandsvisningen."
+        : "Klicka för att redigera · dubbelklicka för att byta namn";
+      nameButton.setAttribute("aria-pressed", String(id === editSceneId));
+      nameButton.addEventListener("click", () => selectScene(id));
+      nameButton.addEventListener("dblclick", () => startRename(id));
+      row.append(nameButton);
+
+      const rename = sceneIconButton("✎", "Byt namn", "scene-edit");
+      rename.addEventListener("click", () => startRename(id));
+      row.append(rename);
+
+      if (!standard) {
+        const remove = sceneIconButton("✕", "Ta bort scenen", "scene-remove");
+        let armed = false;
+        let timer = 0;
+        remove.addEventListener("click", async () => {
+          if (!armed) {
+            armed = true;
+            remove.classList.add("armed");
+            remove.textContent = "Ta bort?";
+            timer = window.setTimeout(() => {
+              armed = false;
+              remove.classList.remove("armed");
+              remove.textContent = "✕";
+            }, 3000);
+            return;
+          }
+          window.clearTimeout(timer);
+          await deleteScene(id);
+        });
+        row.append(remove);
+      }
+    }
+
+    // Knappen till höger: visa scenen i OBS.
+    const go = document.createElement("button");
+    go.type = "button";
+    go.className = "scene-go";
+    const live = id === activeSceneId;
+    go.textContent = live ? "● I OBS" : "▶ Visa";
+    go.title = live ? "Visas i OBS just nu" : `Visa “${name}” i OBS`;
+    go.setAttribute("aria-pressed", String(live));
+    go.addEventListener("click", () => { if (!live) goLive(id); });
+    row.append(go);
+
+    // Egna scener går att dra till en ny plats; standardscenen ligger alltid först.
+    if (!standard && id !== renamingSceneId) enableSceneDrag(row, id);
+    return row;
+  }
+
+  function renderScenes() {
+    const scroll = sceneList.scrollTop;
+    sceneStandardList.replaceChildren(buildSceneRow(STANDARD_SCENE));
+    sceneList.replaceChildren(...scenes.map(scene => buildSceneRow(scene.id)));
+    if (scenes.length === 0) {
+      const empty = document.createElement("p");
+      empty.className = "empty";
+      empty.textContent = "Inga egna scener. Klicka på + Ny scen.";
+      sceneList.append(empty);
+    }
+    sceneList.scrollTop = scroll;
+    byId("scene-add").disabled = scenes.length >= 40;
+  }
+
+  function startRename(id) {
+    renamingSceneId = id;
+    renderScenes();
+  }
+
+  byId("scene-add").addEventListener("click", async () => {
+    if (!api) return;
+    const result = await api.add_scene("");
+    if (result.fel) {
+      setMessage(sceneMessage, result.fel, "error");
+      return;
+    }
+    setMessage(sceneMessage, "");
+    scenes.push(result);
+    noteScenes(0);
+    selectScene(result.id);
+    startRename(result.id);
+    requestAnimationFrame(() => {
+      const row = sceneList.querySelector(`[data-id="${result.id}"]`);
+      if (row) row.scrollIntoView({ block: "nearest" });
+    });
+  });
+
+  async function deleteScene(id) {
+    const index = scenes.findIndex(scene => scene.id === id);
+    if (index === -1) return;
+    const name = scenes[index].namn;
+    if (editSceneId === id) {
+      // Ingen väntande ändring ska sparas i en borttagen scen.
+      window.clearTimeout(pauseSaveTimer);
+      pauseSaveTimer = 0;
+    }
+    await api.delete_scene(id);
+    scenes.splice(index, 1);
+    noteScenes(0);
+    if (activeSceneId === id) activeSceneId = STANDARD_SCENE;
+    if (editSceneId === id) {
+      const next = scenes[Math.min(index, scenes.length - 1)];
+      selectScene(next ? next.id : STANDARD_SCENE);
+    } else {
+      renderScenes();
+      renderPause();
+    }
+    setMessage(sceneMessage, `Tog bort “${name}”.`, "ok");
+  }
+
+  // Dra en scen upp eller ner för att ändra ordningen.
+  let dragSceneId = "";
+
+  function clearSceneDropMarks() {
+    sceneList.querySelectorAll(".drop-before, .drop-after").forEach(row => {
+      row.classList.remove("drop-before", "drop-after");
+    });
+  }
+
+  function enableSceneDrag(row, id) {
+    row.draggable = true;
+    row.addEventListener("dragstart", event => {
+      dragSceneId = id;
+      row.classList.add("dragging");
+      event.dataTransfer.effectAllowed = "move";
+      event.dataTransfer.setData("text/plain", id);
+    });
+    row.addEventListener("dragend", () => {
+      dragSceneId = "";
+      row.classList.remove("dragging");
+      clearSceneDropMarks();
+    });
+    row.addEventListener("dragover", event => {
+      if (!dragSceneId || dragSceneId === id) return;
+      event.preventDefault();
+      const rect = row.getBoundingClientRect();
+      const after = event.clientY > rect.top + rect.height / 2;
+      clearSceneDropMarks();
+      row.classList.add(after ? "drop-after" : "drop-before");
+    });
+    row.addEventListener("drop", event => {
+      event.preventDefault();
+      if (!dragSceneId || dragSceneId === id) return;
+      const after = row.classList.contains("drop-after");
+      clearSceneDropMarks();
+      const moving = findScene(dragSceneId);
+      scenes = scenes.filter(scene => scene !== moving);
+      const target = scenes.findIndex(scene => scene.id === id);
+      scenes.splice(target + (after ? 1 : 0), 0, moving);
+      noteScenes(0);
+      renderScenes();
+      if (api) api.reorder_scenes(scenes.map(scene => scene.id));
+    });
+  }
+
   /* ---------- Presets för pausskärmen ---------- */
 
   const presetSelect = byId("preset-select");
@@ -2622,11 +5630,16 @@
   const presetApply = byId("preset-apply");
   const presetDelete = byId("preset-delete");
   let presets = [];
+  function presetKind() {
+    return editSceneId === STANDARD_SCENE ? "standard" : "paus";
+  }
 
   async function refreshPresets(selectName) {
     if (!api) return;
+    const kind = presetKind();
+    presetSelect.dataset.kind = kind;
     try {
-      presets = await api.list_pause_presets();
+      presets = await api.list_pause_presets(kind);
     } catch (error) {
       presets = [];
     }
@@ -2657,7 +5670,9 @@
       presetName.focus();
       return;
     }
-    const result = await api.save_pause_preset(name, pause);
+    const kind = presetKind();
+    const result = await api.save_pause_preset(name,
+      kind === "standard" ? { elements: pause.elements || [] } : pause, kind);
     if (result.fel) {
       setMessage(presetMessage, result.fel, "error");
       return;
@@ -2698,23 +5713,60 @@
     }
     window.clearTimeout(presetDeleteTimer);
     disarmPresetDelete();
-    await api.delete_pause_preset(name);
+    await api.delete_pause_preset(name, presetKind());
     await refreshPresets("");
     setMessage(presetMessage, `Tog bort presetet “${name}”.`, "ok");
   });
 
   presetSelect.addEventListener("change", disarmPresetDelete);
 
-  pauseCollapse.addEventListener("click", () => {
-    uiState.pauseOpen = !uiState.pauseOpen;
-    applyUiState();
-    saveUi();
-  });
-
   previewToggle.addEventListener("click", () => {
     uiState.previewOpen = !uiState.previewOpen;
     applyUiState();
     saveUi();
+  });
+
+  /* ---------- Inställningar (toppbaren): gränssnittets storlek ---------- */
+
+  const settingsDialog = byId("settings-dialog");
+  const uiScaleInput = byId("ui-scale");
+  const UI_SCALE_MIN = 70;
+  const UI_SCALE_MAX = 160;
+
+  // Förstorar eller förminskar hela kontrollpanelen (inte det som syns i OBS).
+  function applyUiScale(percent, save) {
+    const clamped = Math.min(UI_SCALE_MAX, Math.max(UI_SCALE_MIN, Number(percent) || 100));
+    const value = Math.round(clamped / 5) * 5;
+    document.documentElement.style.zoom = value === 100 ? "" : String(value / 100);
+    uiState.uiScale = value;
+    uiScaleInput.value = value;
+    uiScaleInput.nextElementSibling.textContent = `${value} %`;
+    settingsDialog.querySelectorAll("[data-scale]").forEach(button => {
+      button.setAttribute("aria-pressed", String(Number(button.dataset.scale) === value));
+    });
+    updateLayout();
+    if (save) saveUi();
+  }
+
+  const guideDialog = byId("guide-dialog");
+
+  function openSettings(section) {
+    const dialog = section === "guide" ? guideDialog : settingsDialog;
+    if (!dialog.open) dialog.showModal();
+  }
+
+  byId("open-settings").addEventListener("click", () => openSettings());
+  byId("open-obs-guide").addEventListener("click", () => openSettings("guide"));
+  [settingsDialog, guideDialog].forEach(dialog => {
+    dialog.addEventListener("click", event => {
+      // Klick på en stängknapp eller utanför rutan stänger den.
+      if (event.target.closest("[data-close]") || event.target === dialog) dialog.close();
+    });
+  });
+  uiScaleInput.addEventListener("input", () => applyUiScale(uiScaleInput.value));
+  uiScaleInput.addEventListener("change", () => saveUi());
+  settingsDialog.querySelectorAll("[data-scale]").forEach(button => {
+    button.addEventListener("click", () => applyUiScale(button.dataset.scale, true));
   });
 
   /* ---------- Start ---------- */
@@ -2735,10 +5787,20 @@
     const savedLogo = (display.installningar || {}).textrutaLogga;
     textboxLogo = typeof savedLogo === "string" ? savedLogo : TEXTBOX_LOGO_DEFAULT;
     renderTextboxLogo();
-    dateInput.value = (display.installningar || {}).datum || "";
     uiState = { ...uiState, ...savedUi };
-    pause = { ...(display.paus || {}) };
-    renderPause();
+    // Ny standardhöjd för scenpanelen (2/3 av fönstret): en sparad höjd från
+    // tidigare versioner nollställs en gång.
+    if ((uiState.layoutVersion || 0) < 2) {
+      uiState.pauseHeight = 0;
+      uiState.layoutVersion = 2;
+      saveUi();
+    }
+    applyUiScale(uiState.uiScale);
+    standardBg = /^#[0-9a-f]{6}$/i.test((display.installningar || {}).standardBakgrund || "")
+      ? display.installningar.standardBakgrund : "";
+    if (standardBg) stdBgColor.value = standardBg;
+    renderStandardBg();
+    await loadScenes();
     applyUiState();
     refreshPresets();
 
@@ -2748,7 +5810,8 @@
     await startTexts(text ? { text } : null);
 
     // Första gången: visa hur OBS ställs in.
-    if (!hadSession) document.getElementById("obs-setup").open = true;
+    // Första gången: visa hur OBS ställs in.
+    if (!hadSession) openSettings("guide");
   }
 
   window.addEventListener("pywebviewready", start);

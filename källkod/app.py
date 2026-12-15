@@ -47,6 +47,12 @@ DATA_DIR = os.path.join(ROOT, "data")
 DISPLAY_FILE = os.path.join(DATA_DIR, "aktuell_visning.json")
 UI_FILE = os.path.join(DATA_DIR, "installningar.json")
 PRESETS_FILE = os.path.join(DATA_DIR, "paus_presets.json")
+STANDARD_PRESETS_FILE = os.path.join(DATA_DIR, "standard_presets.json")
+# Scenerna: standardscenen (talare och textruta) och egna pausskärmar.
+SCENES_FILE = os.path.join(DATA_DIR, "scener.json")
+STANDARD_SCENE = "standard"
+MAX_SCENES = 40
+MAX_SCENE_NAME = 60
 # Bilder och videor till pausskärmen kopieras hit så att de följer med
 # programmappen, t.ex. till en USB-sticka.
 MEDIA_DIR = os.path.join(ROOT, "paus")
@@ -54,56 +60,84 @@ MAX_NAME = 80
 MAX_TEXT = 400
 MAX_PAUSE_TEXT = 300
 
-MAX_PAUSE_TEXTS = 10
+MAX_ELEMENTS = 30
+CANVAS_W, CANVAS_H = 1920, 1080
 
-# En text på pausskärmen. Pausskärmen kan ha flera.
-TEXT_DEFAULTS = {
+# Pausskärmens element: texter, bilder och figurer som kan flyttas och
+# skalas fritt. x och y är övre vänstra hörnet, i pixlar på en 1920 × 1080-yta.
+# Listans ordning är lagerordningen: sist i listan ligger överst.
+# "clock" visar datorns klocka och "countdown" en nedräkning till ett klockslag,
+# båda som tt:mm. Deras "text" är en valfri text före tiden.
+ELEMENT_TYPES = ("text", "image", "shape", "clock", "countdown")
+ELEMENT_DEFAULTS = {
     "id": "",
-    "live": True,  # False = syns bara i förhandsvisningen, inte i OBS
-    "text": "",
-    "size": 64,
-    "y": 72,
-    "box": False,
-    "boxOpacity": 60,
-    "shadow": True,
-    "shadowStrength": 65,
+    "type": "text",
+    "live": True,        # False = syns bara i förhandsvisningen, inte i OBS
+    "x": 0, "y": 0, "w": 400, "h": 100,
+    "opacity": 100,
+    # text
+    "text": "", "fontSize": 64, "box": False, "boxOpacity": 60,
+    "shadow": True, "shadowStrength": 65,
+    # bild
+    "src": "", "aspect": 1.0,  # aspect = bildens egna proportioner (bredd/höjd)
+    # figur
+    "shape": "rect", "color": "#1b1b1b",
+    # klocka och nedräkning
+    "separator": ":",    # tecknet mellan timmar och minuter
+    "target": "",        # nedräkningens klockslag, "tt:mm"
+    "seconds": False,    # visa sekunder också (tt:mm:ss)
+    # texter, klockor och nedräkningar
+    "font": "",          # "" = standardtypsnittet, annars en nyckel i FONTS
+    "textColor": "#ffffff",
 }
-TEXT_LIMITS = {
-    "size": (12, 240),
-    "y": (0, 100),
-    "boxOpacity": (0, 100),
-    "shadowStrength": (0, 100),
+# Typsnitt som finns på alla Windows-datorer (OBS använder datorns typsnitt).
+FONTS = ("", "arial", "verdana", "tahoma", "trebuchet", "calibri", "bahnschrift",
+         "georgia", "times", "cambria", "consolas", "impact")
+ELEMENT_LIMITS = {
+    "x": (-4000, 6000), "y": (-4000, 6000),
+    "w": (10, 6000), "h": (10, 6000),
+    "opacity": (0, 100),
+    "fontSize": (8, 400), "boxOpacity": (0, 100), "shadowStrength": (0, 100),
 }
-TEXT_SWITCHES = ("live", "box", "shadow")
+ELEMENT_SWITCHES = ("live", "box", "shadow", "seconds")
+SHAPES = ("rect", "rounded", "ellipse")
+
+# Bodens vapen (128 × 159) mitt på, och en text under.
+DEFAULT_ELEMENTS = [
+    dict(ELEMENT_DEFAULTS, id="logo", type="image", src="ikoner/bodens-kommun-vapen.png",
+         aspect=round(128 / 159, 4), x=855, y=302, w=209, h=260),
+    dict(ELEMENT_DEFAULTS, id="t1", type="text", text="Paus – sändningen fortsätter strax",
+         x=410, y=733, w=1100, h=90),
+]
 
 PAUSE_DEFAULTS = {
     "visible": False,
-    "texts": [dict(TEXT_DEFAULTS, id="t1", text="Paus – sändningen fortsätter strax")],
-    "logo": "ikoner/bodens-kommun-vapen.png",
-    "logoSize": 260,
-    "logoY": 40,
+    "elements": DEFAULT_ELEMENTS,
     "background": "",
     "zoom": 100,
-    "bgY": 0,          # flytta bakgrunden upp (+) eller ner (-), i procent
+    "bgX": 0,          # flytta bakgrunden höger (+) eller vänster (-), i procent av bredden
+    "bgY": 0,          # flytta bakgrunden upp (+) eller ner (-), i procent av höjden
     "videoSpeed": 100, # bakgrundsvideons hastighet i procent (100 = 1x)
     "brightness": 50,  # 50 = normal, 0 = helt svart, 100 = helt vit
     "audio": "",       # ljudfil som loopar medan pausskärmen visas
+    "audioOn": True,   # ljudet kan stängas av utan att filen tas bort
     "volume": 50,
     "blur": False,
     "blurAmount": 14,
 }
 # Tillåtna värden för reglagen: (minsta, största).
 PAUSE_LIMITS = {
-    "logoSize": (20, 1000),
-    "logoY": (0, 100),
     "zoom": (20, 400),
-    "bgY": (-50, 50),
+    "bgX": (-150, 150),
+    "bgY": (-150, 150),
     "videoSpeed": (10, 200),  # 0.1x – 2x
     "brightness": (0, 100),
     "volume": (0, 100),
     "blurAmount": (0, 60),
 }
-PAUSE_SWITCHES = ("visible", "blur")
+PAUSE_SWITCHES = ("visible", "blur", "audioOn")
+# Bakgrundens läge och zoom dras med musen och behöver finare steg än hela procent.
+PAUSE_DECIMALS = ("bgX", "bgY", "zoom")
 # Äldre versioner hade bara en text med de här inställningarna.
 OLD_TEXT_KEYS = {"text": "text", "textSize": "size", "textY": "y",
                  "textBox": "box", "textBoxOpacity": "boxOpacity"}
@@ -133,19 +167,24 @@ def read_json(path):
         return json.load(f)
 
 
+# Appens anrop kan komma från flera trådar samtidigt; en fil skrivs i taget.
+_write_lock = threading.Lock()
+
+
 def write_json(path, data):
     """Skriver först till en tillfällig fil så att OBS aldrig läser en halv fil."""
-    tmp = path + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
-    # OBS kan ha filen öppen ett ögonblick medan den läses.
-    for _ in range(25):
-        try:
-            os.replace(tmp, path)
-            return
-        except PermissionError:
-            time.sleep(0.02)
-    os.replace(tmp, path)
+    with _write_lock:
+        tmp = path + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+        # OBS kan ha filen öppen ett ögonblick medan den läses.
+        for _ in range(25):
+            try:
+                os.replace(tmp, path)
+                return
+            except PermissionError:
+                time.sleep(0.02)
+        os.replace(tmp, path)
 
 
 def kind_info(kind):
@@ -195,48 +234,146 @@ def relative_media_path(value):
     return value
 
 
-def clamp(value, limits):
-    """Ett heltal inom (minsta, största), eller None om värdet är ogiltigt."""
+def clamp(value, limits, decimals=0):
+    """Ett tal inom (minsta, största), eller None om värdet är ogiltigt.
+
+    Utan decimaler blir det ett heltal.
+    """
     low, high = limits
     try:
-        return min(high, max(low, int(round(float(value)))))
+        number = float(value)
+        if number != number:  # NaN
+            return None
+        number = min(high, max(low, number))
+        return round(number, decimals) if decimals else int(round(number))
     except (TypeError, ValueError):
         return None
 
 
-def clean_text_item(item, number):
-    """Kontrollerar en text på pausskärmen."""
-    result = dict(TEXT_DEFAULTS, id=f"t{number}")
+def clean_element(item, number):
+    """Kontrollerar ett element på pausskärmen (text, bild eller figur)."""
+    result = dict(ELEMENT_DEFAULTS, id=f"e{number}")
     if not isinstance(item, dict):
-        return result
+        return None
     for key, value in item.items():
-        if key in TEXT_LIMITS:
-            value = clamp(value, TEXT_LIMITS[key])
+        if key in ELEMENT_LIMITS:
+            value = clamp(value, ELEMENT_LIMITS[key])
             if value is None:
                 continue
-        elif key in TEXT_SWITCHES:
+        elif key in ELEMENT_SWITCHES:
             value = bool(value)
+        elif key == "type":
+            if value not in ELEMENT_TYPES:
+                return None
         elif key == "text":
             value = str(value)[:MAX_PAUSE_TEXT]
         elif key == "id":
-            value = re.sub(r"[^\w-]", "", str(value))[:20] or result["id"]
+            value = re.sub(r"[^\w-]", "", str(value))[:24] or result["id"]
+        elif key == "src":
+            value = relative_media_path(value)
+            if value is None:
+                continue
+        elif key == "aspect":
+            try:
+                value = min(50.0, max(0.02, round(float(value), 4)))
+            except (TypeError, ValueError):
+                continue
+        elif key == "shape":
+            if value not in SHAPES:
+                continue
+        elif key in ("color", "textColor"):
+            if not re.fullmatch(r"#[0-9a-fA-F]{6}", str(value)):
+                continue
+        elif key == "font":
+            if value not in FONTS:
+                continue
+        elif key == "separator":
+            value = re.sub(r"[\x00-\x1f]", "", str(value))[:3]
+        elif key == "target":
+            value = str(value)[:5]
+            if not re.fullmatch(r"([01]\d|2[0-3]):[0-5]\d", value):
+                value = ""
         else:
             continue
         result[key] = value
     return result
 
 
+def image_aspect(path):
+    """Bredd/höjd för en PNG- eller JPEG-bild i programmappen, annars 1."""
+    try:
+        with open(os.path.join(ROOT, path), "rb") as f:
+            data = f.read(64 * 1024)
+        if data[:8] == b"\x89PNG\r\n\x1a\n":
+            width, height = int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
+            return width / height
+        if data[:2] == b"\xff\xd8":
+            i = 2
+            while i + 9 < len(data):
+                if data[i] != 0xFF:
+                    i += 1
+                    continue
+                marker = data[i + 1]
+                length = int.from_bytes(data[i + 2:i + 4], "big")
+                if marker in (0xC0, 0xC1, 0xC2):
+                    height = int.from_bytes(data[i + 5:i + 7], "big")
+                    width = int.from_bytes(data[i + 7:i + 9], "big")
+                    return width / height
+                i += 2 + length
+    except (OSError, ZeroDivisionError):
+        pass
+    return 1.0
+
+
 def upgrade_pause(settings):
-    """Gör om en gammal pausskärm med en enda text till listan "texts"."""
-    if not isinstance(settings, dict) or "texts" in settings:
+    """Gör om pausskärmar från äldre versioner till listan "elements".
+
+    Äldre versioner hade en logga (logo, logoSize, logoY i procent) och
+    texter (en enda text, eller listan "texts" med höjd i procent).
+    """
+    if not isinstance(settings, dict) or "elements" in settings:
         return settings
-    old = {new: settings[key] for key, new in OLD_TEXT_KEYS.items() if key in settings}
-    if not old:
-        return settings
-    upgraded = {k: v for k, v in settings.items() if k not in OLD_TEXT_KEYS}
-    # Den gamla texten hade skugga, utom när den svarta rutan var på.
-    upgraded["texts"] = [dict(old, id="t1", shadow=not old.get("box", False))]
+    s = dict(settings)
+    # Allra äldsta: en enda text.
+    old = {new: s[key] for key, new in OLD_TEXT_KEYS.items() if key in s}
+    if old and "texts" not in s:
+        s["texts"] = [dict(old, id="t1", shadow=not old.get("box", False))]
+    if "texts" not in s and "logo" not in s:
+        return s  # bara en vanlig ändring, inget att göra om
+
+    elements = []
+    logo = s.get("logo", "")
+    if isinstance(logo, str) and logo:
+        h = clamp(s.get("logoSize", 260), (20, 1000)) or 260
+        w = round(h * image_aspect(logo))
+        cy = (clamp(s.get("logoY", 40), (0, 100)) or 40) / 100 * CANVAS_H
+        elements.append(dict(id="logo", type="image", src=logo, aspect=round(w / h, 4),
+                             x=round(CANVAS_W / 2 - w / 2), y=round(cy - h / 2), w=w, h=h))
+    for i, t in enumerate(s.get("texts") or []):
+        if not isinstance(t, dict):
+            continue
+        size = clamp(t.get("size", 64), (8, 400)) or 64
+        text = str(t.get("text", ""))
+        lines = text.split("\n")
+        longest = max((len(line) for line in lines), default=1)
+        # Ungefärlig storlek på den gamla texten, så att den hamnar där den var.
+        w = min(1700, max(200, round(longest * size * 0.55 + size * 1.6)))
+        h = round(size * 1.25 * len(lines) + size * 0.6)
+        cy = (clamp(t.get("y", 72), (0, 100)) or 0) / 100 * CANVAS_H
+        elements.append(dict(
+            id=t.get("id") or f"t{i + 1}", type="text", text=text, fontSize=size,
+            live=t.get("live", True), box=t.get("box", False),
+            boxOpacity=t.get("boxOpacity", 60), shadow=t.get("shadow", True),
+            shadowStrength=t.get("shadowStrength", 65),
+            x=round(CANVAS_W / 2 - w / 2), y=round(cy - h / 2), w=w, h=h))
+    upgraded = {k: v for k, v in s.items()
+                if k not in ("texts", "logo", "logoSize", "logoY", *OLD_TEXT_KEYS)}
+    upgraded["elements"] = elements
     return upgraded
+
+
+def clean_scene_name(name):
+    return re.sub(r"\s+", " ", str(name or "")).strip()[:MAX_SCENE_NAME].rstrip()
 
 
 def clean_pause(current, changes):
@@ -246,17 +383,16 @@ def clean_pause(current, changes):
         if key not in PAUSE_DEFAULTS:
             continue
         if key in PAUSE_LIMITS:
-            value = clamp(value, PAUSE_LIMITS[key])
+            value = clamp(value, PAUSE_LIMITS[key], 1 if key in PAUSE_DECIMALS else 0)
             if value is None:
                 continue
         elif key in PAUSE_SWITCHES:
             value = bool(value)
-        elif key == "texts":
+        elif key == "elements":
             if not isinstance(value, list):
                 continue
-            items = [item for item in value if isinstance(item, dict)]
-            value = [clean_text_item(item, i + 1)
-                     for i, item in enumerate(items[:MAX_PAUSE_TEXTS])]
+            cleaned = (clean_element(item, i + 1) for i, item in enumerate(value))
+            value = [item for item in cleaned if item][:MAX_ELEMENTS]
         else:
             value = relative_media_path(value)
             if value is None:
@@ -300,7 +436,9 @@ class Api:
             "installningar": {"autoBredd": True, "datum": "", "visaDatum": True,
                               "layout": "sida",
                               # loggan i textrutans svarta fält ("" = inget fält)
-                              "textrutaLogga": "ikoner/bodens-kommun-logotyp-beskuren.png"},
+                              "textrutaLogga": "ikoner/bodens-kommun-logotyp-beskuren.png",
+                              # standardscenens bakgrundsfärg ("" = genomskinlig, kameran syns)
+                              "standardBakgrund": ""},
             "paus": dict(PAUSE_DEFAULTS),
         }
         try:
@@ -309,8 +447,17 @@ class Api:
                 if isinstance(saved.get(key), dict):
                     self._display[key].update(saved[key])
             self._display["paus"] = clean_pause(PAUSE_DEFAULTS, saved.get("paus"))
+            if isinstance(saved.get("scen"), str):
+                self._display["scen"] = saved["scen"]
         except (OSError, ValueError, AttributeError):
             pass
+        self._scenes = self._load_scenes()
+        # Standardscenens egna element (bilder, texter, figurer, klockor).
+        self._display["standard"] = self._scenes["standard"]
+        # Den aktiva scenen måste finnas, annars visas standardscenen.
+        if not self._display["paus"].get("visible") or not self._find_scene(self._display.get("scen")):
+            self._display["scen"] = STANDARD_SCENE
+            self._display["paus"]["visible"] = False
 
     # ---------- Det som visas i OBS ----------
 
@@ -344,6 +491,10 @@ class Api:
                 self._display["installningar"]["visaDatum"] = bool(options["visaDatum"])
             if options.get("layout") in ("sida", "ovanfor"):
                 self._display["installningar"]["layout"] = options["layout"]
+            if "standardBakgrund" in options:
+                color = str(options["standardBakgrund"] or "")
+                if color == "" or re.fullmatch(r"#[0-9a-fA-F]{6}", color):
+                    self._display["installningar"]["standardBakgrund"] = color.lower()
             if "textrutaLogga" in options:
                 logo = relative_media_path(options["textrutaLogga"])
                 if logo is not None:
@@ -360,7 +511,167 @@ class Api:
         self._display["talare"] = {"name": "", "party": ""}
         self._display["textruta"] = {"text": ""}
         self._display["paus"]["visible"] = False
+        self._display["scen"] = STANDARD_SCENE
         return self._write_display()
+
+    # ---------- Scener ----------
+
+    @staticmethod
+    def _scene_settings(settings):
+        """En scens utseende: allt i pausskärmen utom om den visas."""
+        cleaned = clean_pause(PAUSE_DEFAULTS, settings)
+        cleaned.pop("visible", None)
+        return cleaned
+
+    def _load_scenes(self):
+        try:
+            data = read_json(SCENES_FILE)
+        except (OSError, ValueError):
+            data = None
+        if not isinstance(data, dict) or not isinstance(data.get("scener"), list):
+            # Första gången: pausskärmen från tidigare versioner blir första scenen.
+            data = {"standardNamn": "Standard",
+                    "scener": [{"id": "s1", "namn": "Pausskärm", "settings": self._display["paus"]}]}
+        result = self._clean_scenes(data)
+        write_json(SCENES_FILE, result)
+        return result
+
+    def _clean_scenes(self, data):
+        """Kontrollerar en hel scenlista (från fil eller från Ångra/Gör om)."""
+        scenes = []
+        for item in data["scener"][:MAX_SCENES]:
+            if not isinstance(item, dict):
+                continue
+            scene_id = re.sub(r"[^a-z0-9]", "", str(item.get("id", "")))[:20]
+            if not scene_id or scene_id == STANDARD_SCENE or any(s["id"] == scene_id for s in scenes):
+                scene_id = self._new_scene_id(scenes)
+            scenes.append({"id": scene_id,
+                           "namn": clean_scene_name(item.get("namn")) or "Scen",
+                           "settings": self._scene_settings(item.get("settings"))})
+        return {"standardNamn": clean_scene_name(data.get("standardNamn")) or "Standard",
+                "standard": self._standard_settings(data.get("standard")),
+                "scener": scenes}
+
+    @staticmethod
+    def _standard_settings(settings):
+        """Standardscenens utseende: bara element (talare och textruta styrs för sig)."""
+        elements = settings.get("elements") if isinstance(settings, dict) else None
+        if not isinstance(elements, list):
+            return {"elements": []}
+        cleaned = (clean_element(item, i + 1) for i, item in enumerate(elements))
+        return {"elements": [item for item in cleaned if item][:MAX_ELEMENTS]}
+
+    def restore_scenes(self, data):
+        """Ersätter alla scener med ett tidigare läge (Ångra/Gör om).
+
+        Visas en scen i OBS uppdateras den; finns den inte längre visas standardscenen.
+        """
+        if isinstance(data, dict) and isinstance(data.get("scener"), list):
+            self._scenes = self._clean_scenes(data)
+            self._save_scenes()
+            self._display["standard"] = self._scenes["standard"]
+            self._write_display()
+            active = self._display.get("scen", STANDARD_SCENE)
+            if active != STANDARD_SCENE:
+                scene = self._find_scene(active)
+                if scene:
+                    self._display["paus"] = {**scene["settings"], "visible": True}
+                    self._write_display()
+                else:
+                    self.activate_scene(STANDARD_SCENE)
+        return self.list_scenes()
+
+    @staticmethod
+    def _new_scene_id(scenes):
+        used = {s["id"] for s in scenes}
+        n = len(scenes) + 1
+        while f"s{n}" in used:
+            n += 1
+        return f"s{n}"
+
+    def _find_scene(self, scene_id):
+        return next((s for s in self._scenes["scener"] if s["id"] == scene_id), None)
+
+    def _save_scenes(self):
+        write_json(SCENES_FILE, self._scenes)
+
+    def list_scenes(self):
+        return {**self._scenes, "aktiv": self._display.get("scen", STANDARD_SCENE)}
+
+    def add_scene(self, name=""):
+        """Ny scen med standardutseendet. Returnerar scenen."""
+        if len(self._scenes["scener"]) >= MAX_SCENES:
+            return {"fel": f"Det får finnas högst {MAX_SCENES} scener."}
+        scenes = self._scenes["scener"]
+        scene = {"id": self._new_scene_id(scenes),
+                 "namn": clean_scene_name(name) or f"Scen {len(scenes) + 1}",
+                 "settings": self._scene_settings(PAUSE_DEFAULTS)}
+        scenes.append(scene)
+        self._save_scenes()
+        return scene
+
+    def rename_scene(self, scene_id, name):
+        name = clean_scene_name(name)
+        if not name:
+            return {"fel": "Scenen måste ha ett namn."}
+        if scene_id == STANDARD_SCENE:
+            self._scenes["standardNamn"] = name
+        else:
+            scene = self._find_scene(scene_id)
+            if not scene:
+                return {"fel": "Scenen finns inte längre."}
+            scene["namn"] = name
+        self._save_scenes()
+        return {"namn": name}
+
+    def delete_scene(self, scene_id):
+        """Standardscenen kan inte tas bort. Visas scenen går OBS till standardscenen."""
+        if scene_id == STANDARD_SCENE:
+            return False
+        self._scenes["scener"] = [s for s in self._scenes["scener"] if s["id"] != scene_id]
+        self._save_scenes()
+        if self._display.get("scen") == scene_id:
+            self.activate_scene(STANDARD_SCENE)
+        return True
+
+    def reorder_scenes(self, ids):
+        """Ny ordning på scenerna (standardscenen ligger alltid först)."""
+        if isinstance(ids, list):
+            order = {scene_id: i for i, scene_id in enumerate(ids)}
+            self._scenes["scener"].sort(key=lambda s: order.get(s["id"], len(order)))
+            self._save_scenes()
+        return [s["id"] for s in self._scenes["scener"]]
+
+    def save_scene(self, scene_id, settings):
+        """Sparar en scens utseende. Visas scenen i OBS uppdateras den direkt."""
+        if scene_id == STANDARD_SCENE:
+            # Standardscenens element syns i OBS hela tiden (under en pausskärm).
+            self._scenes["standard"] = self._standard_settings(settings)
+            self._save_scenes()
+            self._display["standard"] = self._scenes["standard"]
+            self._write_display()
+            return self._scenes["standard"]
+        scene = self._find_scene(scene_id)
+        if not scene:
+            return None
+        scene["settings"] = self._scene_settings({**scene["settings"], **(settings or {})})
+        self._save_scenes()
+        if self._display.get("scen") == scene_id:
+            self._display["paus"] = {**scene["settings"], "visible": True}
+            self._write_display()
+        return scene["settings"]
+
+    def activate_scene(self, scene_id):
+        """Visar en scen i OBS. Standardscenen = ingen pausskärm."""
+        scene = self._find_scene(scene_id)
+        if scene:
+            self._display["paus"] = {**scene["settings"], "visible": True}
+            self._display["scen"] = scene_id
+        else:
+            self._display["paus"]["visible"] = False
+            self._display["scen"] = STANDARD_SCENE
+        self._write_display()
+        return self._display["scen"]
 
     # ---------- Pausskärmens filer ----------
 
@@ -381,46 +692,57 @@ class Api:
         except OSError as error:
             return {"fel": f"Kunde inte kopiera filen: {error}"}
 
-    # ---------- Presets för pausskärmen ----------
+    # ---------- Presets ----------
+    # Två sorter: "paus" (pausscenernas utseende) och "standard"
+    # (standardscenens element). De sparas i var sin fil.
 
-    def _read_presets(self):
+    @staticmethod
+    def _preset_file(kind):
+        return STANDARD_PRESETS_FILE if kind == "standard" else PRESETS_FILE
+
+    def _clean_preset(self, kind, settings):
+        if kind == "standard":
+            return self._standard_settings(settings)
+        cleaned = clean_pause(PAUSE_DEFAULTS, settings)
+        cleaned.pop("visible", None)
+        return cleaned
+
+    def _read_presets(self, kind="paus"):
         try:
-            data = read_json(PRESETS_FILE)
+            data = read_json(self._preset_file(kind))
             return data if isinstance(data, dict) else {}
         except (OSError, ValueError):
             return {}
 
-    def list_pause_presets(self):
-        """Alla sparade presets, i bokstavsordning."""
-        presets = self._read_presets()
+    def list_pause_presets(self, kind="paus"):
+        """Alla sparade presets av en sort, i bokstavsordning."""
+        presets = self._read_presets(kind)
         result = []
         for key, p in presets.items():
             if not isinstance(p, dict):
                 continue
             # Presets från äldre versioner görs om till dagens format.
-            settings = clean_pause(PAUSE_DEFAULTS, p.get("settings"))
-            settings.pop("visible", None)
+            settings = self._clean_preset(kind, p.get("settings"))
             result.append({"namn": p.get("namn", key), "settings": settings})
         return sorted(result, key=lambda p: p["namn"].lower())
 
-    def save_pause_preset(self, name, settings):
-        """Sparar pausskärmens utseende (inte om den är på) under ett namn."""
+    def save_pause_preset(self, name, settings, kind="paus"):
+        """Sparar en scens utseende (inte om den visas) under ett namn."""
         name = re.sub(r"\s+", " ", str(name or "")).strip()[:60]
         if not name:
             return {"fel": "Skriv ett namn på presetet först."}
-        cleaned = clean_pause(PAUSE_DEFAULTS, settings)
-        cleaned.pop("visible", None)
-        presets = self._read_presets()
+        cleaned = self._clean_preset(kind, settings)
+        presets = self._read_presets(kind)
         key = name.lower()
         existed = key in presets
         presets[key] = {"namn": name, "settings": cleaned}
-        write_json(PRESETS_FILE, presets)
+        write_json(self._preset_file(kind), presets)
         return {"namn": name, "ersatt": existed}
 
-    def delete_pause_preset(self, name):
-        presets = self._read_presets()
+    def delete_pause_preset(self, name, kind="paus"):
+        presets = self._read_presets(kind)
         presets.pop(str(name or "").strip().lower(), None)
-        write_json(PRESETS_FILE, presets)
+        write_json(self._preset_file(kind), presets)
         return True
 
     def media_exists(self, path):
@@ -441,12 +763,14 @@ class Api:
             return {}
 
     def save_ui(self, data):
-        """Sparar av/på-val och listor med korta id:n (t.ex. dolda textkort)."""
+        """Sparar av/på-val, tal (t.ex. menyns bredd) och listor med korta id:n."""
         if isinstance(data, dict):
             clean = {}
             for key, value in data.items():
                 if isinstance(value, bool):
                     clean[key] = value
+                elif isinstance(value, (int, float)):
+                    clean[key] = min(10000, max(0, round(value)))
                 elif isinstance(value, list):
                     clean[key] = [str(v)[:20] for v in value[:50] if isinstance(v, str)]
             write_json(UI_FILE, clean)

@@ -1,0 +1,320 @@
+{
+  "typ": "talarlista",
+  "version": 1,
+  "namn": "Kommunfullmäktige 2026-2030 komplett",
+  "sparad": "2026-12-15T16:55:46",
+  "talare": [
+    {
+      "namn": "Béatrice Öman",
+      "parti": "s"
+    },
+    {
+      "namn": "Johan Lund",
+      "parti": "s"
+    },
+    {
+      "namn": "Mona Holmström",
+      "parti": "s"
+    },
+    {
+      "namn": "Christian Nielsen",
+      "parti": "s"
+    },
+    {
+      "namn": "Kathrin Isaksson",
+      "parti": "s"
+    },
+    {
+      "namn": "Glenn Blom",
+      "parti": "s"
+    },
+    {
+      "namn": "Lena Goldkuhl",
+      "parti": "s"
+    },
+    {
+      "namn": "Jan-Olov Bäcklund",
+      "parti": "s"
+    },
+    {
+      "namn": "Sara Leghissa",
+      "parti": "s"
+    },
+    {
+      "namn": "Leif Pettersson",
+      "parti": "s"
+    },
+    {
+      "namn": "Katarina Johansson",
+      "parti": "s"
+    },
+    {
+      "namn": "Håkan Jansson",
+      "parti": "s"
+    },
+    {
+      "namn": "Margit Hannu Dyrander",
+      "parti": "s"
+    },
+    {
+      "namn": "Mashalla Mawlod Mohamed",
+      "parti": "s"
+    },
+    {
+      "namn": "Elina Eriksson",
+      "parti": "s"
+    },
+    {
+      "namn": "Patric Gustafsson",
+      "parti": "s"
+    },
+    {
+      "namn": "Lena Nilsson",
+      "parti": "s"
+    },
+    {
+      "namn": "Mikael Abrahamsson",
+      "parti": "s"
+    },
+    {
+      "namn": "Anna-Karin Nylund",
+      "parti": "s"
+    },
+    {
+      "namn": "Lars Johansson",
+      "parti": "s"
+    },
+    {
+      "namn": "Sara Benabdellah",
+      "parti": "s"
+    },
+    {
+      "namn": "Hans Erik Grönberg",
+      "parti": "s"
+    },
+    {
+      "namn": "Stina Rutström",
+      "parti": "s"
+    },
+    {
+      "namn": "Lennart Gustav Synnergren",
+      "parti": "s"
+    },
+    {
+      "namn": "Eivy Birgitta Elisabet Blomdahl",
+      "parti": "s"
+    },
+    {
+      "namn": "Jan Selberg",
+      "parti": "s"
+    },
+    {
+      "namn": "Tobias Sundberg",
+      "parti": "m"
+    },
+    {
+      "namn": "Maria von Schantz",
+      "parti": "m"
+    },
+    {
+      "namn": "Jan Olof Nylander",
+      "parti": "m"
+    },
+    {
+      "namn": "Anna Sellin",
+      "parti": "m"
+    },
+    {
+      "namn": "Daniel Halvarsson",
+      "parti": "m"
+    },
+    {
+      "namn": "Frida Morino",
+      "parti": "m"
+    },
+    {
+      "namn": "Andreas Näslund",
+      "parti": "m"
+    },
+    {
+      "namn": "Johan Sellin",
+      "parti": "m"
+    },
+    {
+      "namn": "Åke Eltoft",
+      "parti": "m"
+    },
+    {
+      "namn": "Helena Nordvall",
+      "parti": "m"
+    },
+    {
+      "namn": "Jonathan Mårtensson",
+      "parti": "m"
+    },
+    {
+      "namn": "Robert von Schantz",
+      "parti": "m"
+    },
+    {
+      "namn": "Mats Rehn",
+      "parti": "m"
+    },
+    {
+      "namn": "Tord Jansson",
+      "parti": "m"
+    },
+    {
+      "namn": "Ann-Catrin Berg",
+      "parti": "m"
+    },
+    {
+      "namn": "Bernt Drugge",
+      "parti": "sd"
+    },
+    {
+      "namn": "Susanne Ström",
+      "parti": "sd"
+    },
+    {
+      "namn": "Sigvard Hedman",
+      "parti": "sd"
+    },
+    {
+      "namn": "Nina Markström",
+      "parti": "sd"
+    },
+    {
+      "namn": "Inger Eriksson",
+      "parti": "sd"
+    },
+    {
+      "namn": "Oliver Englund",
+      "parti": "sd"
+    },
+    {
+      "namn": "Barbro Elisabeth Brännvall",
+      "parti": "sd"
+    },
+    {
+      "namn": "Leif Sven-Erich Lundberg",
+      "parti": "sd"
+    },
+    {
+      "namn": "Maria Cederlund",
+      "parti": "sd"
+    },
+    {
+      "namn": "Jenny Engström",
+      "parti": "c"
+    },
+    {
+      "namn": "Matilda Lundström",
+      "parti": "c"
+    },
+    {
+      "namn": "Erik Stefan Lindbäck",
+      "parti": "c"
+    },
+    {
+      "namn": "Astrid Sundström Lindström",
+      "parti": "c"
+    },
+    {
+      "namn": "Roger Andersson",
+      "parti": "c"
+    },
+    {
+      "namn": "Tor Åke Schylander",
+      "parti": "c"
+    },
+    {
+      "namn": "Anders Pettersson",
+      "parti": "ba"
+    },
+    {
+      "namn": "Suzanne Thörnäs",
+      "parti": "ba"
+    },
+    {
+      "namn": "Bengt Gunnar Halin",
+      "parti": "ba"
+    },
+    {
+      "namn": "Camilla Sundqvist",
+      "parti": "ba"
+    },
+    {
+      "namn": "Michael Engström",
+      "parti": "ba"
+    },
+    {
+      "namn": "Helena Samuelsson",
+      "parti": "ba"
+    },
+    {
+      "namn": "Conny Sundkvist",
+      "parti": "v"
+    },
+    {
+      "namn": "Inger Vestman Arvesen",
+      "parti": "v"
+    },
+    {
+      "namn": "Bo Englund",
+      "parti": "v"
+    },
+    {
+      "namn": "Annika Essén",
+      "parti": "v"
+    },
+    {
+      "namn": "Marie Gustafsson",
+      "parti": "v"
+    },
+    {
+      "namn": "Emma Snellman",
+      "parti": "kd"
+    },
+    {
+      "namn": "Anders Dahlquist",
+      "parti": "kd"
+    },
+    {
+      "namn": "Ronny Lindbom",
+      "parti": "kd"
+    },
+    {
+      "namn": "Peter Wikberg",
+      "parti": "kd"
+    },
+    {
+      "namn": "Ove Simonsson",
+      "parti": "sp"
+    },
+    {
+      "namn": "Kenneth Backgård",
+      "parti": "sp"
+    },
+    {
+      "namn": "Erika Sjöö",
+      "parti": "sp"
+    },
+    {
+      "namn": "Sead Maglic",
+      "parti": "sp"
+    },
+    {
+      "namn": "Sara Beckman Lindberg",
+      "parti": "mp"
+    },
+    {
+      "namn": "Johan Johansson",
+      "parti": "mp"
+    },
+    {
+      "namn": "Lena Bondestad",
+      "parti": "mp"
+    }
+  ]
+}

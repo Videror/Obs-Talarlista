@@ -1,0 +1,34 @@
+{
+  "klocka 1": {
+    "namn": "Klocka 1",
+    "settings": {
+      "elements": [
+        {
+          "id": "emxp585gi1",
+          "type": "clock",
+          "live": true,
+          "x": 32,
+          "y": 18,
+          "w": 128,
+          "h": 51,
+          "opacity": 100,
+          "text": "",
+          "fontSize": 37,
+          "box": true,
+          "boxOpacity": 34,
+          "shadow": true,
+          "shadowStrength": 65,
+          "src": "",
+          "aspect": 1.0,
+          "shape": "rect",
+          "color": "#1b1b1b",
+          "separator": ":",
+          "target": "",
+          "seconds": false,
+          "font": "",
+          "textColor": "#ffffff"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,6 @@
+# Stora videofiler (GitHub tar inte emot filer över 100 MB)
+*.mp4
+*.mov
+*.webm
+*.mkv
+Boden Kommunfullmäktige Kontrollpanel/videor/
