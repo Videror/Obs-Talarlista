@@ -308,7 +308,6 @@
   }
 
   /* Figur: rektangel, rundad rektangel eller ellips. */
-  .pause-el.shape.rounded { border-radius: 24px; }
   .pause-el.shape.ellipse { border-radius: 50%; }
 
   /* Text: håller sig alltid inom rutan (storleken anpassas av koden). */
@@ -1067,7 +1066,14 @@
             if (src) img.src = src; else img.removeAttribute("src");
           }
         } else if (e.type === "shape") {
-          node.classList.add(["rounded", "ellipse"].includes(e.shape) ? e.shape : "rect");
+          const ellipse = e.shape === "ellipse";
+          node.classList.add(ellipse ? "ellipse" : "rect");
+          // Rektangelns rundade hörn (äldre "rounded" = 24 px).
+          const radius = number(e.radius, 0, 1000, e.shape === "rounded" ? 24 : 0);
+          // Bara de valda hörnen rundas (uppe v, uppe h, nere h, nere v).
+          const corners = /^[01]{4}$/.test(e.corners || "") ? e.corners : "1111";
+          node.style.borderRadius = ellipse ? ""
+            : [...corners].map(on => (on === "1" ? `${radius}px` : "0")).join(" ");
           node.style.backgroundColor = /^#[0-9a-f]{6}$/i.test(e.color) ? e.color : "#1b1b1b";
         }
         if (e.type === "text" || TIMERS.includes(e.type)) {

@@ -768,19 +768,50 @@
   /* ---------- Redigeraren för pausskärmen ---------- */
 
   .editor-add {
+    position: relative;
     display: flex;
     gap: 6px;
   }
 
-  .editor-hint {
-    flex: 1;
-    min-width: 0;
-    margin: 0 12px;
+  /* "+ Lägg till": en meny med elementen som kan läggas till i scenen. */
+  .pop.add-menu {
+    top: calc(100% + 4px);
+    right: auto;
+    left: 0;
+    width: 230px;
+    max-height: none;
+    padding: 4px;
+  }
+
+  .add-menu button {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    min-height: 0;
+    padding: 6px 10px;
+    border: 0;
+    border-radius: 3px;
+    background: transparent;
+    font-size: 13px;
+    text-align: left;
+  }
+
+  .add-menu button:hover,
+  .add-menu button:focus-visible {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .add-menu button small {
     color: var(--faint);
-    font-size: 12px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    font-size: 11px;
+    font-weight: 400;
+  }
+
+  .add-menu button:hover small,
+  .add-menu button:focus-visible small {
+    color: rgba(255, 255, 255, 0.8);
   }
 
   .editor-wrap {
@@ -864,6 +895,53 @@
     display: none;
   }
 
+  /* Flera valda (Shift + klick): bara ramar, inga handtag. */
+  .editor.multi .ed-el .handle {
+    display: none !important;
+  }
+
+  /* Högerklicksmenyn i förhandsvisningen. */
+  .ed-menu {
+    position: absolute;
+    z-index: 8;
+    min-width: 170px;
+    padding: 4px;
+    background: var(--raised);
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+  }
+
+  .ed-menu button {
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+    width: 100%;
+    min-height: 0;
+    padding: 6px 10px;
+    border: 0;
+    border-radius: 3px;
+    background: transparent;
+    font-size: 13px;
+    text-align: left;
+  }
+
+  .ed-menu button:hover:not(:disabled) {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .ed-menu button:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+
+  .ed-menu kbd {
+    color: var(--faint);
+    font-family: inherit;
+    font-size: 11px;
+  }
+
   /* Verktygsrutan blir genomskinlig medan man drar, så att man ser vad man gör. */
   .el-toolbar.dragging {
     opacity: 0.25;
@@ -911,7 +989,7 @@
   }
 
   .el-toolbar .slider {
-    grid-template-columns: 100px 1fr 52px;
+    grid-template-columns: 118px 1fr 52px;
     margin-top: 6px;
     font-size: 12px;
   }
@@ -939,6 +1017,48 @@
     flex: 1;
     min-width: 0;
   }
+
+  /* Rundade hörn: en liten kvadrat där man klickar på hörnen som ska rundas. */
+  .radius-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .corner-pick {
+    flex: none;
+    display: grid;
+    grid-template-columns: 10px 10px;
+    grid-template-rows: 10px 10px;
+    gap: 2px;
+  }
+
+  .corner-pick button {
+    width: 10px;
+    height: 10px;
+    min-height: 0;
+    padding: 0;
+    border: 0 solid var(--faint);
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .corner-pick button:hover {
+    background: transparent;
+    border-color: #fff;
+  }
+
+  /* Varje knapp ritar sitt hörn av kvadraten; påslaget hörn = runt och blått. */
+  .corner-pick [data-corner="0"] { border-top-width: 2px; border-left-width: 2px; }
+  .corner-pick [data-corner="1"] { border-top-width: 2px; border-right-width: 2px; }
+  .corner-pick [data-corner="2"] { border-bottom-width: 2px; border-right-width: 2px; }
+  .corner-pick [data-corner="3"] { border-bottom-width: 2px; border-left-width: 2px; }
+  .corner-pick [data-corner="0"][aria-pressed="true"] { border-top-left-radius: 8px; }
+  .corner-pick [data-corner="1"][aria-pressed="true"] { border-top-right-radius: 8px; }
+  .corner-pick [data-corner="2"][aria-pressed="true"] { border-bottom-right-radius: 8px; }
+  .corner-pick [data-corner="3"][aria-pressed="true"] { border-bottom-left-radius: 8px; }
+  .corner-pick button[aria-pressed="true"] { border-color: var(--accent-light); }
+  .corner-pick button:disabled { opacity: 0.4; cursor: default; }
 
   .el-toolbar .tb-target {
     align-items: center;
@@ -2552,16 +2672,17 @@
 
       <div class="pause-preview">
         <div class="preview-head">
-          <div class="editor-add" role="group" aria-label="Lägg till på pausskärmen">
-            <button type="button" id="add-text" class="small">+ Text</button>
-            <button type="button" id="add-image" class="small">+ Bild</button>
-            <button type="button" id="add-shape" class="small">+ Figur</button>
-            <button type="button" id="add-clock" class="small"
-                    title="Visar datorns klocka (tt:mm)">+ Klocka</button>
-            <button type="button" id="add-countdown" class="small"
-                    title="Räknar ner (tt:mm) till ett klockslag">+ Nedräkning</button>
+          <div class="editor-add">
+            <button type="button" class="small add-menu-btn" data-pop="add-menu"
+                    aria-expanded="false" aria-haspopup="true">+ Lägg till</button>
+            <div class="pop add-menu" id="add-menu" role="menu" aria-label="Lägg till i scenen" hidden>
+              <button type="button" id="add-text" role="menuitem">Text<small>Egen text i en ruta</small></button>
+              <button type="button" id="add-image" role="menuitem">Bild<small>Välj en bild från datorn</small></button>
+              <button type="button" id="add-shape" role="menuitem">Figur<small>Rektangel eller ellips</small></button>
+              <button type="button" id="add-clock" role="menuitem">Klocka<small>Datorns klocka (tt:mm)</small></button>
+              <button type="button" id="add-countdown" role="menuitem">Nedräkning<small>Räknar ner till ett klockslag</small></button>
+            </div>
           </div>
-          <span class="editor-hint">Klicka för att välja · dra för att flytta · hörn = skala · sidor = töj · mushjulet = zooma vyn · mittenknappen = panorera</span>
           <button type="button" id="preview-toggle" class="link"
                   aria-expanded="true" aria-controls="preview-box">Dölj</button>
         </div>
@@ -2576,6 +2697,11 @@
           </div>
           <!-- Inställningarna för det valda elementet visas här, ovanför elementet. -->
           <div id="el-toolbar" class="el-toolbar" hidden></div>
+          <!-- Högerklicksmenyn -->
+          <div id="ed-menu" class="ed-menu" role="menu" hidden>
+            <button type="button" data-menu="copy" role="menuitem">Kopiera <kbd>Ctrl+C</kbd></button>
+            <button type="button" data-menu="paste" role="menuitem">Klistra in <kbd>Ctrl+V</kbd></button>
+          </div>
           <button type="button" id="view-zoom" class="view-zoom" hidden
                   title="Klicka för att återställa vyn">Vy 100 %</button>
         </div>
@@ -3877,7 +4003,8 @@
   const guideV = editor.querySelector(".guide-v");
   const guideH = editor.querySelector(".guide-h");
 
-  let selectedId = null;
+  let selectedId = null;          // senast valda (dess inställningar visas)
+  const selectedIds = new Set();  // alla valda element (Shift + klick väljer fler)
   let aspectSnapId = null;
   // Bakgrunden väljs som ett "element" med detta id (den finns inte i elementlistan).
   const BG_ID = "__bakgrund";
@@ -3947,9 +4074,40 @@
     saveElements(elementList().map(e => (e.id === id ? { ...e, ...changes } : e)), immediate);
   }
 
+  function setSelection(ids) {
+    selectedIds.clear();
+    ids.forEach(id => selectedIds.add(id));
+    selectedId = ids.length ? ids[ids.length - 1] : null;
+  }
+
   function select(id) {
-    selectedId = id;
+    if (id === BG_ID) {
+      selectedIds.clear();
+      selectedId = BG_ID;
+    } else {
+      setSelection(id ? [id] : []);
+    }
     renderEditor();
+  }
+
+  // Shift + klick: lägg till eller ta bort ett element ur urvalet.
+  function toggleSelect(id) {
+    if (selectedId === BG_ID) setSelection([]);
+    if (selectedIds.has(id)) selectedIds.delete(id); else selectedIds.add(id);
+    selectedId = selectedIds.has(id) ? id : ([...selectedIds].pop() || null);
+    renderEditor();
+  }
+
+  function selectedElements() {
+    return elementList().filter(e => selectedIds.has(e.id));
+  }
+
+  // Ruta runt alla valda element (för verktygsrutans placering).
+  function selectionBox() {
+    const list = selectedElements();
+    const x = Math.min(...list.map(e => e.x));
+    const y = Math.min(...list.map(e => e.y));
+    return { x, y, w: Math.max(...list.map(e => e.x + e.w)) - x, h: Math.max(...list.map(e => e.y + e.h)) - y };
   }
 
   /* ----- Markeringarna ----- */
@@ -4024,7 +4182,11 @@
   function renderEditor() {
     const list = elementList();
     if (selectedId === BG_ID && !pause.background) selectedId = null;
-    if (selectedId && selectedId !== BG_ID && !findElement(selectedId)) selectedId = null;
+    [...selectedIds].forEach(id => { if (!findElement(id)) selectedIds.delete(id); });
+    if (selectedId && selectedId !== BG_ID && !selectedIds.has(selectedId)) {
+      selectedId = [...selectedIds].pop() || null;
+    }
+    editor.classList.toggle("multi", selectedIds.size > 1);
     renderBgFrame();
 
     const existing = new Map([...editor.querySelectorAll(".ed-el")].map(n => [n.dataset.id, n]));
@@ -4043,7 +4205,7 @@
         height: `${(e.h / CANVAS_H) * 100}%`,
         zIndex: index + 1
       });
-      box.classList.toggle("selected", e.id === selectedId);
+      box.classList.toggle("selected", selectedIds.has(e.id));
       box.classList.toggle("offair", e.live === false);
       box.classList.toggle("aspect-snap", e.id === aspectSnapId);
       box.title = TYPE_NAMES[e.type] + (e.type === "text" && e.text ? `: ${e.text.slice(0, 40)}` : "");
@@ -4062,8 +4224,14 @@
     };
   }
 
+  // De andra elementen i scenen (att fästa mot) – inte de som flyttas med.
+  function otherElements(id) {
+    return elementList().filter(e => e && e.id !== id && !selectedIds.has(e.id) && e.w > 0 && e.h > 0);
+  }
+
   // Flytta. Elementets mitt fastnar mot ytans mittlinjer, och dess kanter
-  // mot förhandsvisningens kanter och mittlinjer.
+  // mot förhandsvisningens kanter och mittlinjer. Kanter och mitt fastnar
+  // också mot de andra elementens kanter och mitt.
   function moveBox(o, dx, dy, free) {
     let x = o.x + dx;
     let y = o.y + dy;
@@ -4071,10 +4239,20 @@
     let lineY = null;
     if (!free) {
       const snap = SNAP_PX / screenScale();
-      const sx = nearestSnap([[x + o.w / 2, CANVAS_W / 2], [x, 0], [x + o.w, CANVAS_W],
-        [x, CANVAS_W / 2], [x + o.w, CANVAS_W / 2]], snap);
-      const sy = nearestSnap([[y + o.h / 2, CANVAS_H / 2], [y, 0], [y + o.h, CANVAS_H],
-        [y, CANVAS_H / 2], [y + o.h, CANVAS_H / 2]], snap);
+      const candX = [[x + o.w / 2, CANVAS_W / 2], [x, 0], [x + o.w, CANVAS_W],
+        [x, CANVAS_W / 2], [x + o.w, CANVAS_W / 2]];
+      const candY = [[y + o.h / 2, CANVAS_H / 2], [y, 0], [y + o.h, CANVAS_H],
+        [y, CANVAS_H / 2], [y + o.h, CANVAS_H / 2]];
+      otherElements(o.id).forEach(e => {
+        [e.x, e.x + e.w / 2, e.x + e.w].forEach(line => {
+          candX.push([x, line], [x + o.w / 2, line], [x + o.w, line]);
+        });
+        [e.y, e.y + e.h / 2, e.y + e.h].forEach(line => {
+          candY.push([y, line], [y + o.h / 2, line], [y + o.h, line]);
+        });
+      });
+      const sx = nearestSnap(candX, snap);
+      const sy = nearestSnap(candY, snap);
       if (sx) { x += sx[0]; lineX = sx[1]; }
       if (sy) { y += sy[0]; lineY = sy[1]; }
     }
@@ -4082,7 +4260,8 @@
     return { x: Math.round(x), y: Math.round(y) };
   }
 
-  // Kanten som dras fastnar mot förhandsvisningens kanter och mittlinjer.
+  // Kanten som dras fastnar mot förhandsvisningens kanter och mittlinjer,
+  // mot de andra elementens kanter och mitt, och mot deras bredd/höjd.
   // Ger { w, h, lineX, lineY } eller null om inget fastnade.
   function snapResize(o, dir, w, h, snap) {
     const xTargets = [0, CANVAS_W / 2, CANVAS_W];
@@ -4090,6 +4269,12 @@
     // Kantens läge för en viss bredd/höjd.
     const edgeX = width => dir.includes("e") ? o.x + width : o.x + o.w - width;
     const edgeY = height => dir.includes("s") ? o.y + height : o.y + o.h - height;
+    // De andra elementen: kanten fastnar mot deras kanter och mitt, och
+    // storleken mot deras bredd/höjd (kanten där bredden blir lika stor).
+    otherElements(o.id).forEach(e => {
+      xTargets.push(e.x, e.x + e.w / 2, e.x + e.w, edgeX(e.w));
+      yTargets.push(e.y, e.y + e.h / 2, e.y + e.h, edgeY(e.h));
+    });
     // Bredd/höjd som lägger kanten på linjen.
     const widthAt = line => dir.includes("e") ? line - o.x : o.x + o.w - line;
     const heightAt = line => dir.includes("s") ? line - o.y : o.y + o.h - line;
@@ -4234,6 +4419,10 @@
     if (dir.length === 2 && hasText(o.type)) {
       changes.fontSize = Math.round(Math.min(400, Math.max(8, o.fontSize * (w / o.w))));
     }
+    // ... och rektangelns rundade hörn.
+    if (dir.length === 2 && o.type === "shape" && o.radius) {
+      changes.radius = Math.round(Math.min(1000, o.radius * (w / o.w)));
+    }
 
     // Motsatt kant/hörn står still.
     const x = dir.includes("w") ? o.x + o.w - w : o.x;
@@ -4246,7 +4435,7 @@
     const box = event.target.closest(".ed-el");
     const bgHandle = event.target.closest(".bg-handle");
     // Klick bredvid elementen väljer bakgrunden (om det finns en bild eller video).
-    if (bgHandle || (!box && pause.background)) {
+    if (bgHandle || (!box && pause.background && !event.shiftKey)) {
       event.preventDefault();
       if (selectedId !== BG_ID) select(BG_ID);
       try { editor.setPointerCapture(event.pointerId); } catch (error) { /* syntetiska händelser */ }
@@ -4255,16 +4444,25 @@
       return;
     }
     if (!box) {
-      select(null);
+      if (!event.shiftKey) select(null);
       return;
     }
     const e = findElement(box.dataset.id);
     if (!e) return;
     event.preventDefault();
-    if (selectedId !== e.id) select(e.id);
     const handle = event.target.closest(".handle");
+    // Shift + klick väljer fler (eller tar bort ur urvalet).
+    if (event.shiftKey && !handle) {
+      toggleSelect(e.id);
+      return;
+    }
+    if (!selectedIds.has(e.id)) select(e.id);
     try { editor.setPointerCapture(event.pointerId); } catch (error) { /* t.ex. syntetiska händelser */ }
-    drag = { id: e.id, mode: handle ? handle.dataset.dir : "move", start: canvasPoint(event), orig: { ...e }, moved: false };
+    // Är flera valda flyttas alla tillsammans.
+    const group = !handle && selectedIds.size > 1
+      ? Object.fromEntries(selectedElements().map(x => [x.id, { x: x.x, y: x.y }])) : null;
+    drag = { id: e.id, mode: handle ? handle.dataset.dir : "move", start: canvasPoint(event),
+             orig: { ...e }, moved: false, group };
   });
 
   editor.addEventListener("pointermove", event => {
@@ -4285,6 +4483,14 @@
     const changes = drag.mode === "move"
       ? moveBox(drag.orig, dx, dy, event.altKey)
       : resizeBox(drag.orig, drag.mode, dx, dy, event.altKey);
+    if (drag.group) {
+      // Samma förflyttning för alla valda (fästet räknas på elementet man drar i).
+      const mx = changes.x - drag.orig.x;
+      const my = changes.y - drag.orig.y;
+      previewElements(elementList().map(e => (drag.group[e.id]
+        ? { ...e, x: drag.group[e.id].x + mx, y: drag.group[e.id].y + my } : e)));
+      return;
+    }
     previewElements(elementList().map(e => (e.id === drag.id ? { ...e, ...changes } : e)));
   });
 
@@ -4292,7 +4498,10 @@
     if (!drag) return;
     const moved = drag.moved;
     const wasBg = drag.id === BG_ID;
+    // Klick (utan att dra) på ett av flera valda: välj bara det.
+    const only = !moved && drag.group ? drag.id : null;
     drag = null;
+    if (only) setSelection([only]);
     guideV.hidden = true;
     guideH.hidden = true;
     aspectSnapId = null;
@@ -4398,20 +4607,126 @@
       if (event.key === "Escape") select(null);
       return;
     }
-    const e = findElement(selectedId);
-    if (!e) return;
+    if (!selectedIds.size) return;
     const step = event.shiftKey ? 10 : 1;
     const moves = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
     if (moves[event.key]) {
       event.preventDefault();
-      changeElement(e.id, { x: e.x + moves[event.key][0], y: e.y + moves[event.key][1] });
+      const [mx, my] = moves[event.key];
+      saveElements(elementList().map(e => (selectedIds.has(e.id) ? { ...e, x: e.x + mx, y: e.y + my } : e)));
     } else if (event.key === "Delete") {
       event.preventDefault();
-      removeElement(e.id);
+      removeSelection();
     } else if (event.key === "Escape") {
       select(null);
     }
   });
+
+  /* ----- Kopiera och klistra in (Ctrl+C / Ctrl+V, knappar och högerklick) ----- */
+
+  // Kopiorna finns kvar när man byter scen, så att man kan klistra in i en annan.
+  let clipboard = null; // { items, scene, pastes: { scenId: antal } }
+
+  function editorMessage() {
+    return editSceneId === STANDARD_SCENE ? sceneMessage : pauseMessage;
+  }
+
+  function copySelection() {
+    const items = selectedElements();
+    if (!items.length) return false;
+    clipboard = { items: items.map(e => ({ ...e })), scene: editSceneId, pastes: {} };
+    setMessage(editorMessage(), items.length === 1 ? "Kopierade 1 element." : `Kopierade ${items.length} element.`, "ok");
+    return true;
+  }
+
+  // Klistrar in kopiorna. "at" = punkt i ytan (högerklick), annars lite snett
+  // nedanför originalen (i samma scen) eller på samma plats (i en annan scen).
+  function pasteClipboard(at) {
+    if (!clipboard || !clipboard.items.length) return;
+    const list = elementList();
+    const room = MAX_ELEMENTS - list.length;
+    if (room <= 0) {
+      setMessage(editorMessage(), `En scen kan ha högst ${MAX_ELEMENTS} element.`, "error");
+      return;
+    }
+    const items = clipboard.items.slice(0, room);
+    let dx;
+    let dy;
+    if (at) {
+      dx = at.x - Math.min(...items.map(e => e.x));
+      dy = at.y - Math.min(...items.map(e => e.y));
+    } else {
+      const n = (clipboard.pastes[editSceneId] || 0) + 1;
+      clipboard.pastes[editSceneId] = n;
+      dx = dy = 30 * (clipboard.scene === editSceneId ? n : n - 1);
+    }
+    // Inklistrade element börjar dolda, precis som nya och duplicerade.
+    const copies = items.map(e => ({
+      ...e, id: newElementId(), x: Math.round(e.x + dx), y: Math.round(e.y + dy), live: false
+    }));
+    setSelection(copies.map(e => e.id));
+    saveElements([...list, ...copies], true);
+    setMessage(editorMessage(), items.length < clipboard.items.length
+      ? `Bara ${items.length} av ${clipboard.items.length} fick plats (högst ${MAX_ELEMENTS} element).`
+      : "", items.length < clipboard.items.length ? "error" : undefined);
+  }
+
+  document.addEventListener("keydown", event => {
+    if (!(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey) return;
+    if (event.target.closest("input, textarea, select, dialog")) return;
+    // Markerad text på sidan kopieras som vanligt.
+    if (String(window.getSelection ? window.getSelection() : "")) return;
+    const key = event.key.toLowerCase();
+    if (key === "c" && selectedIds.size) {
+      event.preventDefault();
+      copySelection();
+    } else if (key === "v" && clipboard && !previewBox.hidden) {
+      event.preventDefault();
+      pasteClipboard();
+    }
+  });
+
+  // Högerklick i förhandsvisningen: Kopiera / Klistra in.
+  const edMenu = byId("ed-menu");
+  let menuPoint = null;
+
+  function hideEdMenu() {
+    edMenu.hidden = true;
+  }
+
+  editorWrap.addEventListener("contextmenu", event => {
+    if (event.target.closest(".el-toolbar")) return;
+    event.preventDefault();
+    const box = event.target.closest(".ed-el");
+    if (box && !selectedIds.has(box.dataset.id)) select(box.dataset.id);
+    const p = canvasPoint(event);
+    menuPoint = { x: Math.round(Math.min(CANVAS_W - 40, Math.max(0, p.x))),
+                  y: Math.round(Math.min(CANVAS_H - 40, Math.max(0, p.y))) };
+    edMenu.querySelector('[data-menu="copy"]').hidden = !selectedIds.size;
+    edMenu.querySelector('[data-menu="paste"]').disabled = !clipboard;
+    edMenu.hidden = false;
+    const wrap = edMenu.parentElement;
+    const wr = wrap.getBoundingClientRect();
+    const z = pageZoom();
+    const left = (event.clientX - wr.left) / z;
+    const top = (event.clientY - wr.top) / z;
+    edMenu.style.left = `${Math.max(0, Math.min(left, wrap.clientWidth - edMenu.offsetWidth))}px`;
+    edMenu.style.top = `${Math.max(0, Math.min(top, wrap.clientHeight - edMenu.offsetHeight))}px`;
+  });
+
+  edMenu.addEventListener("click", event => {
+    const item = event.target.closest("[data-menu]");
+    if (!item || item.disabled) return;
+    hideEdMenu();
+    if (item.dataset.menu === "copy") copySelection();
+    else pasteClipboard(menuPoint);
+  });
+
+  document.addEventListener("pointerdown", event => {
+    if (!edMenu.hidden && !event.target.closest(".ed-menu")) hideEdMenu();
+  }, true);
+  document.addEventListener("keydown", event => { if (event.key === "Escape") hideEdMenu(); });
+  editorWrap.addEventListener("wheel", hideEdMenu, { passive: true });
 
   /* ----- Lägg till, duplicera, ta bort, lagerordning ----- */
 
@@ -4424,7 +4739,7 @@
       return;
     }
     const e = { opacity: 100, ...element, id: newElementId(), live: false };
-    selectedId = e.id;
+    setSelection([e.id]);
     saveElements([...list, e], true);
     if (e.type === "text") {
       const area = toolbar.querySelector('[data-field="text"]');
@@ -4436,8 +4751,25 @@
   }
 
   function removeElement(id) {
-    if (selectedId === id) selectedId = null;
+    selectedIds.delete(id);
+    if (selectedId === id) selectedId = [...selectedIds].pop() || null;
     saveElements(elementList().filter(e => e.id !== id), true);
+  }
+
+  function removeSelection() {
+    const ids = new Set(selectedIds);
+    setSelection([]);
+    saveElements(elementList().filter(e => !ids.has(e.id)), true);
+  }
+
+  // Flera valda: kopiorna läggs överst, lite snett nedanför, och börjar dolda.
+  function duplicateSelection() {
+    const list = elementList();
+    const items = selectedElements().slice(0, MAX_ELEMENTS - list.length);
+    if (!items.length) return;
+    const copies = items.map(e => ({ ...e, id: newElementId(), x: e.x + 30, y: e.y + 30, live: false }));
+    setSelection(copies.map(e => e.id));
+    saveElements([...list, ...copies], true);
   }
 
   function duplicateElement(id) {
@@ -4446,7 +4778,7 @@
     if (index < 0 || list.length >= MAX_ELEMENTS) return;
     // Kopian hamnar lite snett nedanför och börjar alltid släckt.
     const copy = { ...list[index], id: newElementId(), x: list[index].x + 30, y: list[index].y + 30, live: false };
-    selectedId = copy.id;
+    setSelection([copy.id]);
     saveElements([...list.slice(0, index + 1), copy, ...list.slice(index + 1)], true);
   }
 
@@ -4486,6 +4818,11 @@
     setMessage(pauseMessage, `Valde ${fileName(result.path)}.`, "ok");
     return { src: result.path, aspect: await imageAspect(result.path) };
   }
+
+  // Menyn stängs när man valt något (innan t.ex. fildialogen för bilder öppnas).
+  byId("add-menu").addEventListener("click", event => {
+    if (event.target.closest("button")) closePop(byId("add-menu"));
+  });
 
   byId("add-text").addEventListener("click", () => addElement({
     type: "text", text: "Ny text", fontSize: 72, x: 560, y: 480, w: 800, h: 120,
@@ -4577,12 +4914,22 @@
       <div class="switch-row">
         <select data-field="shape" aria-label="Form">
           <option value="rect">Rektangel</option>
-          <option value="rounded">Rundad rektangel</option>
           <option value="ellipse">Ellips / cirkel</option>
         </select>
         <input type="color" data-field="color" aria-label="Färg">
         <button type="button" class="small" data-act="original">Kvadrat / cirkel 1:1</button>
       </div>
+      <div class="slider tb-radius">
+        <span class="radius-label">
+          <span class="corner-pick" role="group" aria-label="Vilka hörn som rundas">
+            <button type="button" data-corner="0" title="Uppe till vänster" aria-label="Runda hörnet uppe till vänster"></button>
+            <button type="button" data-corner="1" title="Uppe till höger" aria-label="Runda hörnet uppe till höger"></button>
+            <button type="button" data-corner="3" title="Nere till vänster" aria-label="Runda hörnet nere till vänster"></button>
+            <button type="button" data-corner="2" title="Nere till höger" aria-label="Runda hörnet nere till höger"></button>
+          </span>
+          <label>Rundade hörn</label>
+        </span>
+        <input type="range" data-field="radius" min="0" max="300"><output></output></div>
       <div class="slider"><label>Opacitet</label>
         <input type="range" data-field="opacity" min="0" max="100"><output></output></div>`
   };
@@ -4625,6 +4972,7 @@
       ${TOOLBAR_BODY[e.type]}
       <div class="switch-row">
         <button type="button" class="small" data-act="duplicate">Duplicera</button>
+        <button type="button" class="small" data-act="copy" title="Kopiera (Ctrl+C)">Kopiera</button>
         <button type="button" class="small" data-act="front" title="Lägg överst">Överst</button>
         <button type="button" class="small" data-act="back" title="Lägg underst">Underst</button>
         <button type="button" class="small tb-delete" data-act="delete">Ta bort</button>
@@ -4648,9 +4996,18 @@
       const key = field.dataset.field;
       if (document.activeElement !== field && e[key] !== undefined) field.value = e[key];
       if (field.type === "range") {
-        field.nextElementSibling.textContent = key === "fontSize" ? `${field.value} px` : `${field.value} %`;
+        field.nextElementSibling.textContent =
+          key === "fontSize" || key === "radius" ? `${field.value} px` : `${field.value} %`;
         if (field.dataset.needs) field.disabled = !e[field.dataset.needs];
+        // En ellips har inga hörn att runda.
+        if (key === "radius") field.disabled = e.shape === "ellipse";
       }
+    });
+    // Kvadraten med hörnen som rundas.
+    const corners = /^[01]{4}$/.test(e.corners || "") ? e.corners : "1111";
+    toolbar.querySelectorAll("[data-corner]").forEach(button => {
+      button.setAttribute("aria-pressed", String(corners[button.dataset.corner] === "1"));
+      button.disabled = e.shape === "ellipse";
     });
     toolbar.querySelectorAll("[data-toggle]").forEach(button => {
       const key = button.dataset.toggle;
@@ -4696,7 +5053,40 @@
     toolbar.style.left = `${left}px`;
   }
 
+  // Verktygsruta när flera element är valda.
+  function buildMultiToolbar() {
+    toolbar.innerHTML = `
+      <div class="tb-head"><span class="tb-title"></span></div>
+      <p class="slider-hint">Shift + klick väljer fler eller färre. Dra i ett av dem för att flytta alla.</p>
+      <div class="switch-row">
+        <button type="button" class="small" data-act="show-all">Visa alla</button>
+        <button type="button" class="small" data-act="hide-all">Dölj alla</button>
+      </div>
+      <div class="switch-row">
+        <button type="button" class="small" data-act="copy" title="Kopiera (Ctrl+C)">Kopiera</button>
+        <button type="button" class="small" data-act="duplicate">Duplicera</button>
+        <button type="button" class="small tb-delete" data-act="delete">Ta bort</button>
+      </div>`;
+    deleteArmed = false;
+  }
+
   function renderToolbar() {
+    if (selectedIds.size > 1 && !previewBox.hidden) {
+      if (toolbarFor !== "multi") {
+        buildMultiToolbar();
+        toolbarFor = "multi";
+      }
+      toolbar.hidden = false;
+      const chosen = selectedElements();
+      const hidden = chosen.filter(e => e.live === false).length;
+      toolbar.querySelector(".tb-title").textContent = hidden
+        ? `${selectedIds.size} element valda · ${hidden} dolda` : `${selectedIds.size} element valda`;
+      // Knappen som inte skulle ändra något är grå.
+      toolbar.querySelector('[data-act="show-all"]').disabled = hidden === 0;
+      toolbar.querySelector('[data-act="hide-all"]').disabled = hidden === chosen.length;
+      positionToolbar(selectionBox());
+      return;
+    }
     const e = selectedId ? findElement(selectedId) : null;
     if (!e || previewBox.hidden) {
       toolbar.hidden = true;
@@ -4721,12 +5111,51 @@
     changeElement(selectedId, { [key]: value });
   });
 
+  // Ta bort kräver två klick. Ger true när det är dags att ta bort.
+  function confirmDelete(button) {
+    if (deleteArmed) {
+      window.clearTimeout(deleteTimer);
+      deleteArmed = false;
+      return true;
+    }
+    deleteArmed = true;
+    button.classList.add("armed");
+    button.textContent = "Klicka igen";
+    deleteTimer = window.setTimeout(() => {
+      deleteArmed = false;
+      button.classList.remove("armed");
+      button.textContent = "Ta bort";
+    }, 3000);
+    return false;
+  }
+
   toolbar.addEventListener("click", async event => {
+    // Flera valda: bara kopiera, duplicera och ta bort.
+    if (selectedIds.size > 1) {
+      const button = event.target.closest("[data-act]");
+      if (!button) return;
+      if (button.dataset.act === "show-all" || button.dataset.act === "hide-all") {
+        const live = button.dataset.act === "show-all";
+        saveElements(elementList().map(e => (selectedIds.has(e.id) ? { ...e, live } : e)), true);
+      } else if (button.dataset.act === "copy") copySelection();
+      else if (button.dataset.act === "duplicate") duplicateSelection();
+      else if (button.dataset.act === "delete" && confirmDelete(button)) removeSelection();
+      return;
+    }
     const e = selectedId ? findElement(selectedId) : null;
     if (!e) return;
     const toggle = event.target.closest("[data-toggle]");
     if (toggle) {
       changeElement(e.id, { [toggle.dataset.toggle]: !e[toggle.dataset.toggle] }, true);
+      return;
+    }
+    // Klick på ett hörn i kvadraten: rundas / rundas inte.
+    const corner = event.target.closest("[data-corner]");
+    if (corner) {
+      const list = [...(/^[01]{4}$/.test(e.corners || "") ? e.corners : "1111")];
+      const i = Number(corner.dataset.corner);
+      list[i] = list[i] === "1" ? "0" : "1";
+      changeElement(e.id, { corners: list.join("") }, true);
       return;
     }
     const button = event.target.closest("[data-act]");
@@ -4737,23 +5166,13 @@
       changeElement(e.id, { live: e.live === false }, true);
     } else if (act === "duplicate") {
       duplicateElement(e.id);
+    } else if (act === "copy") {
+      copySelection();
     } else if (act === "front" || act === "back") {
       moveLayer(e.id, act === "front");
     } else if (act === "delete") {
       // Två klick krävs, precis som i listorna.
-      if (!deleteArmed) {
-        deleteArmed = true;
-        button.classList.add("armed");
-        button.textContent = "Klicka igen";
-        deleteTimer = window.setTimeout(() => {
-          deleteArmed = false;
-          button.classList.remove("armed");
-          button.textContent = "Ta bort";
-        }, 3000);
-        return;
-      }
-      window.clearTimeout(deleteTimer);
-      removeElement(e.id);
+      if (confirmDelete(button)) removeElement(e.id);
     } else if (act === "original") {
       // Behåll bredden och mitten, ändra höjden till originalproportionerna.
       const h = Math.round(e.w / originalAspect(e));
@@ -5368,7 +5787,7 @@
     if (!findScene(id)) id = STANDARD_SCENE;
     flushSceneSave();
     editSceneId = id;
-    selectedId = null;
+    setSelection([]);
     pause = id === STANDARD_SCENE ? { ...standardScene } : { ...findScene(id).settings };
     setMessage(pauseMessage, "");
     renderScenes();

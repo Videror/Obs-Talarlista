@@ -82,6 +82,8 @@ ELEMENT_DEFAULTS = {
     "src": "", "aspect": 1.0,  # aspect = bildens egna proportioner (bredd/höjd)
     # figur
     "shape": "rect", "color": "#1b1b1b",
+    "radius": 0,         # rundade hörn på rektangeln, i pixlar
+    "corners": "1111",   # vilka hörn som rundas: uppe v, uppe h, nere h, nere v
     # klocka och nedräkning
     "separator": ":",    # tecknet mellan timmar och minuter
     "target": "",        # nedräkningens klockslag, "tt:mm"
@@ -98,8 +100,10 @@ ELEMENT_LIMITS = {
     "w": (10, 6000), "h": (10, 6000),
     "opacity": (0, 100),
     "fontSize": (8, 400), "boxOpacity": (0, 100), "shadowStrength": (0, 100),
+    "radius": (0, 1000),
 }
 ELEMENT_SWITCHES = ("live", "box", "shadow", "seconds")
+# "rounded" finns bara i äldre scener; den blir en rektangel med rundade hörn.
 SHAPES = ("rect", "rounded", "ellipse")
 
 # Bodens vapen (128 × 159) mitt på, och en text under.
@@ -287,6 +291,10 @@ def clean_element(item, number):
         elif key == "font":
             if value not in FONTS:
                 continue
+        elif key == "corners":
+            value = str(value)
+            if not re.fullmatch(r"[01]{4}", value):
+                continue
         elif key == "separator":
             value = re.sub(r"[\x00-\x1f]", "", str(value))[:3]
         elif key == "target":
@@ -296,6 +304,11 @@ def clean_element(item, number):
         else:
             continue
         result[key] = value
+    # Äldre "rundad rektangel" = rektangel med 24 px rundade hörn.
+    if result["shape"] == "rounded":
+        result["shape"] = "rect"
+        if "radius" not in item:
+            result["radius"] = 24
     return result
 
 
