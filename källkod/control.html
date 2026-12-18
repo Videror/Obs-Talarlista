@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Boden Kommunfullmäktige Kontrollpanel</title>
 <style>
+  /* Inter: för förhandsvisningen av typsnittslistan (typsnitt/Inter.woff2), finns inte i Windows.
+     Alla vikter i en fil, med å, ä och ö. Fri licens (SIL Open Font License). */
+  @font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 100 900;
+    src: url("typsnitt/Inter.woff2") format("woff2");
+  }
+
   * { box-sizing: border-box; }
 
   [hidden] { display: none !important; }
@@ -836,9 +845,13 @@
     cursor: grabbing !important;
   }
 
+  /* Läge och storlek sätts av syncEditorLayer() så att lagret täcker förhandsvisningen.
+     z-index håller markeringarna under verktygsrutan och högerklicksmenyn. */
   .editor {
     position: absolute;
-    inset: 0;
+    left: 0;
+    top: 0;
+    z-index: 1;
     user-select: none;
     touch-action: none;
   }
@@ -980,6 +993,8 @@
     border-radius: 4px;
     box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
     font-size: 13px;
+    overflow-y: auto;    /* om den inte får plats hela ovanför/under elementet */
+    overscroll-behavior: contain;
   }
 
   .el-toolbar textarea {
@@ -1137,6 +1152,47 @@
     color: var(--text);
     text-align: right;
     font-variant-numeric: tabular-nums;
+  }
+
+  /* Värdet bredvid ett reglage: klicka för att skriva in ett eget. */
+  input[type="range"] + output {
+    margin: -3px -5px;
+    padding: 2px 5px;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    cursor: text;
+  }
+
+  input[type="range"]:not(:disabled) + output:hover {
+    border-color: var(--border-strong);
+    background: var(--field-dark);
+  }
+
+  input[type="range"]:disabled + output {
+    cursor: default;
+  }
+
+  /* Skrivs mer specifikt än de vanliga textfälten längre ner, som annars vinner. */
+  input[type="text"].slider-edit {
+    width: calc(100% + 10px);
+    min-width: 0;
+    min-height: 0;
+    margin: -3px -5px;
+    padding: 2px 5px;
+    border: 1px solid var(--accent-light);
+    border-radius: 3px;
+    background: var(--field-dark);
+    color: var(--text);
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+    text-align: right;
+    outline: none;
+  }
+
+  .blur-row input[type="text"].slider-edit {
+    flex: none;
+    width: 44px;
   }
 
   .file-row {
@@ -2410,28 +2466,6 @@
     font-size: 13px;
   }
 
-  /* Handtag, ramar och hjälplinjer behåller sin storlek när vyn zoomas. */
-  .editor .handle {
-    width: calc(12px / var(--vz, 1));
-    height: calc(12px / var(--vz, 1));
-    margin: calc(-6px / var(--vz, 1)) 0 0 calc(-6px / var(--vz, 1));
-    border-width: calc(2px / var(--vz, 1));
-  }
-
-  .editor .ed-el { outline-width: calc(1px / var(--vz, 1)); }
-  .editor .ed-el.selected { outline-width: calc(2px / var(--vz, 1)); }
-  .editor .ed-bg {
-    outline-width: calc(2px / var(--vz, 1));
-    outline-offset: calc(-2px / var(--vz, 1));
-  }
-  .editor .guide-v { width: calc(1px / var(--vz, 1)); }
-  .editor .guide-h { height: calc(1px / var(--vz, 1)); }
-  .editor .ed-bg-info,
-  .editor .ed-el.offair::after {
-    transform-origin: 0 0;
-    transform: scale(calc(1 / var(--vz, 1)));
-  }
-
   /* Gråa symboler i stället för färgade emojis. Ritas med textens färg. */
   .ico {
     display: inline-block;
@@ -2689,11 +2723,13 @@
         <div class="editor-wrap">
           <div id="preview-box" class="preview-box">
             <iframe id="preview-frame" title="Förhandsvisning av pausskärmen" tabindex="-1"></iframe>
-            <!-- Redigeringslagret ovanpå förhandsvisningen: markeringar, handtag och hjälplinjer. -->
-            <div id="editor" class="editor">
-              <div class="guide guide-v" hidden></div>
-              <div class="guide guide-h" hidden></div>
-            </div>
+          </div>
+          <!-- Redigeringslagret ovanpå förhandsvisningen: markeringar, handtag och hjälplinjer.
+               Ligger utanför förhandsvisningen (som zoomas) och läggs exakt över den, så att
+               ramar och handtag behåller sin storlek på skärmen när vyn zoomas. -->
+          <div id="editor" class="editor">
+            <div class="guide guide-v" hidden></div>
+            <div class="guide guide-h" hidden></div>
           </div>
           <!-- Inställningarna för det valda elementet visas här, ovanför elementet. -->
           <div id="el-toolbar" class="el-toolbar" hidden></div>
@@ -3990,7 +4026,11 @@
   const CANVAS_W = 1920;
   const CANVAS_H = 1080;
   const MAX_ELEMENTS = 30;
-  const SNAP_PX = 8;          // hur nära (i skärmpixlar) innan något fastnar
+  // Hur nära (i skärmpixlar) innan något fastnar. Mot ytans kanter och
+  // mittlinjer lite starkare, mot de andra elementen svagt så att det inte
+  // är i vägen när man vill placera fritt.
+  const SNAP_PX = 6;
+  const SNAP_OBJECT_PX = 3;
   const ASPECT_SNAP = 0.04;   // ±4 % från originalproportionerna fastnar
   const MIN_SIZE = 10;
   const HANDLES = ["nw", "n", "ne", "e", "se", "s", "sw", "w"];
@@ -4044,6 +4084,25 @@
   // Förminskningen räknat i sidans egna mått (för placering inuti rutan).
   function editorScale() {
     return previewBox.clientWidth / CANVAS_W || 0.25;
+  }
+
+  // Lägger redigeringslagret exakt över förhandsvisningens bild (innanför
+  // ramen), även när vyn är zoomad och panorerad. Lagret självt zoomas inte,
+  // så ramar och handtag har samma storlek på skärmen oavsett zoom.
+  function syncEditorLayer() {
+    editor.hidden = previewBox.hidden;
+    if (previewBox.hidden || !previewBox.offsetWidth) return;
+    const z = pageZoom();
+    const wr = editorWrap.getBoundingClientRect();
+    const pr = previewBox.getBoundingClientRect();
+    const vz = pr.width / z / previewBox.offsetWidth; // vyns zoom
+    const border = previewBox.clientLeft * vz;
+    Object.assign(editor.style, {
+      left: `${(pr.left - wr.left) / z - editorWrap.clientLeft + border}px`,
+      top: `${(pr.top - wr.top) / z - editorWrap.clientTop + border}px`,
+      width: `${pr.width / z - 2 * border}px`,
+      height: `${pr.height / z - 2 * border}px`
+    });
   }
 
   // Förminskningen räknat i skärmpixlar, som musens position. Skiljer sig
@@ -4180,6 +4239,7 @@
   }
 
   function renderEditor() {
+    syncEditorLayer();
     const list = elementList();
     if (selectedId === BG_ID && !pause.background) selectedId = null;
     [...selectedIds].forEach(id => { if (!findElement(id)) selectedIds.delete(id); });
@@ -4239,16 +4299,17 @@
     let lineY = null;
     if (!free) {
       const snap = SNAP_PX / screenScale();
+      const objSnap = SNAP_OBJECT_PX / screenScale();
       const candX = [[x + o.w / 2, CANVAS_W / 2], [x, 0], [x + o.w, CANVAS_W],
         [x, CANVAS_W / 2], [x + o.w, CANVAS_W / 2]];
       const candY = [[y + o.h / 2, CANVAS_H / 2], [y, 0], [y + o.h, CANVAS_H],
         [y, CANVAS_H / 2], [y + o.h, CANVAS_H / 2]];
       otherElements(o.id).forEach(e => {
         [e.x, e.x + e.w / 2, e.x + e.w].forEach(line => {
-          candX.push([x, line], [x + o.w / 2, line], [x + o.w, line]);
+          candX.push([x, line, objSnap], [x + o.w / 2, line, objSnap], [x + o.w, line, objSnap]);
         });
         [e.y, e.y + e.h / 2, e.y + e.h].forEach(line => {
-          candY.push([y, line], [y + o.h / 2, line], [y + o.h, line]);
+          candY.push([y, line, objSnap], [y + o.h / 2, line, objSnap], [y + o.h, line, objSnap]);
         });
       });
       const sx = nearestSnap(candX, snap);
@@ -4263,17 +4324,18 @@
   // Kanten som dras fastnar mot förhandsvisningens kanter och mittlinjer,
   // mot de andra elementens kanter och mitt, och mot deras bredd/höjd.
   // Ger { w, h, lineX, lineY } eller null om inget fastnade.
-  function snapResize(o, dir, w, h, snap) {
-    const xTargets = [0, CANVAS_W / 2, CANVAS_W];
-    const yTargets = [0, CANVAS_H / 2, CANVAS_H];
+  function snapResize(o, dir, w, h, snap, objSnap) {
+    // [linje, fästavstånd]
+    const xTargets = [0, CANVAS_W / 2, CANVAS_W].map(line => [line, snap]);
+    const yTargets = [0, CANVAS_H / 2, CANVAS_H].map(line => [line, snap]);
     // Kantens läge för en viss bredd/höjd.
     const edgeX = width => dir.includes("e") ? o.x + width : o.x + o.w - width;
     const edgeY = height => dir.includes("s") ? o.y + height : o.y + o.h - height;
     // De andra elementen: kanten fastnar mot deras kanter och mitt, och
     // storleken mot deras bredd/höjd (kanten där bredden blir lika stor).
     otherElements(o.id).forEach(e => {
-      xTargets.push(e.x, e.x + e.w / 2, e.x + e.w, edgeX(e.w));
-      yTargets.push(e.y, e.y + e.h / 2, e.y + e.h, edgeY(e.h));
+      [e.x, e.x + e.w / 2, e.x + e.w, edgeX(e.w)].forEach(line => xTargets.push([line, objSnap]));
+      [e.y, e.y + e.h / 2, e.y + e.h, edgeY(e.h)].forEach(line => yTargets.push([line, objSnap]));
     });
     // Bredd/höjd som lägger kanten på linjen.
     const widthAt = line => dir.includes("e") ? line - o.x : o.x + o.w - line;
@@ -4284,25 +4346,25 @@
     if (dir.length === 2) {
       // Hörn: samma proportioner, så den närmaste av de två kanterna avgör.
       let best = null;
-      xTargets.forEach(line => {
+      xTargets.forEach(([line, radius]) => {
         const diff = Math.abs(edgeX(w) - line);
         const s = widthAt(line) / o.w;
-        if (diff < snap && (!best || diff < best.diff)) best = { diff, s, lineX: line, lineY: null };
+        if (diff < radius && (!best || diff < best.diff)) best = { diff, s, lineX: line, lineY: null };
       });
-      yTargets.forEach(line => {
+      yTargets.forEach(([line, radius]) => {
         const diff = Math.abs(edgeY(h) - line);
         const s = heightAt(line) / o.h;
-        if (diff < snap && (!best || diff < best.diff)) best = { diff, s, lineX: null, lineY: line };
+        if (diff < radius && (!best || diff < best.diff)) best = { diff, s, lineX: null, lineY: line };
       });
       if (!best || best.s * Math.min(o.w, o.h) < MIN_SIZE) return null;
       return { w: o.w * best.s, h: o.h * best.s, lineX: best.lineX, lineY: best.lineY };
     }
     if (movesX) {
-      const hit = nearestSnap(xTargets.map(line => [edgeX(w), line]), snap);
+      const hit = nearestSnap(xTargets.map(([line, radius]) => [edgeX(w), line, radius]), snap);
       if (hit && widthAt(hit[1]) >= MIN_SIZE) return { w: widthAt(hit[1]), h, lineX: hit[1], lineY: null };
     }
     if (movesY) {
-      const hit = nearestSnap(yTargets.map(line => [edgeY(h), line]), snap);
+      const hit = nearestSnap(yTargets.map(([line, radius]) => [edgeY(h), line, radius]), snap);
       if (hit && heightAt(hit[1]) >= MIN_SIZE) return { w, h: heightAt(hit[1]), lineX: null, lineY: hit[1] };
     }
     return null;
@@ -4317,11 +4379,12 @@
   }
 
   // Närmaste fästpunkt inom avståndet: [förskjutning, linjens läge] eller null.
+  // En kandidat kan ha ett eget fästavstånd som tredje värde.
   function nearestSnap(candidates, snap) {
     let best = null;
-    candidates.forEach(([value, target]) => {
+    candidates.forEach(([value, target, radius = snap]) => {
       const diff = target - value;
-      if (Math.abs(diff) < snap && (!best || Math.abs(diff) < Math.abs(best[0]))) best = [diff, target];
+      if (Math.abs(diff) < radius && (!best || Math.abs(diff) < Math.abs(best[0]))) best = [diff, target];
     });
     return best;
   }
@@ -4411,7 +4474,7 @@
     let lineX = null;
     let lineY = null;
     if (!free && aspectSnapId !== o.id) {
-      const hit = snapResize(o, dir, w, h, SNAP_PX / screenScale());
+      const hit = snapResize(o, dir, w, h, SNAP_PX / screenScale(), SNAP_OBJECT_PX / screenScale());
       if (hit) ({ w, h, lineX, lineY } = hit);
     }
     showGuides(lineX, lineY);
@@ -4522,7 +4585,6 @@
   function applyView() {
     previewBox.style.transform = view.z === 1 && !view.x && !view.y
       ? "" : `translate(${view.x}px, ${view.y}px) scale(${view.z})`;
-    editor.style.setProperty("--vz", view.z);
     const isDefault = view.z === 1 && !view.x && !view.y;
     viewZoomButton.hidden = isDefault;
     viewZoomButton.textContent = `Vy ${Math.round(view.z * 100)} % · återställ`;
@@ -4875,6 +4937,7 @@
       <div class="switch-row tb-font">
         <select data-field="font" aria-label="Typsnitt" title="Typsnitt">
           <option value="">Standard (Segoe UI)</option>
+          <option value="inter" style="font-family: Inter, &quot;Segoe UI&quot;, sans-serif">Inter</option>
           <option value="arial" style="font-family: Arial, sans-serif">Arial</option>
           <option value="verdana" style="font-family: Verdana, sans-serif">Verdana</option>
           <option value="tahoma" style="font-family: Tahoma, sans-serif">Tahoma</option>
@@ -5027,7 +5090,12 @@
     }
   }
 
-  // Ovanför elementet om det får plats, annars under.
+  // Verktygsrutan ligger alltid ovanför eller under elementet, aldrig över
+  // det. Ovanför om den får plats, annars under. Får den inte plats hela på
+  // någon sida hamnar den där det finns mest plats och går att rulla i.
+  const TOOLBAR_GAP = 10;
+  const TOOLBAR_MIN_H = 90;
+
   function positionToolbar(e) {
     const wrap = toolbar.parentElement;
     const er = editor.getBoundingClientRect();
@@ -5037,16 +5105,32 @@
     const top0 = (er.top - wr.top) / z;
     const left0 = (er.left - wr.left) / z;
     const scale = s / z;
-    const elTop = top0 + e.y * scale;
-    const elBottom = top0 + (e.y + e.h) * scale;
+    const wrapH = wrap.clientHeight;
+    // Den synliga delen av elementet (det kan sticka utanför vid zoom).
+    const elTop = Math.max(0, top0 + e.y * scale);
+    const elBottom = Math.min(wrapH, top0 + (e.y + e.h) * scale);
+    toolbar.style.maxHeight = "";
     const tbH = toolbar.offsetHeight;
     const tbW = toolbar.offsetWidth;
-    let top = elTop - tbH - 10;
-    if (top < 0) top = elBottom + 10;
-    if (top + tbH > wrap.clientHeight && elTop - tbH - 10 < 0) {
-      top = Math.max(0, wrap.clientHeight - tbH);
+    const above = elTop - TOOLBAR_GAP;          // plats ovanför
+    const below = wrapH - elBottom - TOOLBAR_GAP; // plats under
+    let top;
+    let maxH = 0;
+    if (tbH <= above) {
+      top = elTop - TOOLBAR_GAP - tbH;
+    } else if (tbH <= below) {
+      top = elBottom + TOOLBAR_GAP;
+    } else if (Math.max(above, below) >= TOOLBAR_MIN_H) {
+      // Ingen sida räcker: krymp rutan (den går att rulla) på den största sidan.
+      maxH = Math.max(above, below);
+      top = above >= below ? elTop - TOOLBAR_GAP - maxH : elBottom + TOOLBAR_GAP;
+    } else {
+      // Elementet fyller nästan hela vyn: lägg rutan längst ner (eller upp).
+      maxH = Math.min(tbH, wrapH);
+      top = above >= below ? 0 : wrapH - maxH;
     }
-    top = Math.max(0, Math.min(top, wrap.clientHeight - tbH));
+    if (maxH) toolbar.style.maxHeight = `${maxH}px`;
+    top = Math.max(0, Math.min(top, wrapH - (maxH || tbH)));
     const centre = left0 + (e.x + e.w / 2) * scale;
     const left = Math.max(0, Math.min(centre - tbW / 2, wrap.clientWidth - tbW));
     toolbar.style.top = `${top}px`;
@@ -5555,6 +5639,7 @@
     applyColumnSplit();
 
     previewBox.hidden = !uiState.previewOpen;
+    syncEditorLayer();
     previewToggle.textContent = uiState.previewOpen ? "Dölj" : "Visa";
     previewToggle.setAttribute("aria-expanded", String(uiState.previewOpen));
 
@@ -5569,10 +5654,13 @@
   }
 
   // Förminska 1920 × 1080 så att den fyller rutan, och flytta markeringarna med.
-  new ResizeObserver(() => {
+  // Panelen observeras också: bilden kan flytta sig i sidled utan att ändra storlek.
+  const previewResize = new ResizeObserver(() => {
     previewFrame.style.setProperty("--scale", previewBox.clientWidth / 1920);
     renderEditor();
-  }).observe(previewBox);
+  });
+  previewResize.observe(previewBox);
+  previewResize.observe(editorWrap);
 
   // Förhandsvisningen säger till när den är redo att ta emot inställningar.
   window.addEventListener("message", event => {
@@ -6143,6 +6231,75 @@
     uiState.previewOpen = !uiState.previewOpen;
     applyUiState();
     saveUi();
+  });
+
+  /* ---------- Skriv in värden för reglagen ----------
+
+     Klicka på värdet bredvid ett reglage (t.ex. "10 %") för att skriva in
+     ett eget tal. Enter eller klick utanför sparar, Esc ångrar. Värdet läggs
+     i reglaget (inom dess gränser) och skickas vidare precis som när man drar. */
+
+  // Det som visas → reglagets eget värde. Videons hastighet visas som 1.00x
+  // men lagras i procent (100); "150 %" eller ett tal över 4 räknas som procent.
+  function sliderValueFromText(slider, text) {
+    const match = String(text).replace(",", ".").match(/-?\d*\.?\d+/);
+    if (!match) return null;
+    let value = Number(match[0]);
+    if (slider.dataset.key === "videoSpeed" && !/%/.test(text) && value <= 4) value *= 100;
+    return value;
+  }
+
+  function startSliderEdit(output) {
+    const slider = output.previousElementSibling;
+    if (!slider || slider.disabled) return;
+    const edit = document.createElement("input");
+    edit.type = "text";
+    edit.inputMode = "decimal";
+    edit.className = "slider-edit";
+    edit.setAttribute("aria-label", slider.getAttribute("aria-label")
+      || (slider.labels && slider.labels[0] ? slider.labels[0].textContent : "Värde"));
+    const shown = String(output.textContent).match(/-?\d*[.,]?\d+/);
+    edit.value = shown ? shown[0] : slider.value;
+    output.hidden = true;
+    output.after(edit);
+    edit.focus();
+    edit.select();
+
+    let done = false;
+    const finish = save => {
+      if (done) return;
+      done = true;
+      const value = save ? sliderValueFromText(slider, edit.value) : null;
+      edit.remove();
+      output.hidden = false;
+      if (value === null || !slider.isConnected || slider.disabled) return;
+      const min = Number(slider.min || 0);
+      const max = Number(slider.max || 100);
+      // Reglaget avrundar själv till sitt steg.
+      slider.value = String(Math.min(max, Math.max(min, value)));
+      slider.dispatchEvent(new Event("input", { bubbles: true }));
+      slider.dispatchEvent(new Event("change", { bubbles: true }));
+    };
+    edit.addEventListener("keydown", event => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        finish(true);
+      } else if (event.key === "Escape") {
+        // Stänger annars dialogen (Inställningar) eller avmarkerar elementet.
+        event.preventDefault();
+        event.stopPropagation();
+        finish(false);
+      }
+    });
+    edit.addEventListener("blur", () => finish(true));
+  }
+
+  document.addEventListener("click", event => {
+    const output = event.target.closest("output");
+    if (output && output.previousElementSibling
+        && output.previousElementSibling.matches('input[type="range"]')) {
+      startSliderEdit(output);
+    }
   });
 
   /* ---------- Inställningar (toppbaren): gränssnittets storlek ---------- */

@@ -2,15 +2,15 @@
   "pauseOpen": true,
   "previewOpen": true,
   "menuWidth": 371,
-  "uiScale": 100,
-  "pauseHeight": 846,
+  "uiScale": 90,
+  "pauseHeight": 673,
   "hiddenTexts": [
     "tmv42puo3",
     "t1",
     "tmv3yq8qd"
   ],
   "editScene": [
-    "standard"
+    "s2"
   ],
   "columnSplit": 0,
   "layoutVersion": 2,

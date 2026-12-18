@@ -11,12 +11,13 @@ I PROGRAMMAPPEN
   overlay.html     väljs i OBS (utseende och mått ändras högst upp i filen)
   partier.js       alla partier
   ikoner\          partiloggor, Bodens logga och app-ikon.png
+  typsnitt\        typsnittet Inter (väljs i textrutornas typsnittslista)
   listor\          sparade talarlistor
   textrutor\       sparade textrutelistor
   paus\            bilder/videor du valt till pausskärmen (kopieras hit automatiskt)
   data\            sköts av programmet, rör inte
 
-Raderar du overlay.html, partier.js eller hela ikoner-mappen skapar
+Raderar du overlay.html, partier.js, ikoner- eller typsnitt-mappen skapar
 programmet dem igen nästa gång det startar.
 
 VARJE GÅNG

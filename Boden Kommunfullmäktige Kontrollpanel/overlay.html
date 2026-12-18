@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OBS Talaroverlay – Kommunfullmäktige</title>
 <style>
+  /* Inter: följer med programmet (typsnitt/Inter.woff2), finns inte i Windows.
+     Alla vikter i en fil, med å, ä och ö. Fri licens (SIL Open Font License). */
+  @font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 100 900;
+    src: url("typsnitt/Inter.woff2") format("woff2");
+  }
+
   /* Ändra mått och färger här. Måtten gäller en källa på 1920 × 1080. */
   :root {
     --bottom: 56px;            /* avstånd från nederkanten */
@@ -960,8 +969,10 @@
   }
 
   const TIMERS = ["clock", "countdown"];
-  // Typsnitt att välja mellan i appen (alla finns på Windows).
+  // Typsnitt att välja mellan i appen (alla utom Inter finns på Windows;
+  // Inter ligger i typsnitt-mappen).
   const FONTS = {
+    inter: "Inter, 'Segoe UI', sans-serif",
     arial: "Arial, sans-serif",
     verdana: "Verdana, sans-serif",
     tahoma: "Tahoma, sans-serif",
@@ -1129,6 +1140,21 @@
       });
     });
   }, 200);
+
+  // Inter laddas från en fil. När den är klar mäts texterna om, annars
+  // räknas storleken på reservtypsnittet.
+  if (document.fonts) {
+    document.fonts.addEventListener("loadingdone", () => {
+      Object.values(layers).forEach(layer => {
+        layer.list.forEach(e => {
+          const node = e && (e.type === "text" || TIMERS.includes(e.type)) ? layer.nodes.get(String(e.id)) : null;
+          if (node && node.isConnected) {
+            fitElementText(node, node.firstElementChild, number(e.fontSize, 8, 400, 64));
+          }
+        });
+      });
+    });
+  }
 
   let standardKey = "";
   function applyStandard(settings) {

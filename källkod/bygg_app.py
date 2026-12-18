@@ -2,7 +2,7 @@
 
 Exe-filen hamnar i programmappen bredvid källkod/. Kontrollpanelen
 (control.html) bakas in i exe-filen, liksom en reservkopia av overlay.html,
-partier.js och ikoner/ som återskapas om de saknas. Programikonen tas från
+partier.js, ikoner/ och typsnitt/ som återskapas om de saknas. Programikonen tas från
 ikoner/app-ikon.png i programmappen.
 
 Kör:  python bygg_app.py   (eller dubbelklicka på bygg_app.bat)
@@ -37,6 +37,7 @@ def main():
         "--add-data", bundled(os.path.join(APP_DIR, "overlay.html")),
         "--add-data", bundled(os.path.join(APP_DIR, "partier.js")),
         "--add-data", f"{os.path.join(APP_DIR, 'ikoner')}{os.pathsep}ikoner",
+        "--add-data", f"{os.path.join(APP_DIR, 'typsnitt')}{os.pathsep}typsnitt",
         "--distpath", APP_DIR,
         "--workpath", BUILD_DIR,
         "--specpath", BUILD_DIR,

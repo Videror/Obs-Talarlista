@@ -25,6 +25,9 @@ import time
 
 import webview
 
+# Typsnittsfiler (Windows känner inte alltid till dem).
+mimetypes.add_type("font/woff2", ".woff2")
+
 APP_NAME = "Boden Kommunfullmäktige Kontrollpanel"
 
 if getattr(sys, "frozen", False):
@@ -39,9 +42,9 @@ else:
 
 CONTROL_FILE = os.path.join(BUNDLE, "control.html")
 # Filer och mappar som återskapas från exe-filen om de saknas i programmappen.
-RESTORABLE = ["overlay.html", "partier.js", "ikoner"]
+RESTORABLE = ["overlay.html", "partier.js", "ikoner", "typsnitt"]
 # Enskilda filer som alltid ska finnas, även i en ikonmapp från en äldre version.
-REQUIRED_FILES = ["ikoner/bodens-kommun-vapen.png"]
+REQUIRED_FILES = ["ikoner/bodens-kommun-vapen.png", "typsnitt/Inter.woff2"]
 
 DATA_DIR = os.path.join(ROOT, "data")
 DISPLAY_FILE = os.path.join(DATA_DIR, "aktuell_visning.json")
@@ -92,8 +95,9 @@ ELEMENT_DEFAULTS = {
     "font": "",          # "" = standardtypsnittet, annars en nyckel i FONTS
     "textColor": "#ffffff",
 }
-# Typsnitt som finns på alla Windows-datorer (OBS använder datorns typsnitt).
-FONTS = ("", "arial", "verdana", "tahoma", "trebuchet", "calibri", "bahnschrift",
+# Typsnitt som finns på alla Windows-datorer (OBS använder datorns typsnitt),
+# plus Inter som följer med programmet i typsnitt/.
+FONTS = ("", "inter", "arial", "verdana", "tahoma", "trebuchet", "calibri", "bahnschrift",
          "georgia", "times", "cambria", "consolas", "impact")
 ELEMENT_LIMITS = {
     "x": (-4000, 6000), "y": (-4000, 6000),
